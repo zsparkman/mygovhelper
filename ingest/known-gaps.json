@@ -1,0 +1,140 @@
+{
+ "about": "Pages the contract ID rules cannot hold, accepted as known gaps by the owner decision on discovery A1-D3 (2026-12-03). The A1 worker session read each cached page; no request was made for this review. build:dataset prints this list in CRAWL_REPORT.md and marks any such page that is not listed here as not reviewed.",
+ "reviewed": "2026-12-03",
+ "decision": "OWNER decision on discovery A1-D3, bootstrap-ops/LEDGER_mygovhelper.md",
+ "pages": [
+  {
+   "url": "https://www.usa.gov/features/government-benefits-during-any-life-event",
+   "title": "USAGov's guide to government benefits during any life event",
+   "citizen_task": true,
+   "launch_gap": true,
+   "note": "Round-up of benefit programs by life moment (children's health coverage, college aid, housing, loss of a loved one). Links to medicaid.gov, studentaid.gov, ssa.gov, consumerfinance.gov, and /benefits. Task records medicaid-chip-insurance and the six life-event records cover part of it."
+  },
+  {
+   "url": "https://www.usa.gov/features/programs-and-services-for-veterans",
+   "title": "What programs and services are available for veterans?",
+   "citizen_task": true,
+   "launch_gap": true,
+   "note": "Round-up of veteran programs: career (VR&E), bills, housing, food, women's health. Links to va.gov, benefits.va.gov, fns.usda.gov, and /military-and-veterans. Task records veteran-job-programs and get-veterans-health-benefits cover part of it."
+  },
+  {
+   "url": "https://www.usa.gov/features/get-help-for-homelessness-hunger-and-more",
+   "title": "Get help for homelessness, hunger, and more",
+   "citizen_task": true,
+   "launch_gap": true,
+   "note": "Crisis resources: 211, shelters, veterans housing, runaway, domestic violence, and trafficking hotlines, 988. Task records emergency-housing and food-assistance cover part of it; the hotline list is in no task record."
+  },
+  {
+   "url": "https://www.usa.gov/features/the-988-lifeline-and-other-mental-health-services",
+   "title": "The 988 Lifeline and other mental health services",
+   "citizen_task": true,
+   "launch_gap": true,
+   "note": "How to reach the 988 Lifeline and other mental health services. Task records mental-health and veterans-mental-health both state 988 and cover most of it."
+  },
+  {
+   "url": "https://www.usa.gov/features/navigating-health-benefits-as-a-senior",
+   "title": "Navigating health, benefits, and living as a senior",
+   "citizen_task": true,
+   "launch_gap": true,
+   "note": "Round-up for older adults: Administration for Community Living, long-term care, retirement, healthy aging. Links to acl.gov, dol.gov, nia.nih.gov. No single task record covers it."
+  },
+  {
+   "url": "https://www.usa.gov/challenges/nih-new-approach-methodologies-nams",
+   "title": "NIH Complement Animal Research in Experimentation NAMs Reduction to Practice Challenge",
+   "citizen_task": false,
+   "launch_gap": false,
+   "note": "Prize competition for researchers, companies, or student teams. Not a government service a member of the public uses."
+  },
+  {
+   "url": "https://www.usa.gov/challenges/acl-caregiver-ai-prize",
+   "title": "ACL Caregiver AI Prize Challenge",
+   "citizen_task": false,
+   "launch_gap": false,
+   "note": "Prize competition for researchers, companies, or student teams. Not a government service a member of the public uses."
+  },
+  {
+   "url": "https://www.usa.gov/challenges/cto-challenge",
+   "title": "Connecting Talent to Opportunity Challenge",
+   "citizen_task": false,
+   "launch_gap": false,
+   "note": "Prize competition for researchers, companies, or student teams. Not a government service a member of the public uses."
+  },
+  {
+   "url": "https://www.usa.gov/challenges/halt-the-hitchhiker-invasive-species",
+   "title": "Halt the Hitchhiker: Invasive Species Challenge",
+   "citizen_task": false,
+   "launch_gap": false,
+   "note": "Prize competition for researchers, companies, or student teams. Not a government service a member of the public uses."
+  },
+  {
+   "url": "https://www.usa.gov/challenges/cultivating-connected-communities",
+   "title": "ACL Cultivating Connected Communities Challenge",
+   "citizen_task": false,
+   "launch_gap": false,
+   "note": "Prize competition for researchers, companies, or student teams. Not a government service a member of the public uses."
+  },
+  {
+   "url": "https://www.usa.gov/challenges/gateways-blue-skies",
+   "title": "NASA's Gateways to Blue Skies (GBS) Competition",
+   "citizen_task": false,
+   "launch_gap": false,
+   "note": "Prize competition for researchers, companies, or student teams. Not a government service a member of the public uses."
+  },
+  {
+   "url": "https://www.usa.gov/challenges/documentation-decision-support",
+   "title": "Documentation and Decision Support Sprint",
+   "citizen_task": false,
+   "launch_gap": false,
+   "note": "Prize competition for researchers, companies, or student teams. Not a government service a member of the public uses."
+  },
+  {
+   "url": "https://www.usa.gov/challenges/darpa-surgical-competition",
+   "title": "DARPA Surgical Competition",
+   "citizen_task": false,
+   "launch_gap": false,
+   "note": "Prize competition for researchers, companies, or student teams. Not a government service a member of the public uses."
+  },
+  {
+   "url": "https://www.usa.gov/challenges/nasa-human-lander-challenge",
+   "title": "NASA's Human Lander Challenge (HuLC)",
+   "citizen_task": false,
+   "launch_gap": false,
+   "note": "Prize competition for researchers, companies, or student teams. Not a government service a member of the public uses."
+  },
+  {
+   "url": "https://www.usa.gov/challenges/nourish-autoimmunity-challenge",
+   "title": "NOURISH: Autoimmunity Digital Health Challenge",
+   "citizen_task": false,
+   "launch_gap": false,
+   "note": "Prize competition for researchers, companies, or student teams. Not a government service a member of the public uses."
+  },
+  {
+   "url": "https://www.usa.gov/challenges/quantum-enabled-NAMs",
+   "title": "NIH-NASA QuSAFE: Quantum- Enabled Predictive Preclinical NAMs",
+   "citizen_task": false,
+   "launch_gap": false,
+   "note": "Prize competition for researchers, companies, or student teams. Not a government service a member of the public uses."
+  },
+  {
+   "url": "https://www.usa.gov/challenges/marine-wargaming",
+   "title": "Marine Corps Wargaming Prize Challenge",
+   "citizen_task": false,
+   "launch_gap": false,
+   "note": "Prize competition for researchers, companies, or student teams. Not a government service a member of the public uses."
+  },
+  {
+   "url": "https://www.usa.gov/challenges/gtead-sefaf-af",
+   "title": "GTEAD SETAF-AF ACE: 27-01 Powered by xTech",
+   "citizen_task": false,
+   "launch_gap": false,
+   "note": "Prize competition for researchers, companies, or student teams. Not a government service a member of the public uses."
+  },
+  {
+   "url": "https://www.usa.gov/agencies/defense-pow/mia-accounting-agency",
+   "title": "Defense POW/MIA Accounting Agency",
+   "citizen_task": false,
+   "launch_gap": true,
+   "note": "Federal agency directory page. Not a task, but the agency is missing from agencies.jsonl: 430 of 431 agency pages are records."
+  }
+ ]
+}

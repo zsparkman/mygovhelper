@@ -1,5 +1,7 @@
 // CRAWL_REPORT.md, written last, from computed numbers only (disposition 16). No count here is typed by hand.
-import { MAX_REQUESTS_PER_RUN, USER_AGENT } from "./config.ts";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { DATA_DIR, MAX_REQUESTS_PER_RUN, USER_AGENT } from "./config.ts";
 import type { Build, LedgerRow } from "./dataset.ts";
 import type { Manifest } from "./manifest.ts";
 import type { PolitenessReport } from "./politeness.ts";
@@ -99,6 +101,8 @@ export function crawlReport(build: Build, manifest: Manifest, polite: Politeness
   out.push("### Fetched with no record of this layer, by reason", "");
   out.push(fetched.length ? table(["Reason", "URLs"], tally(fetched, (r) => r.reason!)) : "None.", "");
   out.push("`/states/` pages and State Office pages are fetched in this pass and cached. They belong to the state layer, which this node does not build.", "");
+
+  out.push(...knownGapsSection(L), "");
 
   out.push("### Skipped, by reason", "");
   out.push(skipped.length ? table(["Reason", "URLs"], tally(skipped, (r) => r.reason!)) : "None.", "");
@@ -228,4 +232,45 @@ export function crawlReport(build: Build, manifest: Manifest, polite: Politeness
   out.push("## Pipeline", "");
   out.push("The pipeline is deterministic (CONFIG D6). It calls no model and no metered API. It contacts one host, `www.usa.gov`.", "");
   return out.join("\n") + "\n";
+}
+
+interface KnownGap {
+  url: string;
+  title: string;
+  citizen_task: boolean;
+  launch_gap: boolean;
+  note: string;
+}
+
+/** Pages the contract ID rules cannot hold, with the recorded page-by-page review from ingest/known-gaps.json. */
+function knownGapsSection(rows: { url: string; bucket: string; reason: string | null }[]): string[] {
+  const file = JSON.parse(readFileSync(join(DATA_DIR, "ingest", "known-gaps.json"), "utf8")) as { reviewed: string; pages: KnownGap[] };
+  const review = new Map(file.pages.map((p) => [p.url, p]));
+  const gaps = rows.filter((r) => r.reason !== null && /ID rule/.test(r.reason) && (r.bucket === "fetched" || r.bucket === "failed"));
+  const out: string[] = ["### Known gaps: pages the contract ID rules cannot hold", ""];
+  if (!gaps.length) return [...out, "None."];
+  const yes = (b: boolean) => (b ? "yes" : "no");
+  const reviewed = gaps.filter((r) => review.has(r.url));
+  const unreviewed = gaps.filter((r) => !review.has(r.url));
+  const launch = reviewed.filter((r) => review.get(r.url)!.launch_gap);
+  out.push(
+    `${gaps.length} page(s) have a path that the contract's task or agency ID rule cannot hold (the path has a slash or a capital letter). ` +
+      "The owner accepted them as known gaps (decision on discovery A1-D3); they have no record and do not count against completeness. " +
+      `The A1 worker session read each cached page on ${file.reviewed}, with no new request. The review is recorded in \`ingest/known-gaps.json\`.`,
+    "",
+    `- Citizen-facing pages: ${reviewed.filter((r) => review.get(r.url)!.citizen_task).length}. Each is a round-up article that points to programs; none is a single task with steps.`,
+    `- Launch gaps: ${launch.length}. Content a member of the public can ask for that this dataset does not hold.`,
+    `- Not reviewed (new since the review): ${unreviewed.length}.`,
+    "",
+    table(
+      ["URL", "Bucket", "Page title", "Citizen task", "Launch gap", "Review note"],
+      gaps.map((r) => {
+        const g = review.get(r.url);
+        return g ? [r.url, r.bucket, g.title, yes(g.citizen_task), yes(g.launch_gap), g.note] : [r.url, r.bucket, "", "not reviewed", "not reviewed", ""];
+      }),
+    ),
+    "",
+    "`Navigation Cards Page` stays unmapped: the contract names no record for that page type.",
+  );
+  return out;
 }

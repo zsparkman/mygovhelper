@@ -160,6 +160,16 @@ The job decides what a page is from the page itself:
 
 A page fails, with the reason in the ledger, when the response is not `200`, the body is empty, the bytes do not decode in the page's charset, the page lacks the site's `main` element, or the page's canonical URL names a different page.
 
+### Known gaps
+
+Some pages have a path that the contract ID rules cannot hold, for example `/features/...`, `/challenges/...`, and one agency page whose slug has a slash. These pages get no record. `ingest/known-gaps.json` records a page-by-page review of them: whether each is a citizen task and whether it is a launch gap. `build:dataset` prints the review in `CRAWL_REPORT.md` and marks any such page that the file does not list as not reviewed.
+
+When a refresh reports a page as not reviewed:
+
+1. Read the cached page.
+2. Add an entry for its URL to `ingest/known-gaps.json`.
+3. Run `npm run build:dataset` again.
+
 ### Field mapping: tasks
 
 A task keeps the whole page in `sections[]`, in document order. The parser adds no text and rewrites none.

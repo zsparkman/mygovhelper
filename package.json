@@ -1,0 +1,19 @@
+{
+  "name": "mygovhelper-data",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dataset, contract, and ingestion job for MyGov Helper, an unofficial guide to US government services.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate:contract": "node contract/scripts/validate.mjs",
+    "contract:lock": "node contract/scripts/lock.mjs --write"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}

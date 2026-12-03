@@ -1,0 +1,220 @@
+{
+ "note": "Every fixture record, the saved recon sample it was mapped from, and that sample's SHA-256. Paths are relative to the track root.",
+ "records": [
+  {
+   "record_type": "agency",
+   "id": "social-security-administration",
+   "sample_path": "recon/samples/www.usa.gov/agencies_social-security-administration.html",
+   "sample_sha256": "8fc13f1f02c221843a80706ad79b183004bdb0636d5c50c16ce47b6eef9f28eb",
+   "fetched_url": "https://www.usa.gov/agencies/social-security-administration",
+   "fetched_at": "2026-12-03T19:29:44Z"
+  },
+  {
+   "record_type": "agency",
+   "id": "internal-revenue-service",
+   "sample_path": "recon/samples/www.usa.gov/agencies_internal-revenue-service.html",
+   "sample_sha256": "3ea7c485cdb2028a10ecc7dbb01ffbd168531c6a6eb15f4bac116ceeb74fb083",
+   "fetched_url": "https://www.usa.gov/agencies/internal-revenue-service",
+   "fetched_at": "2026-12-03T19:29:55Z"
+  },
+  {
+   "record_type": "agency",
+   "id": "u-s-citizenship-and-immigration-services",
+   "sample_path": "recon/samples/www.usa.gov/agencies_u-s-citizenship-and-immigration-services.html",
+   "sample_sha256": "24787df4d7b71cdfa5c5b322ab60fb6e9986f6cf2c7987826606dbf0dd934095",
+   "fetched_url": "https://www.usa.gov/agencies/u-s-citizenship-and-immigration-services",
+   "fetched_at": "2026-12-03T19:30:06Z"
+  },
+  {
+   "record_type": "agency",
+   "id": "federal-emergency-management-agency",
+   "sample_path": "recon/samples/www.usa.gov/agencies_federal-emergency-management-agency.html",
+   "sample_sha256": "9749160b0637b8117a15219d58c25841f0c4f8be28ca6462188b540950c07c96",
+   "fetched_url": "https://www.usa.gov/agencies/federal-emergency-management-agency",
+   "fetched_at": "2026-12-03T19:30:17Z"
+  },
+  {
+   "record_type": "agency",
+   "id": "administration-for-children-and-families",
+   "sample_path": "recon/samples/www.usa.gov/agencies_administration-for-children-and-families.html",
+   "sample_sha256": "8ca2e19e14574aff73d993bc997620854cb26ac7a8488ff173a4537e86987869",
+   "fetched_url": "https://www.usa.gov/agencies/administration-for-children-and-families",
+   "fetched_at": "2026-12-03T19:30:29Z"
+  },
+  {
+   "record_type": "agency",
+   "id": "states/california/governor",
+   "sample_path": "recon/samples/www.usa.gov/states_california.html",
+   "sample_sha256": "4e44d562f93924baf005b051df44fc9d5b6f496adbf6eed3c37ae2e27ae8ad3e",
+   "fetched_url": "https://www.usa.gov/states/california",
+   "fetched_at": "2026-12-03T19:32:10Z"
+  },
+  {
+   "record_type": "agency",
+   "id": "states/california/motor-vehicle-office",
+   "sample_path": "recon/samples/www.usa.gov/states_california.html",
+   "sample_sha256": "4e44d562f93924baf005b051df44fc9d5b6f496adbf6eed3c37ae2e27ae8ad3e",
+   "fetched_url": "https://www.usa.gov/states/california",
+   "fetched_at": "2026-12-03T19:32:10Z"
+  },
+  {
+   "record_type": "task",
+   "id": "food-stamps",
+   "sample_path": "recon/samples/www.usa.gov/food-stamps.html",
+   "sample_sha256": "8ad66c7696d68ec946d479d4eb85a41cb19080fbb6e8b3e1e20d74d4b9b98513",
+   "fetched_url": "https://www.usa.gov/food-stamps",
+   "fetched_at": "2026-12-03T19:26:09Z"
+  },
+  {
+   "record_type": "task",
+   "id": "medicaid-chip-insurance",
+   "sample_path": "recon/samples/www.usa.gov/medicaid-chip-insurance.html",
+   "sample_sha256": "a872a9c9673c04e05f0348e3a7a30391e33226b6004e91466e6508ce163dda33",
+   "fetched_url": "https://www.usa.gov/medicaid-chip-insurance",
+   "fetched_at": "2026-12-03T19:26:20Z"
+  },
+  {
+   "record_type": "task",
+   "id": "child-support",
+   "sample_path": "recon/samples/www.usa.gov/child-support.html",
+   "sample_sha256": "d460f02b542695530f3095442221756367818a4723b7c9fe46ee11febba7464e",
+   "fetched_url": "https://www.usa.gov/child-support",
+   "fetched_at": "2026-12-03T19:32:44Z"
+  },
+  {
+   "record_type": "task",
+   "id": "social-security-card",
+   "sample_path": "recon/samples/www.usa.gov/social-security-card.html",
+   "sample_sha256": "066f33e8e5939fd4fc9150f0e2374d8e2010bb04e379a07a9b8ff7441e808363",
+   "fetched_url": "https://www.usa.gov/social-security-card",
+   "fetched_at": "2026-12-03T19:27:06Z"
+  },
+  {
+   "record_type": "task",
+   "id": "register-to-vote",
+   "sample_path": "recon/samples/www.usa.gov/register-to-vote.html",
+   "sample_sha256": "482f62c31f0bcd9ed4224c9c74f8ff0caf59a24b6ecc3756ca2dda183e60b4eb",
+   "fetched_url": "https://www.usa.gov/register-to-vote",
+   "fetched_at": "2026-12-03T19:26:32Z"
+  },
+  {
+   "record_type": "task",
+   "id": "apply-adult-passport",
+   "sample_path": "recon/samples/www.usa.gov/apply-adult-passport.html",
+   "sample_sha256": "24b674e332a54dada1865d1d6a66c8e289d94b25929a00e4e1db086ddb318862",
+   "fetched_url": "https://www.usa.gov/apply-adult-passport",
+   "fetched_at": "2026-12-03T19:26:54Z"
+  },
+  {
+   "record_type": "task",
+   "id": "real-id",
+   "sample_path": "recon/samples/www.usa.gov/real-id.html",
+   "sample_sha256": "1bc9f335a84059e9121dc191b8f7d8f2ab32b6d5f3181aeb5aa29ec863475aca",
+   "fetched_url": "https://www.usa.gov/real-id",
+   "fetched_at": "2026-12-03T19:26:43Z"
+  },
+  {
+   "record_type": "task",
+   "id": "birth-certificate",
+   "sample_path": "recon/samples/www.usa.gov/birth-certificate.html",
+   "sample_sha256": "b7166811a07542b500dbb4f686d15609ab30bfca021b2adc186e65279f002a9f",
+   "fetched_url": "https://www.usa.gov/birth-certificate",
+   "fetched_at": "2026-12-03T19:25:58Z"
+  },
+  {
+   "record_type": "task",
+   "id": "name-change",
+   "sample_path": "recon/samples/www.usa.gov/name-change.html",
+   "sample_sha256": "dbfbe391979e0f95e394539249f303cb04f35540929050b25e1414287d82269f",
+   "fetched_url": "https://www.usa.gov/name-change",
+   "fetched_at": "2026-12-03T19:28:13Z"
+  },
+  {
+   "record_type": "task",
+   "id": "naturalization",
+   "sample_path": "recon/samples/www.usa.gov/naturalization.html",
+   "sample_sha256": "a2d37175ddefb4379aea275d1293ab7fbe83dd117800c52ce07efbb1c1d7b8c5",
+   "fetched_url": "https://www.usa.gov/naturalization",
+   "fetched_at": "2026-12-03T19:28:02Z"
+  },
+  {
+   "record_type": "life_event",
+   "id": "early-childhood",
+   "sample_path": "recon/samples/www.usa.gov/early-childhood.html",
+   "sample_sha256": "a65ae374640b8e6f2148056d56799dc19cf9794bcc977e597b5099ded23c3cac",
+   "fetched_url": "https://www.usa.gov/early-childhood",
+   "fetched_at": "2026-12-03T19:28:47Z"
+  },
+  {
+   "record_type": "life_event",
+   "id": "adulthood",
+   "sample_path": "recon/samples/www.usa.gov/adulthood.html",
+   "sample_sha256": "ece42d0a0da75992a43fb8f517de2acce4f007e16630835a4252d11c2ca8b1a6",
+   "fetched_url": "https://www.usa.gov/adulthood",
+   "fetched_at": "2026-12-03T19:28:58Z"
+  },
+  {
+   "record_type": "state_version",
+   "id": "medicaid-chip-insurance.AK.medicaid-state-contacts",
+   "sample_path": "recon/samples/www.medicaid.gov/about-us_where-can-people-get-help-medicaid-chip.html",
+   "sample_sha256": "317c89fb85bcc22cb1f8cc19f63e4f54d30f0cc57548f71970595d90d990332c",
+   "fetched_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+   "fetched_at": "2026-12-03T19:30:56Z",
+   "locator": "h3#AK"
+  },
+  {
+   "record_type": "state_version",
+   "id": "medicaid-chip-insurance.AS.medicaid-state-contacts",
+   "sample_path": "recon/samples/www.medicaid.gov/about-us_where-can-people-get-help-medicaid-chip.html",
+   "sample_sha256": "317c89fb85bcc22cb1f8cc19f63e4f54d30f0cc57548f71970595d90d990332c",
+   "fetched_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+   "fetched_at": "2026-12-03T19:30:56Z",
+   "locator": "h3#AS"
+  },
+  {
+   "record_type": "state_version",
+   "id": "medicaid-chip-insurance.CA.medicaid-state-contacts",
+   "sample_path": "recon/samples/www.medicaid.gov/about-us_where-can-people-get-help-medicaid-chip.html",
+   "sample_sha256": "317c89fb85bcc22cb1f8cc19f63e4f54d30f0cc57548f71970595d90d990332c",
+   "fetched_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+   "fetched_at": "2026-12-03T19:30:56Z",
+   "locator": "h3#CA"
+  },
+  {
+   "record_type": "state_version",
+   "id": "real-id.CA.state-motor-vehicle-services",
+   "sample_path": "recon/samples/www.usa.gov/state-motor-vehicle-services.html",
+   "sample_sha256": "8570dee96d0ec947f4e4b41a80f18973caa237a96c4c5f052e98226a89534dba",
+   "fetched_url": "https://www.usa.gov/state-motor-vehicle-services",
+   "fetched_at": "2026-12-03T19:30:40Z",
+   "locator": "ul#statelist a#CA"
+  },
+  {
+   "record_type": "state_version",
+   "id": "real-id.DC.state-motor-vehicle-services",
+   "sample_path": "recon/samples/www.usa.gov/state-motor-vehicle-services.html",
+   "sample_sha256": "8570dee96d0ec947f4e4b41a80f18973caa237a96c4c5f052e98226a89534dba",
+   "fetched_url": "https://www.usa.gov/state-motor-vehicle-services",
+   "fetched_at": "2026-12-03T19:30:40Z",
+   "locator": "ul#statelist a#DC"
+  },
+  {
+   "record_type": "state_version",
+   "id": "real-id.GU.state-motor-vehicle-services",
+   "sample_path": "recon/samples/www.usa.gov/state-motor-vehicle-services.html",
+   "sample_sha256": "8570dee96d0ec947f4e4b41a80f18973caa237a96c4c5f052e98226a89534dba",
+   "fetched_url": "https://www.usa.gov/state-motor-vehicle-services",
+   "fetched_at": "2026-12-03T19:30:40Z",
+   "locator": "ul#statelist a#GU"
+  },
+  {
+   "record_type": "state_version",
+   "id": "birth-certificate.CA.cdc-w2w",
+   "sample_path": "recon/samples/www.cdc.gov/nchs_w2w_california.htm",
+   "sample_sha256": "c878330e6d111735e46eb68c8f6453e1081d8c207dc64107809333b4bfe7cc8f",
+   "fetched_url": "https://www.cdc.gov/nchs/w2w/california.htm",
+   "fetched_at": "2026-12-03T19:31:20Z",
+   "locator": "h2 Birth"
+  }
+ ]
+}

@@ -1,0 +1,2412 @@
+{
+ "contract_version": "1.0.0",
+ "disclaimer": "MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer.",
+ "state_input": {
+  "accepted_values_file": "jurisdictions.json",
+  "normalization": "Trim surrounding whitespace. Compare without regard to case. Accept a value equal to a jurisdiction code or to a jurisdiction name. Reject everything else with the invalid_state error.",
+  "accepted_value_format": "Name (CODE)"
+ },
+ "messages": {
+  "no_state_record": "No state-specific record. See the federal guidance and the state's official site.",
+  "no_match_guidance": "No life event or task in the dataset matches this situation.",
+  "no_match_office": "No agency or office in the dataset matches this topic."
+ },
+ "error_delivery": "A tool execution error is a result with isError true whose content[0] is a text block holding the JSON of error_schema. No structuredContent accompanies an error. A success result carries structuredContent that validates against outputSchema, and content[0] holds the same JSON as text.",
+ "error_schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "error",
+   "disclaimer"
+  ],
+  "properties": {
+   "error": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "code",
+     "field",
+     "message",
+     "received",
+     "accepted_values",
+     "suggestions"
+    ],
+    "properties": {
+     "code": {
+      "enum": [
+       "invalid_state",
+       "invalid_input",
+       "not_found",
+       "internal_error"
+      ]
+     },
+     "field": {
+      "anyOf": [
+       {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     },
+     "received": {
+      "anyOf": [
+       {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 120
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The rejected value, cut to 120 characters."
+     },
+     "accepted_values": {
+      "anyOf": [
+       {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 120
+        }
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "For invalid_state: every accepted state and territory as 'Name (CODE)'."
+     },
+     "suggestions": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160
+      },
+      "description": "For not_found: the closest known IDs."
+     }
+    }
+   },
+   "disclaimer": {
+    "const": "MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer."
+   }
+  },
+  "description": "Tool execution error. Returned with isError true as the JSON text of content[0]; no structuredContent is sent with an error."
+ },
+ "tools": [
+  {
+   "name": "find_guidance",
+   "title": "Find government guidance",
+   "description": "Finds unofficial, source-linked guidance for a life situation that involves US government services, such as having a child or becoming an adult. Returns the matching USA.gov life event and a summary of each of its tasks in the source's order, with task IDs and links to the official pages. Applies when a person describes a situation and needs to know which government tasks relate to it. An optional US state or territory adds whether state-specific records exist for each task.",
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "situation"
+    ],
+    "properties": {
+     "situation": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 300,
+      "description": "The situation in plain words, for example 'having a child'."
+     },
+     "state": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60,
+      "description": "Optional. A US state, the District of Columbia, or a US territory, as a two-letter code (CA) or a full name (California). Case does not matter. Any other value is rejected with the list of accepted values."
+     }
+    }
+   },
+   "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "status",
+     "match_kind",
+     "life_event",
+     "tasks",
+     "other_items",
+     "state",
+     "message",
+     "source_url",
+     "source_name",
+     "last_checked",
+     "dataset_version",
+     "truncated",
+     "disclaimer"
+    ],
+    "properties": {
+     "status": {
+      "enum": [
+       "matched",
+       "no_match"
+      ]
+     },
+     "match_kind": {
+      "enum": [
+       "life_event",
+       "task",
+       null
+      ]
+     },
+     "life_event": {
+      "anyOf": [
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "title",
+         "summary",
+         "source_url",
+         "source_name",
+         "source_last_updated",
+         "last_checked"
+        ],
+        "properties": {
+         "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 120
+         },
+         "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+         },
+         "summary": {
+          "anyOf": [
+           {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "source_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "maxLength": 2048,
+          "description": "The official page this record was read from."
+         },
+         "source_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "The publisher of the source page, for attribution. Naming a source implies no endorsement."
+         },
+         "source_last_updated": {
+          "anyOf": [
+           {
+            "type": "string",
+            "format": "date",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The source page's own last-updated date. Null when the page states none."
+         },
+         "last_checked": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+          "description": "When the ingestion job last fetched the source page, in UTC."
+         }
+        }
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "tasks": {
+      "type": "array",
+      "maxItems": 25,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "position",
+        "id",
+        "title",
+        "summary",
+        "varies_by_state",
+        "state_version_count",
+        "source_url",
+        "source_name",
+        "source_last_updated",
+        "last_checked"
+       ],
+       "properties": {
+        "position": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "id": {
+         "type": "string",
+         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+         "maxLength": 120
+        },
+        "title": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 300
+        },
+        "summary": {
+         "anyOf": [
+          {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 2000
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "varies_by_state": {
+         "type": "boolean"
+        },
+        "state_version_count": {
+         "anyOf": [
+          {
+           "type": "integer",
+           "minimum": 0
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "description": "How many state-specific records exist for this task in the requested state. Null when no state was given."
+        },
+        "source_url": {
+         "type": "string",
+         "format": "uri",
+         "pattern": "^https?://",
+         "maxLength": 2048,
+         "description": "The official page this record was read from."
+        },
+        "source_name": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 80,
+         "description": "The publisher of the source page, for attribution. Naming a source implies no endorsement."
+        },
+        "source_last_updated": {
+         "anyOf": [
+          {
+           "type": "string",
+           "format": "date",
+           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "description": "The source page's own last-updated date. Null when the page states none."
+        },
+        "last_checked": {
+         "type": "string",
+         "format": "date-time",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+         "description": "When the ingestion job last fetched the source page, in UTC."
+        }
+       }
+      }
+     },
+     "other_items": {
+      "type": "array",
+      "maxItems": 25,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "position",
+        "title",
+        "summary",
+        "url",
+        "kind"
+       ],
+       "properties": {
+        "position": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "title": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 300
+        },
+        "summary": {
+         "anyOf": [
+          {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 1000
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "url": {
+         "type": "string",
+         "format": "uri",
+         "pattern": "^https?://",
+         "maxLength": 2048
+        },
+        "kind": {
+         "enum": [
+          "hub",
+          "other",
+          "unresolved"
+         ]
+        }
+       }
+      },
+      "description": "Cards on the life-event page that are not tasks in the dataset, with their official links."
+     },
+     "state": {
+      "anyOf": [
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "code",
+         "name"
+        ],
+        "properties": {
+         "code": {
+          "type": "string",
+          "enum": [
+           "AL",
+           "AK",
+           "AS",
+           "AZ",
+           "AR",
+           "CA",
+           "CO",
+           "CT",
+           "DE",
+           "DC",
+           "FM",
+           "FL",
+           "GA",
+           "GU",
+           "HI",
+           "ID",
+           "IL",
+           "IN",
+           "IA",
+           "KS",
+           "KY",
+           "LA",
+           "ME",
+           "MD",
+           "MA",
+           "MI",
+           "MN",
+           "MS",
+           "MO",
+           "MT",
+           "NE",
+           "NV",
+           "NH",
+           "NJ",
+           "NM",
+           "NY",
+           "NC",
+           "ND",
+           "MP",
+           "OH",
+           "OK",
+           "OR",
+           "PA",
+           "PR",
+           "PW",
+           "RI",
+           "SC",
+           "SD",
+           "TN",
+           "TX",
+           "VI",
+           "UT",
+           "VT",
+           "VA",
+           "WA",
+           "WV",
+           "WI",
+           "WY"
+          ]
+         },
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+         }
+        }
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "source_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "maxLength": 2048,
+      "description": "The official page behind the primary record in this response. When nothing matched, the home page of the dataset's primary source."
+     },
+     "source_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+     },
+     "last_checked": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "When the primary record's source page was last fetched. When nothing matched, when the dataset was generated."
+     },
+     "dataset_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+     },
+     "truncated": {
+      "type": "boolean",
+      "description": "True when the response was cut to fit the tool's size limit."
+     },
+     "disclaimer": {
+      "const": "MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer."
+     }
+    },
+    "description": "Task summaries and IDs, never full tasks (disposition 29)."
+   },
+   "errors": [
+    {
+     "code": "invalid_input",
+     "field": "situation",
+     "when": "situation is missing, shorter than 2 characters, or longer than 300",
+     "returns": "message names the field and the accepted form"
+    },
+    {
+     "code": "invalid_state",
+     "field": "state",
+     "when": "state is not an accepted two-letter code or full name",
+     "returns": "accepted_values lists every entry of jurisdictions.json as 'Name (CODE)'"
+    },
+    {
+     "code": "internal_error",
+     "field": null,
+     "when": "the bundled dataset cannot be read",
+     "returns": "message says the dataset is unavailable and gives the support contact page"
+    }
+   ],
+   "limits": {
+    "max_response_bytes": 24000,
+    "max_tasks": 25,
+    "max_other_items": 25,
+    "over_limit": "Drop items from the end of tasks, then other_items, and set truncated to true."
+   }
+  },
+  {
+   "name": "get_task",
+   "title": "Get task steps",
+   "description": "Returns one government task in full: the sections of the official USA.gov page in their original order, its links, the source's last-updated date, and when the page was last checked. With an optional US state or territory, also returns that state's office contacts for the task when a record exists. Applies when a person needs the details of one task and its task ID is known.",
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "task_id"
+    ],
+    "properties": {
+     "task_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 120,
+      "minLength": 1,
+      "description": "A task ID, for example 'birth-certificate'."
+     },
+     "state": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60,
+      "description": "Optional. A US state, the District of Columbia, or a US territory, as a two-letter code (CA) or a full name (California). Case does not matter. Any other value is rejected with the list of accepted values."
+     }
+    }
+   },
+   "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "task",
+     "state",
+     "source_last_updated",
+     "source_url",
+     "source_name",
+     "last_checked",
+     "dataset_version",
+     "truncated",
+     "disclaimer"
+    ],
+    "properties": {
+     "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "record_type",
+       "title",
+       "summary",
+       "page_type",
+       "topics",
+       "who_qualifies",
+       "steps",
+       "documents_needed",
+       "cost",
+       "time",
+       "where_to_do_it",
+       "responsible_agency",
+       "sections",
+       "related",
+       "varies_by_state",
+       "varies_by_state_basis",
+       "state_routing",
+       "source_url",
+       "source_name",
+       "source_last_updated",
+       "last_checked"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 120,
+        "description": "Stable ID: the USA.gov URL path without the leading slash."
+       },
+       "record_type": {
+        "const": "task"
+       },
+       "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+       },
+       "summary": {
+        "anyOf": [
+         {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "The page's intro paragraph."
+       },
+       "page_type": {
+        "const": "Standard Page",
+        "description": "The page's own data-pagetype. Only Standard pages are tasks."
+       },
+       "topics": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 200
+        },
+        "description": "The page's breadcrumb trail without Home and without the page itself."
+       },
+       "who_qualifies": {
+        "anyOf": [
+         {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "section_indexes"
+          ],
+          "properties": {
+           "section_indexes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+             "type": "integer",
+             "minimum": 0
+            }
+           }
+          },
+          "description": "Zero-based indexes into sections[], in page order."
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Who qualifies. Points at the page's own sections whose heading matches the frozen pattern for this field (mapping.json). Null when no heading matches. Null never means none, free, or not required."
+       },
+       "steps": {
+        "anyOf": [
+         {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "section_indexes"
+          ],
+          "properties": {
+           "section_indexes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+             "type": "integer",
+             "minimum": 0
+            }
+           }
+          },
+          "description": "Zero-based indexes into sections[], in page order."
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Steps in order. Points at the page's own sections whose heading matches the frozen pattern for this field (mapping.json). Null when no heading matches. Null never means none, free, or not required."
+       },
+       "documents_needed": {
+        "anyOf": [
+         {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "section_indexes"
+          ],
+          "properties": {
+           "section_indexes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+             "type": "integer",
+             "minimum": 0
+            }
+           }
+          },
+          "description": "Zero-based indexes into sections[], in page order."
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Documents needed. Points at the page's own sections whose heading matches the frozen pattern for this field (mapping.json). Null when no heading matches. Null never means none, free, or not required."
+       },
+       "cost": {
+        "anyOf": [
+         {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "section_indexes"
+          ],
+          "properties": {
+           "section_indexes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+             "type": "integer",
+             "minimum": 0
+            }
+           }
+          },
+          "description": "Zero-based indexes into sections[], in page order."
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Cost. Points at the page's own sections whose heading matches the frozen pattern for this field (mapping.json). Null when no heading matches. Null never means none, free, or not required."
+       },
+       "time": {
+        "anyOf": [
+         {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "section_indexes"
+          ],
+          "properties": {
+           "section_indexes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+             "type": "integer",
+             "minimum": 0
+            }
+           }
+          },
+          "description": "Zero-based indexes into sections[], in page order."
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Time. Points at the page's own sections whose heading matches the frozen pattern for this field (mapping.json). Null when no heading matches. Null never means none, free, or not required."
+       },
+       "where_to_do_it": {
+        "anyOf": [
+         {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "section_indexes"
+          ],
+          "properties": {
+           "section_indexes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+             "type": "integer",
+             "minimum": 0
+            }
+           }
+          },
+          "description": "Zero-based indexes into sections[], in page order."
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Where to do it. Points at the page's own sections whose heading matches the frozen pattern for this field (mapping.json). Null when no heading matches. Null never means none, free, or not required."
+       },
+       "responsible_agency": {
+        "anyOf": [
+         {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "agency_id",
+            "name"
+           ],
+           "properties": {
+            "agency_id": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 160
+            },
+            "name": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 300
+            }
+           }
+          }
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Agency records whose website host the page links to (mapping.json, responsible_agency). Null when the page links to no agency in the dataset. This is a link-based association, not a statement by the source."
+       },
+       "sections": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "heading",
+          "level",
+          "container",
+          "items",
+          "links"
+         ],
+         "properties": {
+          "heading": {
+           "anyOf": [
+            {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 500
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "The section heading as the page states it. Null for content that comes before the first heading."
+          },
+          "level": {
+           "type": "integer",
+           "minimum": 2,
+           "maximum": 6,
+           "description": "The heading level in the source markup."
+          },
+          "container": {
+           "enum": [
+            "body",
+            "accordion"
+           ],
+           "description": "accordion when the source shows the section inside a collapsed accordion panel."
+          },
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "kind",
+             "text"
+            ],
+            "properties": {
+             "kind": {
+              "enum": [
+               "paragraph",
+               "bullet",
+               "numbered",
+               "table_header",
+               "table_row",
+               "notice"
+              ],
+              "description": "numbered only where the source uses an ordered list. notice is an alert box. Table cells are joined with ' | '."
+             },
+             "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8000
+             },
+             "depth": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6,
+              "description": "List nesting depth. Present on bullet and numbered items."
+             }
+            }
+           }
+          },
+          "links": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "text",
+             "url"
+            ],
+            "properties": {
+             "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+             },
+             "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://",
+              "maxLength": 2048
+             }
+            }
+           },
+           "description": "Every link in the section, in page order, with absolute URLs."
+          }
+         }
+        },
+        "description": "The page's own structure in document order. Nothing is dropped; a section no field points at stays here."
+       },
+       "related": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "title",
+          "url",
+          "summary"
+         ],
+         "properties": {
+          "title": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 300
+          },
+          "url": {
+           "type": "string",
+           "format": "uri",
+           "pattern": "^https?://",
+           "maxLength": 2048
+          },
+          "summary": {
+           "anyOf": [
+            {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 1000
+            },
+            {
+             "type": "null"
+            }
+           ]
+          }
+         }
+        },
+        "description": "Related-content cards. They link to other pages and are not sections of this task."
+       },
+       "varies_by_state": {
+        "type": "boolean",
+        "description": "True when the page routes the reader to a state-level source or says the answer depends on the state. False means neither was detected. False never means the task is the same in every state."
+       },
+       "varies_by_state_basis": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+         "enum": [
+          "state_link",
+          "state_text"
+         ]
+        }
+       },
+       "state_routing": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "text",
+          "url",
+          "kind",
+          "source_id",
+          "section_index"
+         ],
+         "properties": {
+          "text": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 500
+          },
+          "url": {
+           "type": "string",
+           "format": "uri",
+           "pattern": "^https?://",
+           "maxLength": 2048
+          },
+          "kind": {
+           "enum": [
+            "rostered_source",
+            "usa_gov_state_directory",
+            "state_link_text"
+           ]
+          },
+          "source_id": {
+           "anyOf": [
+            {
+             "type": "string",
+             "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+             "maxLength": 120
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "section_index": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "description": "The page's own links that send the reader to a state-level directory or source."
+       },
+       "source_url": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https?://",
+        "maxLength": 2048,
+        "description": "The official page this record was read from."
+       },
+       "source_name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80,
+        "description": "The publisher of the source page, for attribution. Naming a source implies no endorsement."
+       },
+       "source_last_updated": {
+        "anyOf": [
+         {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "The source page's own last-updated date. Null when the page states none."
+       },
+       "last_checked": {
+        "type": "string",
+        "format": "date-time",
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+        "description": "When the ingestion job last fetched the source page, in UTC."
+       }
+      },
+      "description": "One USA.gov Standard page: a government task. Federal source text, kept in the page's own structure.",
+      "allOf": [
+       {
+        "if": {
+         "properties": {
+          "varies_by_state": {
+           "const": false
+          }
+         }
+        },
+        "then": {
+         "properties": {
+          "varies_by_state_basis": {
+           "maxItems": 0
+          },
+          "state_routing": {
+           "maxItems": 0
+          }
+         }
+        },
+        "else": {
+         "properties": {
+          "varies_by_state_basis": {
+           "minItems": 1
+          }
+         }
+        }
+       }
+      ]
+     },
+     "state": {
+      "anyOf": [
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "code",
+         "name",
+         "status",
+         "message",
+         "versions",
+         "directory_links"
+        ],
+        "properties": {
+         "code": {
+          "type": "string",
+          "enum": [
+           "AL",
+           "AK",
+           "AS",
+           "AZ",
+           "AR",
+           "CA",
+           "CO",
+           "CT",
+           "DE",
+           "DC",
+           "FM",
+           "FL",
+           "GA",
+           "GU",
+           "HI",
+           "ID",
+           "IL",
+           "IN",
+           "IA",
+           "KS",
+           "KY",
+           "LA",
+           "ME",
+           "MD",
+           "MA",
+           "MI",
+           "MN",
+           "MS",
+           "MO",
+           "MT",
+           "NE",
+           "NV",
+           "NH",
+           "NJ",
+           "NM",
+           "NY",
+           "NC",
+           "ND",
+           "MP",
+           "OH",
+           "OK",
+           "OR",
+           "PA",
+           "PR",
+           "PW",
+           "RI",
+           "SC",
+           "SD",
+           "TN",
+           "TX",
+           "VI",
+           "UT",
+           "VT",
+           "VA",
+           "WA",
+           "WV",
+           "WI",
+           "WY"
+          ]
+         },
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+         },
+         "status": {
+          "enum": [
+           "found",
+           "no_state_record"
+          ]
+         },
+         "message": {
+          "enum": [
+           null,
+           "No state-specific record. See the federal guidance and the state's official site."
+          ]
+         },
+         "versions": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "id",
+            "record_type",
+            "task_id",
+            "jurisdiction",
+            "jurisdiction_name",
+            "source_id",
+            "office_name",
+            "office_url",
+            "links",
+            "phones",
+            "address_lines",
+            "fee",
+            "hours",
+            "notes",
+            "source_url",
+            "source_name",
+            "source_last_updated",
+            "last_checked"
+           ],
+           "properties": {
+            "id": {
+             "type": "string",
+             "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.[A-Z]{2}\\.[a-z0-9]+(-[a-z0-9]+)*$",
+             "maxLength": 200,
+             "description": "{task_id}.{jurisdiction}.{source_id}"
+            },
+            "record_type": {
+             "const": "state_version"
+            },
+            "task_id": {
+             "type": "string",
+             "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+             "maxLength": 120
+            },
+            "jurisdiction": {
+             "type": "string",
+             "enum": [
+              "AL",
+              "AK",
+              "AS",
+              "AZ",
+              "AR",
+              "CA",
+              "CO",
+              "CT",
+              "DE",
+              "DC",
+              "FM",
+              "FL",
+              "GA",
+              "GU",
+              "HI",
+              "ID",
+              "IL",
+              "IN",
+              "IA",
+              "KS",
+              "KY",
+              "LA",
+              "ME",
+              "MD",
+              "MA",
+              "MI",
+              "MN",
+              "MS",
+              "MO",
+              "MT",
+              "NE",
+              "NV",
+              "NH",
+              "NJ",
+              "NM",
+              "NY",
+              "NC",
+              "ND",
+              "MP",
+              "OH",
+              "OK",
+              "OR",
+              "PA",
+              "PR",
+              "PW",
+              "RI",
+              "SC",
+              "SD",
+              "TN",
+              "TX",
+              "VI",
+              "UT",
+              "VT",
+              "VA",
+              "WA",
+              "WV",
+              "WI",
+              "WY"
+             ]
+            },
+            "jurisdiction_name": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 60
+            },
+            "source_id": {
+             "type": "string",
+             "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+             "maxLength": 120,
+             "description": "The state-layer source: a USA.gov state directory slug, or a rostered source ID from mapping.json."
+            },
+            "office_name": {
+             "anyOf": [
+              {
+               "type": "string",
+               "minLength": 1,
+               "maxLength": 200
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "office_url": {
+             "anyOf": [
+              {
+               "type": "string",
+               "format": "uri",
+               "pattern": "^https?://",
+               "maxLength": 2048
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "links": {
+             "type": "array",
+             "maxItems": 12,
+             "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+               "label",
+               "url"
+              ],
+              "properties": {
+               "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+               },
+               "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https?://",
+                "maxLength": 2048
+               }
+              }
+             }
+            },
+            "phones": {
+             "type": "array",
+             "maxItems": 12,
+             "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+               "label",
+               "number",
+               "as_stated"
+              ],
+              "properties": {
+               "label": {
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "number": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+               },
+               "as_stated": {
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "description": "The source's one contact line that carries this number."
+               }
+              }
+             }
+            },
+            "address_lines": {
+             "anyOf": [
+              {
+               "type": "array",
+               "minItems": 1,
+               "maxItems": 6,
+               "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+               }
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "fee": {
+             "anyOf": [
+              {
+               "type": "object",
+               "additionalProperties": false,
+               "required": [
+                "label",
+                "text"
+               ],
+               "properties": {
+                "label": {
+                 "type": "string",
+                 "minLength": 1,
+                 "maxLength": 80
+                },
+                "text": {
+                 "type": "string",
+                 "minLength": 1,
+                 "maxLength": 80
+                }
+               }
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "hours": {
+             "anyOf": [
+              {
+               "type": "string",
+               "minLength": 1,
+               "maxLength": 160
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "notes": {
+             "type": "array",
+             "maxItems": 5,
+             "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+             },
+             "description": "Short factual statements only, such as a relay number. Never a copied paragraph."
+            },
+            "source_url": {
+             "type": "string",
+             "format": "uri",
+             "pattern": "^https?://",
+             "maxLength": 2048,
+             "description": "The official page this record was read from."
+            },
+            "source_name": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 80,
+             "description": "The publisher of the source page, for attribution. Naming a source implies no endorsement."
+            },
+            "source_last_updated": {
+             "anyOf": [
+              {
+               "type": "string",
+               "format": "date",
+               "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "The source page's own last-updated date. Null when the page states none."
+            },
+            "last_checked": {
+             "type": "string",
+             "format": "date-time",
+             "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+             "description": "When the ingestion job last fetched the source page, in UTC."
+            }
+           },
+           "description": "State-specific facts for one task in one state or territory from one source. Facts and links only (disposition 22): every string is length-capped and no field holds prose."
+          }
+         },
+         "directory_links": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "text",
+            "url"
+           ],
+           "properties": {
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 500
+            },
+            "url": {
+             "type": "string",
+             "format": "uri",
+             "pattern": "^https?://",
+             "maxLength": 2048
+            }
+           }
+          },
+          "description": "The task page's own state-routing links."
+         }
+        }
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "source_last_updated": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date",
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The source page's own last-updated date. Null when the page states none."
+     },
+     "source_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "maxLength": 2048,
+      "description": "The official page behind the primary record in this response. When nothing matched, the home page of the dataset's primary source."
+     },
+     "source_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+     },
+     "last_checked": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "When the primary record's source page was last fetched. When nothing matched, when the dataset was generated."
+     },
+     "dataset_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+     },
+     "truncated": {
+      "type": "boolean",
+      "description": "True when the response was cut to fit the tool's size limit."
+     },
+     "disclaimer": {
+      "const": "MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer."
+     }
+    },
+    "description": "One task."
+   },
+   "errors": [
+    {
+     "code": "invalid_input",
+     "field": "task_id",
+     "when": "task_id is missing or is not lowercase letters, digits, and hyphens",
+     "returns": "message names the field and the accepted form"
+    },
+    {
+     "code": "not_found",
+     "field": "task_id",
+     "when": "no task has this ID",
+     "returns": "suggestions lists up to 10 of the closest task IDs"
+    },
+    {
+     "code": "invalid_state",
+     "field": "state",
+     "when": "state is not an accepted two-letter code or full name",
+     "returns": "accepted_values lists every entry of jurisdictions.json as 'Name (CODE)'"
+    },
+    {
+     "code": "internal_error",
+     "field": null,
+     "when": "the bundled dataset cannot be read",
+     "returns": "message says the dataset is unavailable and gives the support contact page"
+    }
+   ],
+   "limits": {
+    "max_response_bytes": 64000,
+    "max_tasks": 1,
+    "max_state_versions": 10,
+    "over_limit": "Drop sections from the end of task.sections, null every field reference that points at a dropped section, and set truncated to true."
+   }
+  },
+  {
+   "name": "find_office",
+   "title": "Find an agency or office",
+   "description": "Finds contact details for a US federal agency or a state government office by topic or name: website, contact page, phone numbers, and mailing address as USA.gov lists them. An optional US state or territory limits the results to that state's offices. Applies when a person needs to reach an agency or office.",
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "topic"
+    ],
+    "properties": {
+     "topic": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 200,
+      "description": "A topic or an agency name, for example 'social security' or 'motor vehicles'."
+     },
+     "state": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60,
+      "description": "Optional. A US state, the District of Columbia, or a US territory, as a two-letter code (CA) or a full name (California). Case does not matter. Any other value is rejected with the list of accepted values."
+     }
+    }
+   },
+   "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "status",
+     "offices",
+     "state",
+     "message",
+     "source_url",
+     "source_name",
+     "last_checked",
+     "dataset_version",
+     "truncated",
+     "disclaimer"
+    ],
+    "properties": {
+     "status": {
+      "enum": [
+       "matched",
+       "no_match"
+      ]
+     },
+     "offices": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "record_type",
+        "kind",
+        "name",
+        "acronym",
+        "description",
+        "jurisdiction",
+        "office_type",
+        "website",
+        "contact_url",
+        "phones",
+        "office_locator_links",
+        "address",
+        "popular_services",
+        "other_fields",
+        "source_url",
+        "source_name",
+        "source_last_updated",
+        "last_checked"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "pattern": "^([a-z0-9]+(-[a-z0-9]+)*|states/[a-z0-9-]+/[a-z0-9-]+)$",
+         "maxLength": 160,
+         "description": "Federal agency: the slug after /agencies/. State office: states/{state slug}/{office type}, from the /states/ page path and the page's own field name."
+        },
+        "record_type": {
+         "const": "agency"
+        },
+        "kind": {
+         "enum": [
+          "federal_agency",
+          "state_office"
+         ]
+        },
+        "name": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 300
+        },
+        "acronym": {
+         "anyOf": [
+          {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 40
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "description": {
+         "anyOf": [
+          {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 4000
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "description": "What the agency handles: the intro paragraph of its USA.gov page. Always null for a state office."
+        },
+        "jurisdiction": {
+         "anyOf": [
+          {
+           "type": "string",
+           "enum": [
+            "AL",
+            "AK",
+            "AS",
+            "AZ",
+            "AR",
+            "CA",
+            "CO",
+            "CT",
+            "DE",
+            "DC",
+            "FM",
+            "FL",
+            "GA",
+            "GU",
+            "HI",
+            "ID",
+            "IL",
+            "IN",
+            "IA",
+            "KS",
+            "KY",
+            "LA",
+            "ME",
+            "MD",
+            "MA",
+            "MI",
+            "MN",
+            "MS",
+            "MO",
+            "MT",
+            "NE",
+            "NV",
+            "NH",
+            "NJ",
+            "NM",
+            "NY",
+            "NC",
+            "ND",
+            "MP",
+            "OH",
+            "OK",
+            "OR",
+            "PA",
+            "PR",
+            "PW",
+            "RI",
+            "SC",
+            "SD",
+            "TN",
+            "TX",
+            "VI",
+            "UT",
+            "VT",
+            "VA",
+            "WA",
+            "WV",
+            "WI",
+            "WY"
+           ]
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "description": "Null for a federal agency. The state or territory code for a state office."
+        },
+        "office_type": {
+         "anyOf": [
+          {
+           "type": "string",
+           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+           "maxLength": 80
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "description": "For a state office: the USA.gov field name, for example motor-vehicle-office."
+        },
+        "website": {
+         "anyOf": [
+          {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "text",
+            "url"
+           ],
+           "properties": {
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 300
+            },
+            "url": {
+             "type": "string",
+             "format": "uri",
+             "pattern": "^https?://",
+             "maxLength": 2048
+            }
+           }
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "contact_url": {
+         "anyOf": [
+          {
+           "type": "string",
+           "format": "uri",
+           "pattern": "^https?://",
+           "maxLength": 2048
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "phones": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "label",
+           "number"
+          ],
+          "properties": {
+           "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+           },
+           "number": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+           }
+          }
+         },
+         "description": "Each number as the page states it, under the page's own label."
+        },
+        "office_locator_links": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "text",
+           "url"
+          ],
+          "properties": {
+           "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+           },
+           "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://",
+            "maxLength": 2048
+           }
+          }
+         }
+        },
+        "address": {
+         "anyOf": [
+          {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "street_1",
+            "street_2",
+            "city",
+            "state",
+            "zip"
+           ],
+           "properties": {
+            "street_1": {
+             "anyOf": [
+              {
+               "type": "string",
+               "minLength": 1,
+               "maxLength": 200
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "street_2": {
+             "anyOf": [
+              {
+               "type": "string",
+               "minLength": 1,
+               "maxLength": 200
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "city": {
+             "anyOf": [
+              {
+               "type": "string",
+               "minLength": 1,
+               "maxLength": 120
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "state": {
+             "anyOf": [
+              {
+               "type": "string",
+               "minLength": 1,
+               "maxLength": 40
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "zip": {
+             "anyOf": [
+              {
+               "type": "string",
+               "minLength": 1,
+               "maxLength": 20
+              },
+              {
+               "type": "null"
+              }
+             ]
+            }
+           }
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "popular_services": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "text",
+           "url"
+          ],
+          "properties": {
+           "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+           },
+           "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://",
+            "maxLength": 2048
+           }
+          }
+         }
+        },
+        "other_fields": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "label",
+           "text",
+           "links"
+          ],
+          "properties": {
+           "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+           },
+           "text": {
+            "anyOf": [
+             {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+             },
+             {
+              "type": "null"
+             }
+            ]
+           },
+           "links": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "additionalProperties": false,
+             "required": [
+              "text",
+              "url"
+             ],
+             "properties": {
+              "text": {
+               "type": "string",
+               "minLength": 1,
+               "maxLength": 300
+              },
+              "url": {
+               "type": "string",
+               "format": "uri",
+               "pattern": "^https?://",
+               "maxLength": 2048
+              }
+             }
+            }
+           }
+          }
+         },
+         "description": "Labeled blocks on a federal agency page that no named field covers (disposition 5). Always empty for a state office."
+        },
+        "source_url": {
+         "type": "string",
+         "format": "uri",
+         "pattern": "^https?://",
+         "maxLength": 2048,
+         "description": "The official page this record was read from."
+        },
+        "source_name": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 80,
+         "description": "The publisher of the source page, for attribution. Naming a source implies no endorsement."
+        },
+        "source_last_updated": {
+         "anyOf": [
+          {
+           "type": "string",
+           "format": "date",
+           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "description": "The source page's own last-updated date. Null when the page states none."
+        },
+        "last_checked": {
+         "type": "string",
+         "format": "date-time",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+         "description": "When the ingestion job last fetched the source page, in UTC."
+        }
+       },
+       "description": "One federal agency page, or one office listed on a USA.gov state page.",
+       "allOf": [
+        {
+         "if": {
+          "properties": {
+           "kind": {
+            "const": "state_office"
+           }
+          }
+         },
+         "then": {
+          "properties": {
+           "jurisdiction": {
+            "type": "string",
+            "enum": [
+             "AL",
+             "AK",
+             "AS",
+             "AZ",
+             "AR",
+             "CA",
+             "CO",
+             "CT",
+             "DE",
+             "DC",
+             "FM",
+             "FL",
+             "GA",
+             "GU",
+             "HI",
+             "ID",
+             "IL",
+             "IN",
+             "IA",
+             "KS",
+             "KY",
+             "LA",
+             "ME",
+             "MD",
+             "MA",
+             "MI",
+             "MN",
+             "MS",
+             "MO",
+             "MT",
+             "NE",
+             "NV",
+             "NH",
+             "NJ",
+             "NM",
+             "NY",
+             "NC",
+             "ND",
+             "MP",
+             "OH",
+             "OK",
+             "OR",
+             "PA",
+             "PR",
+             "PW",
+             "RI",
+             "SC",
+             "SD",
+             "TN",
+             "TX",
+             "VI",
+             "UT",
+             "VT",
+             "VA",
+             "WA",
+             "WV",
+             "WI",
+             "WY"
+            ]
+           },
+           "office_type": {
+            "type": "string"
+           },
+           "description": {
+            "type": "null"
+           },
+           "other_fields": {
+            "maxItems": 0
+           },
+           "popular_services": {
+            "maxItems": 0
+           },
+           "id": {
+            "pattern": "^states/"
+           }
+          }
+         },
+         "else": {
+          "properties": {
+           "jurisdiction": {
+            "type": "null"
+           },
+           "office_type": {
+            "type": "null"
+           },
+           "id": {
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+           }
+          }
+         }
+        }
+       ]
+      }
+     },
+     "state": {
+      "anyOf": [
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "code",
+         "name"
+        ],
+        "properties": {
+         "code": {
+          "type": "string",
+          "enum": [
+           "AL",
+           "AK",
+           "AS",
+           "AZ",
+           "AR",
+           "CA",
+           "CO",
+           "CT",
+           "DE",
+           "DC",
+           "FM",
+           "FL",
+           "GA",
+           "GU",
+           "HI",
+           "ID",
+           "IL",
+           "IN",
+           "IA",
+           "KS",
+           "KY",
+           "LA",
+           "ME",
+           "MD",
+           "MA",
+           "MI",
+           "MN",
+           "MS",
+           "MO",
+           "MT",
+           "NE",
+           "NV",
+           "NH",
+           "NJ",
+           "NM",
+           "NY",
+           "NC",
+           "ND",
+           "MP",
+           "OH",
+           "OK",
+           "OR",
+           "PA",
+           "PR",
+           "PW",
+           "RI",
+           "SC",
+           "SD",
+           "TN",
+           "TX",
+           "VI",
+           "UT",
+           "VT",
+           "VA",
+           "WA",
+           "WV",
+           "WI",
+           "WY"
+          ]
+         },
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+         }
+        }
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "source_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "maxLength": 2048,
+      "description": "The official page behind the primary record in this response. When nothing matched, the home page of the dataset's primary source."
+     },
+     "source_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+     },
+     "last_checked": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "When the primary record's source page was last fetched. When nothing matched, when the dataset was generated."
+     },
+     "dataset_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+     },
+     "truncated": {
+      "type": "boolean",
+      "description": "True when the response was cut to fit the tool's size limit."
+     },
+     "disclaimer": {
+      "const": "MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer."
+     }
+    },
+    "description": "Agency or office contacts."
+   },
+   "errors": [
+    {
+     "code": "invalid_input",
+     "field": "topic",
+     "when": "topic is missing, shorter than 2 characters, or longer than 200",
+     "returns": "message names the field and the accepted form"
+    },
+    {
+     "code": "invalid_state",
+     "field": "state",
+     "when": "state is not an accepted two-letter code or full name",
+     "returns": "accepted_values lists every entry of jurisdictions.json as 'Name (CODE)'"
+    },
+    {
+     "code": "internal_error",
+     "field": null,
+     "when": "the bundled dataset cannot be read",
+     "returns": "message says the dataset is unavailable and gives the support contact page"
+    }
+   ],
+   "limits": {
+    "max_response_bytes": 32000,
+    "max_offices": 10,
+    "over_limit": "Drop items from the end of offices and set truncated to true."
+   }
+  }
+ ]
+}

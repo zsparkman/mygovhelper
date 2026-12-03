@@ -1,0 +1,118 @@
+{
+ "manifest_version": 1,
+ "contract_version": "1.0.0",
+ "dataset_kind": "fixture",
+ "dataset_version": "2026-12-03-fixture",
+ "generated_at": "2026-12-03T19:32:44Z",
+ "counts": {
+  "task": 10,
+  "life_event": 2,
+  "agency": 7,
+  "state_version": 7
+ },
+ "agency_by_kind": {
+  "federal_agency": 5,
+  "state_office": 2
+ },
+ "sources": [
+  {
+   "id": "usa-gov",
+   "source_name": "USA.gov",
+   "home_url": "https://www.usa.gov/",
+   "denominator": {
+    "basis": "fixture_selection",
+    "count": 19,
+    "evidence": "fixtures/provenance.json: distinct sample_path values for this source"
+   },
+   "pages": {
+    "parsed": 19,
+    "skipped": [],
+    "failed": 0
+   },
+   "reconciled": true,
+   "records": {
+    "task": 10,
+    "life_event": 2,
+    "agency": 7,
+    "state_version": 3
+   },
+   "last_checked": "2026-12-03T19:32:44Z"
+  },
+  {
+   "id": "cdc-w2w",
+   "source_name": "CDC",
+   "home_url": "https://www.cdc.gov/nchs/w2w/index.htm",
+   "denominator": {
+    "basis": "fixture_selection",
+    "count": 1,
+    "evidence": "fixtures/provenance.json: distinct sample_path values for this source"
+   },
+   "pages": {
+    "parsed": 1,
+    "skipped": [],
+    "failed": 0
+   },
+   "reconciled": true,
+   "records": {
+    "task": 0,
+    "life_event": 0,
+    "agency": 0,
+    "state_version": 1
+   },
+   "last_checked": "2026-12-03T19:31:20Z"
+  },
+  {
+   "id": "medicaid-state-contacts",
+   "source_name": "Medicaid.gov",
+   "home_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+   "denominator": {
+    "basis": "fixture_selection",
+    "count": 1,
+    "evidence": "fixtures/provenance.json: distinct sample_path values for this source"
+   },
+   "pages": {
+    "parsed": 1,
+    "skipped": [],
+    "failed": 0
+   },
+   "reconciled": true,
+   "records": {
+    "task": 0,
+    "life_event": 0,
+    "agency": 0,
+    "state_version": 3
+   },
+   "last_checked": "2026-12-03T19:30:56Z"
+  }
+ ],
+ "files": [
+  {
+   "path": "tasks.jsonl",
+   "record_type": "task",
+   "records": 10,
+   "bytes": 55515,
+   "sha256": "6cdb0422b89077faddaef3e8aa02c592fb4ed5ab5ca97375e3aca31a7807b1f4"
+  },
+  {
+   "path": "life_events.jsonl",
+   "record_type": "life_event",
+   "records": 2,
+   "bytes": 6373,
+   "sha256": "9050b5add4b6700d3c6f76bc2ca92f63fe9797701817afbadb8a8a6a2e7cf419"
+  },
+  {
+   "path": "agencies.jsonl",
+   "record_type": "agency",
+   "records": 7,
+   "bytes": 8775,
+   "sha256": "e27ebb99e4bfbc400240ad9e473528a0b0f34aab88d7025caffc883a5e7641e6"
+  },
+  {
+   "path": "state_versions.jsonl",
+   "record_type": "state_version",
+   "records": 7,
+   "bytes": 6079,
+   "sha256": "f9bb99ddfc0addd820c6b032e6db87d18465865d95ba5c160ab3479d37d20952"
+  }
+ ]
+}

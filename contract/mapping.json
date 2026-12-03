@@ -1,0 +1,102 @@
+{
+ "about": "Frozen mapping rules. Patterns are regular expressions, matched case-insensitively. A match is triage (disposition 5): it points a named field at a section the page already has. It never moves, rewrites, or adds text.",
+ "task_field_heading_patterns": {
+  "who_qualifies": [
+   "\\beligib\\w*",
+   "\\bqualif\\w*",
+   "\\bwho (can|is|needs|should|may)\\b",
+   "\\brequirements?\\b"
+  ],
+  "steps": [
+   "\\bhow (to|do|can)\\b",
+   "\\bappl(y|ying|ication)\\b",
+   "\\bsteps?\\b",
+   "\\bprocess\\b"
+  ],
+  "documents_needed": [
+   "\\bdocuments?\\b",
+   "\\bwhat (do )?you need\\b",
+   "\\bproof\\b",
+   "\\bpaperwork\\b"
+  ],
+  "cost": [
+   "\\bcosts?\\b",
+   "\\bfees?\\b",
+   "\\bhow much\\b",
+   "\\bprices?\\b"
+  ],
+  "time": [
+   "\\bhow long\\b",
+   "\\bprocessing times?\\b",
+   "\\bdeadlines?\\b",
+   "\\bhow (fast|quickly|soon)\\b",
+   "\\bquickly\\b",
+   "\\bwhen (to|do|can|will|should)\\b"
+  ],
+  "where_to_do_it": [
+   "\\bwhere\\b",
+   "\\bnear you\\b",
+   "\\bin person\\b",
+   "\\bonline\\b",
+   "\\bby mail\\b",
+   "\\bfind (a|an|your|the)\\b"
+  ]
+ },
+ "state_routing": {
+  "usa_gov_directory_path_pattern": "^/(state-[a-z-]+|states/[a-z-]+|local-governments)$",
+  "link_text_patterns": [
+   "\\b(your|each|every|by|birth|home) state(['’]s)?\\b",
+   "\\bstate or territor(y|ies)\\b",
+   "\\bstate (and|or) local\\b"
+  ],
+  "rostered_source_urls": [
+   {
+    "id": "cdc-w2w",
+    "url": "https://www.cdc.gov/nchs/w2w/index.htm"
+   },
+   {
+    "id": "medicaid-state-contacts",
+    "url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip"
+   }
+  ],
+  "item_text_patterns": [
+   "\\b(your|each|every) state(['’]s)?\\b",
+   "\\bdepending on your state\\b",
+   "\\bstate or territor(y|ies)\\b"
+  ],
+  "varies_by_state_rule": "varies_by_state is true when at least one section link matches a state-routing rule (basis state_link) or at least one section item matches an item text pattern (basis state_text). False means neither was detected on the page. False never means the task is the same in every state."
+ },
+ "responsible_agency": {
+  "rule": "An agency is listed when the host of a link in the task's sections equals the host of that agency record's website, ignoring a leading www. Agencies are listed in the order their host first appears on the page.",
+  "basis": "page_links_to_agency_site"
+ },
+ "cdc_w2w_event_to_task": {
+  "Birth": "birth-certificate",
+  "Death": "death-certificate",
+  "Marriage": "marriage-certificate",
+  "Divorce": "divorce-decree"
+ },
+ "life_event_member_kind_by_target_page_type": {
+  "Standard Page": "task",
+  "Navigation Page": "hub",
+  "any other fetched page type": "other",
+  "target not fetched or failed": "unresolved"
+ },
+ "sources": [
+  {
+   "id": "usa-gov",
+   "source_name": "USA.gov",
+   "home_url": "https://www.usa.gov/"
+  },
+  {
+   "id": "cdc-w2w",
+   "source_name": "CDC",
+   "home_url": "https://www.cdc.gov/nchs/w2w/index.htm"
+  },
+  {
+   "id": "medicaid-state-contacts",
+   "source_name": "Medicaid.gov",
+   "home_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip"
+  }
+ ]
+}

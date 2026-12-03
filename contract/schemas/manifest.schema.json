@@ -1,0 +1,273 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/zsparkman/mygovhelper/blob/main/contract/schemas/manifest.schema.json",
+ "title": "Dataset manifest",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "manifest_version",
+  "contract_version",
+  "dataset_kind",
+  "dataset_version",
+  "generated_at",
+  "counts",
+  "agency_by_kind",
+  "sources",
+  "files"
+ ],
+ "properties": {
+  "manifest_version": {
+   "const": 1
+  },
+  "contract_version": {
+   "const": "1.0.0"
+  },
+  "dataset_kind": {
+   "enum": [
+    "fixture",
+    "production"
+   ]
+  },
+  "dataset_version": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(\\.[0-9]+)?(-fixture)?$",
+   "description": "The UTC date of the run, with an optional same-day sequence number."
+  },
+  "generated_at": {
+   "type": "string",
+   "format": "date-time",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+  },
+  "counts": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "task",
+    "life_event",
+    "agency",
+    "state_version"
+   ],
+   "properties": {
+    "task": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "life_event": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "agency": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "state_version": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "agency_by_kind": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "federal_agency",
+    "state_office"
+   ],
+   "properties": {
+    "federal_agency": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "state_office": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "sources": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "source_name",
+     "home_url",
+     "denominator",
+     "pages",
+     "reconciled",
+     "records",
+     "last_checked"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 120
+     },
+     "source_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+     },
+     "home_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "maxLength": 2048
+     },
+     "denominator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "basis",
+       "count",
+       "evidence"
+      ],
+      "properties": {
+       "basis": {
+        "enum": [
+         "sitemap_urls",
+         "directory_index_links",
+         "page_state_blocks",
+         "fixture_selection"
+        ],
+        "description": "The source's own count that completeness anchors to (disposition 4). fixture_selection is allowed only when dataset_kind is fixture."
+       },
+       "count": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "evidence": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+       }
+      }
+     },
+     "pages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "parsed",
+       "skipped",
+       "failed"
+      ],
+      "properties": {
+       "parsed": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "skipped": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "reason",
+          "count"
+         ],
+         "properties": {
+          "reason": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 120
+          },
+          "count": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        }
+       },
+       "failed": {
+        "type": "integer",
+        "minimum": 0
+       }
+      },
+      "description": "parsed + every skipped count + failed equals denominator.count when reconciled is true."
+     },
+     "reconciled": {
+      "type": "boolean"
+     },
+     "records": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "task",
+       "life_event",
+       "agency",
+       "state_version"
+      ],
+      "properties": {
+       "task": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "life_event": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "agency": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "state_version": {
+        "type": "integer",
+        "minimum": 0
+       }
+      }
+     },
+     "last_checked": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+     }
+    }
+   }
+  },
+  "files": {
+   "type": "array",
+   "minItems": 4,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "path",
+     "record_type",
+     "records",
+     "bytes",
+     "sha256"
+    ],
+    "properties": {
+     "path": {
+      "type": "string",
+      "pattern": "^[a-z_]+\\.jsonl$"
+     },
+     "record_type": {
+      "enum": [
+       "task",
+       "life_event",
+       "agency",
+       "state_version"
+      ]
+     },
+     "records": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "bytes": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    }
+   }
+  }
+ },
+ "description": "Dataset manifest. Scripts compute every count (disposition 16)."
+}

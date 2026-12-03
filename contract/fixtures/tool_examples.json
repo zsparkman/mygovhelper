@@ -1,0 +1,1259 @@
+{
+ "about": "Shape examples built from the fixture dataset. Every success output validates against its tool's outputSchema and every error against error_schema. They fix the response shape, not the ranking of matches.",
+ "examples": [
+  {
+   "tool": "find_guidance",
+   "case": "situation equals a life-event search term, state by full name",
+   "input": {
+    "situation": "Having a child and early childhood",
+    "state": "California"
+   },
+   "is_error": false,
+   "output": {
+    "status": "matched",
+    "match_kind": "life_event",
+    "life_event": {
+     "id": "early-childhood",
+     "title": "Having a child and early childhood",
+     "summary": "Find government programs to help during pregnancy and early childhood.",
+     "source_url": "https://www.usa.gov/early-childhood",
+     "source_name": "USA.gov",
+     "source_last_updated": null,
+     "last_checked": "2026-12-03T19:28:47Z"
+    },
+    "tasks": [
+     {
+      "position": 2,
+      "id": "food-stamps",
+      "title": "How to apply for food stamps (SNAP benefits) and check your balance",
+      "summary": "Known previously as \"food stamps,\" the Supplemental Nutrition Assistance Program (SNAP) can help you pay for food if you have a low income.",
+      "varies_by_state": true,
+      "state_version_count": 0,
+      "source_url": "https://www.usa.gov/food-stamps",
+      "source_name": "USA.gov",
+      "source_last_updated": "2025-12-23",
+      "last_checked": "2026-12-03T19:26:09Z"
+     },
+     {
+      "position": 4,
+      "id": "medicaid-chip-insurance",
+      "title": "How to apply for Medicaid and CHIP",
+      "summary": "Medicaid insures people with a low income. The Children's Health Insurance Program (CHIP) covers children. Learn about eligibility and how to apply for or renew coverage.",
+      "varies_by_state": true,
+      "state_version_count": 1,
+      "source_url": "https://www.usa.gov/medicaid-chip-insurance",
+      "source_name": "USA.gov",
+      "source_last_updated": "2026-08-11",
+      "last_checked": "2026-12-03T19:26:20Z"
+     },
+     {
+      "position": 7,
+      "id": "child-support",
+      "title": "How to get help collecting child support",
+      "summary": "A child support order legally requires a parent to help pay to raise a child. Your state or tribe can help you get, change, or enforce one, regardless of where the parent lives.",
+      "varies_by_state": true,
+      "state_version_count": 0,
+      "source_url": "https://www.usa.gov/child-support",
+      "source_name": "USA.gov",
+      "source_last_updated": "2026-10-27",
+      "last_checked": "2026-12-03T19:32:44Z"
+     },
+     {
+      "position": 8,
+      "id": "social-security-card",
+      "title": "How to get, replace, or correct a Social Security card",
+      "summary": "You can use a Social Security card as an ID, to get a job, or collect benefits. Learn how to replace or correct a card. And find out how to get one for the first time for yourself or a baby.",
+      "varies_by_state": false,
+      "state_version_count": 0,
+      "source_url": "https://www.usa.gov/social-security-card",
+      "source_name": "USA.gov",
+      "source_last_updated": "2026-01-16",
+      "last_checked": "2026-12-03T19:27:06Z"
+     }
+    ],
+    "other_items": [
+     {
+      "position": 1,
+      "title": "Get food assistance with the WIC program",
+      "summary": "WIC can help you and your young child get food, nutrition counseling, and social service referrals.",
+      "url": "https://www.usa.gov/food-assistance",
+      "kind": "unresolved"
+     },
+     {
+      "position": 3,
+      "title": "Welfare benefits or Temporary Assistance for Needy Families (TANF)",
+      "summary": "Find out how TANF, also known as welfare, can help your family through financial challenges.",
+      "url": "https://www.usa.gov/welfare-benefits",
+      "kind": "unresolved"
+     },
+     {
+      "position": 5,
+      "title": "Early intervention and special education services for children",
+      "summary": "Learn how to get your child evaluated for early intervention and special education services.",
+      "url": "https://www.usa.gov/special-education",
+      "kind": "unresolved"
+     },
+     {
+      "position": 6,
+      "title": "Get help with child care costs and learn about Head Start",
+      "summary": "Learn how to find child care financial assistance and Head Start programs.",
+      "url": "https://www.usa.gov/child-care-head-start",
+      "kind": "unresolved"
+     }
+    ],
+    "state": {
+     "code": "CA",
+     "name": "California"
+    },
+    "message": null,
+    "source_url": "https://www.usa.gov/early-childhood",
+    "source_name": "USA.gov",
+    "last_checked": "2026-12-03T19:28:47Z",
+    "dataset_version": "2026-12-03-fixture",
+    "truncated": false,
+    "disclaimer": "MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer."
+   }
+  },
+  {
+   "tool": "find_guidance",
+   "case": "no state",
+   "input": {
+    "situation": "transitioning to adulthood"
+   },
+   "is_error": false,
+   "output": {
+    "status": "matched",
+    "match_kind": "life_event",
+    "life_event": {
+     "id": "adulthood",
+     "title": "Transitioning to adulthood",
+     "summary": "As you enter adulthood, learn about voting, jobs and education, taxes, and more.",
+     "source_url": "https://www.usa.gov/adulthood",
+     "source_name": "USA.gov",
+     "source_last_updated": null,
+     "last_checked": "2026-12-03T19:28:58Z"
+    },
+    "tasks": [
+     {
+      "position": 1,
+      "id": "register-to-vote",
+      "title": "How to register to vote",
+      "summary": "Learn how to register so you can vote in federal, state, and local elections.",
+      "varies_by_state": true,
+      "state_version_count": null,
+      "source_url": "https://www.usa.gov/register-to-vote",
+      "source_name": "USA.gov",
+      "source_last_updated": "2026-10-06",
+      "last_checked": "2026-12-03T19:26:32Z"
+     },
+     {
+      "position": 7,
+      "id": "apply-adult-passport",
+      "title": "Apply for a new adult passport",
+      "summary": "You need a passport to travel to most countries outside the U.S. Learn how to apply for a passport in person, check your application status, and get it changed or corrected.",
+      "varies_by_state": false,
+      "state_version_count": null,
+      "source_url": "https://www.usa.gov/apply-adult-passport",
+      "source_name": "USA.gov",
+      "source_last_updated": "2026-03-23",
+      "last_checked": "2026-12-03T19:26:54Z"
+     }
+    ],
+    "other_items": [
+     {
+      "position": 2,
+      "title": "Register for Selective Service (the draft)",
+      "summary": "The Selective Service program requires eligible men to sign up for military service.",
+      "url": "https://www.usa.gov/register-selective-service",
+      "kind": "unresolved"
+     },
+     {
+      "position": 3,
+      "title": "Financial aid and student loans",
+      "summary": "Learn about programs that help you pay for college.",
+      "url": "https://www.usa.gov/financial-aid",
+      "kind": "unresolved"
+     },
+     {
+      "position": 4,
+      "title": "How to find jobs and free training",
+      "summary": "Visit government websites to find a job and learn about free job training programs.",
+      "url": "https://www.usa.gov/job-search",
+      "kind": "unresolved"
+     },
+     {
+      "position": 5,
+      "title": "Requirements to join the U.S. military",
+      "summary": "Find out how to enlist for each branch of the U.S. military.",
+      "url": "https://www.usa.gov/military-requirements",
+      "kind": "unresolved"
+     },
+     {
+      "position": 6,
+      "title": "How to file your federal income tax return",
+      "summary": "Learn the steps to file your federal taxes and how to contact the IRS if you need help.",
+      "url": "https://www.usa.gov/file-taxes",
+      "kind": "unresolved"
+     }
+    ],
+    "state": null,
+    "message": null,
+    "source_url": "https://www.usa.gov/adulthood",
+    "source_name": "USA.gov",
+    "last_checked": "2026-12-03T19:28:58Z",
+    "dataset_version": "2026-12-03-fixture",
+    "truncated": false,
+    "disclaimer": "MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer."
+   }
+  },
+  {
+   "tool": "find_guidance",
+   "case": "nothing matches",
+   "input": {
+    "situation": "zzzz"
+   },
+   "is_error": false,
+   "output": {
+    "status": "no_match",
+    "match_kind": null,
+    "life_event": null,
+    "tasks": [],
+    "other_items": [],
+    "state": null,
+    "message": "No life event or task in the dataset matches this situation.",
+    "source_url": "https://www.usa.gov/",
+    "source_name": "USA.gov",
+    "last_checked": "2026-12-03T19:32:44Z",
+    "dataset_version": "2026-12-03-fixture",
+    "truncated": false,
+    "disclaimer": "MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer."
+   }
+  },
+  {
+   "tool": "find_guidance",
+   "case": "state is neither a code nor a full name",
+   "input": {
+    "situation": "having a child",
+    "state": "Calif"
+   },
+   "is_error": true,
+   "output": {
+    "error": {
+     "code": "invalid_state",
+     "field": "state",
+     "message": "state must be a two-letter code or a full name from accepted_values, for example CA or California.",
+     "received": "Calif",
+     "accepted_values": [
+      "Alabama (AL)",
+      "Alaska (AK)",
+      "American Samoa (AS)",
+      "Arizona (AZ)",
+      "Arkansas (AR)",
+      "California (CA)",
+      "Colorado (CO)",
+      "Connecticut (CT)",
+      "Delaware (DE)",
+      "District of Columbia (DC)",
+      "Federated States of Micronesia (FM)",
+      "Florida (FL)",
+      "Georgia (GA)",
+      "Guam (GU)",
+      "Hawaii (HI)",
+      "Idaho (ID)",
+      "Illinois (IL)",
+      "Indiana (IN)",
+      "Iowa (IA)",
+      "Kansas (KS)",
+      "Kentucky (KY)",
+      "Louisiana (LA)",
+      "Maine (ME)",
+      "Maryland (MD)",
+      "Massachusetts (MA)",
+      "Michigan (MI)",
+      "Minnesota (MN)",
+      "Mississippi (MS)",
+      "Missouri (MO)",
+      "Montana (MT)",
+      "Nebraska (NE)",
+      "Nevada (NV)",
+      "New Hampshire (NH)",
+      "New Jersey (NJ)",
+      "New Mexico (NM)",
+      "New York (NY)",
+      "North Carolina (NC)",
+      "North Dakota (ND)",
+      "Northern Mariana Islands (MP)",
+      "Ohio (OH)",
+      "Oklahoma (OK)",
+      "Oregon (OR)",
+      "Pennsylvania (PA)",
+      "Puerto Rico (PR)",
+      "Republic of Palau (PW)",
+      "Rhode Island (RI)",
+      "South Carolina (SC)",
+      "South Dakota (SD)",
+      "Tennessee (TN)",
+      "Texas (TX)",
+      "U.S. Virgin Islands (VI)",
+      "Utah (UT)",
+      "Vermont (VT)",
+      "Virginia (VA)",
+      "Washington (WA)",
+      "West Virginia (WV)",
+      "Wisconsin (WI)",
+      "Wyoming (WY)"
+     ],
+     "suggestions": []
+    },
+    "disclaimer": "MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer."
+   }
+  },
+  {
+   "tool": "get_task",
+   "case": "state by lowercase code, state record found",
+   "input": {
+    "task_id": "medicaid-chip-insurance",
+    "state": "ca"
+   },
+   "is_error": false,
+   "output": {
+    "task": {
+     "id": "medicaid-chip-insurance",
+     "record_type": "task",
+     "title": "How to apply for Medicaid and CHIP",
+     "summary": "Medicaid insures people with a low income. The Children's Health Insurance Program (CHIP) covers children. Learn about eligibility and how to apply for or renew coverage.",
+     "page_type": "Standard Page",
+     "topics": [
+      "Health",
+      "Health insurance"
+     ],
+     "who_qualifies": {
+      "section_indexes": [
+       0,
+       3
+      ]
+     },
+     "steps": {
+      "section_indexes": [
+       1,
+       2,
+       4,
+       5
+      ]
+     },
+     "documents_needed": {
+      "section_indexes": [
+       2
+      ]
+     },
+     "cost": null,
+     "time": null,
+     "where_to_do_it": {
+      "section_indexes": [
+       6
+      ]
+     },
+     "responsible_agency": null,
+     "sections": [
+      {
+       "heading": "Find out if you are eligible for Medicaid",
+       "level": 2,
+       "container": "body",
+       "items": [
+        {
+         "kind": "paragraph",
+         "text": "Medicaid provides free or low-cost medical benefits to eligible:"
+        },
+        {
+         "kind": "bullet",
+         "text": "Adults with a low income",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "Children",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "Pregnant women",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "People age 65 or over",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "People with disabilities",
+         "depth": 1
+        },
+        {
+         "kind": "notice",
+         "text": "Find and check with your state’s Medicaid agency to see if you or your family members are eligible. Each state has its own requirements."
+        },
+        {
+         "kind": "paragraph",
+         "text": "In general, Medicaid eligibility depends on at least one or a combination of:"
+        },
+        {
+         "kind": "bullet",
+         "text": "Age",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "Income level",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "Number of people in your family",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "If you are pregnant or have a disability",
+         "depth": 1
+        }
+       ],
+       "links": [
+        {
+         "text": "Find and check with your state’s Medicaid agency",
+         "url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip"
+        }
+       ]
+      },
+      {
+       "heading": "How to apply for Medicaid",
+       "level": 2,
+       "container": "body",
+       "items": [
+        {
+         "kind": "paragraph",
+         "text": "You can apply for Medicaid anytime in one of the following ways:"
+        },
+        {
+         "kind": "bullet",
+         "text": "Find and check with your state's Medicaid agency to apply. You must be a resident of the state where you are applying for benefits.",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "Create an account with the Health Insurance Marketplace and fill out an application. If it looks like anyone in your household qualifies for Medicaid, your information will be sent to your state agency. They will contact you about enrollment.",
+         "depth": 1
+        }
+       ],
+       "links": [
+        {
+         "text": "Find and check with your state's Medicaid agency",
+         "url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip"
+        },
+        {
+         "text": "Create an account with the Health Insurance Marketplace",
+         "url": "https://www.healthcare.gov/create-account"
+        }
+       ]
+      },
+      {
+       "heading": "What documents and information do you need for your Medicaid application?",
+       "level": 3,
+       "container": "body",
+       "items": [
+        {
+         "kind": "paragraph",
+         "text": "When you apply for Medicaid, you may need to provide certain information or documentation. But what is required depends on your state. Your state Medicaid agency may ask for:"
+        },
+        {
+         "kind": "bullet",
+         "text": "Your name and date of birth",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "Your Social Security number",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "Your monthly payment amounts for rent, mortgage, or utilities",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "Proof of citizenship or immigration status",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "Proof of income, like paystubs or W-2s",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "A verification of what other government benefits you receive",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "Information about an insurance plan your employer has offered you or an insurance plan you currently have",
+         "depth": 1
+        },
+        {
+         "kind": "paragraph",
+         "text": "Find and check with your state's Medicaid agency to learn what documentation they require."
+        }
+       ],
+       "links": [
+        {
+         "text": "Find and check with your state's Medicaid agency",
+         "url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip"
+        }
+       ]
+      },
+      {
+       "heading": "Find out if your child is eligible for CHIP",
+       "level": 2,
+       "container": "body",
+       "items": [
+        {
+         "kind": "paragraph",
+         "text": "If your income is too high for Medicaid, your child may still qualify for the Children's Health Insurance Program (CHIP). It covers medical and dental care for uninsured children and teens up to age 19."
+        },
+        {
+         "kind": "paragraph",
+         "text": "CHIP qualifications are different in every state. In most cases, they depend on income. Find out if your child qualifies for coverage with CHIP."
+        }
+       ],
+       "links": [
+        {
+         "text": "Find out if your child qualifies for coverage with CHIP.",
+         "url": "https://www.insurekidsnow.gov/"
+        }
+       ]
+      },
+      {
+       "heading": "How to apply for CHIP",
+       "level": 2,
+       "container": "body",
+       "items": [
+        {
+         "kind": "paragraph",
+         "text": "You can apply for CHIP in one of the following ways:"
+        },
+        {
+         "kind": "bullet",
+         "text": "Find a CHIP program by state.",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "Create an account with the Health Insurance Marketplace and fill out an application. If it looks like anyone in your household qualifies for CHIP, your information will be sent to your state agency. They will contact you about enrollment.",
+         "depth": 1
+        }
+       ],
+       "links": [
+        {
+         "text": "Find a CHIP program by state.",
+         "url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip"
+        },
+        {
+         "text": "Create an account with the Health Insurance Marketplace",
+         "url": "https://www.healthcare.gov/create-account"
+        }
+       ]
+      },
+      {
+       "heading": "How to renew Medicaid and CHIP coverage",
+       "level": 2,
+       "container": "body",
+       "items": [
+        {
+         "kind": "paragraph",
+         "text": "Your state may review your information each year to decide if you are eligible for Medicaid. If they need more information from you, they will contact you about renewing your coverage. Learn more about renewing Medicaid and CHIP coverage, including:"
+        },
+        {
+         "kind": "bullet",
+         "text": "How to prepare for the renewal process",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "What to do if you are no longer eligible for Medicaid or CHIP",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "Who to contact for more help",
+         "depth": 1
+        }
+       ],
+       "links": [
+        {
+         "text": "Learn more about renewing Medicaid and CHIP coverage",
+         "url": "https://www.medicaid.gov/resources-for-states/coronavirus-disease-2019-covid-19/unwinding-and-returning-regular-operations-after-covid-19/renew-your-medicaid-or-chip-coverage"
+        }
+       ]
+      },
+      {
+       "heading": "Find a doctor or care provider who accepts Medicaid or CHIP",
+       "level": 2,
+       "container": "body",
+       "items": [
+        {
+         "kind": "paragraph",
+         "text": "Not every provider accepts Medicaid. To locate a Medicaid or CHIP medical provider, find and check with your state's Medicaid agency."
+        }
+       ],
+       "links": [
+        {
+         "text": "find and check with your state's Medicaid agency",
+         "url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip"
+        }
+       ]
+      }
+     ],
+     "related": [
+      {
+       "title": "Having a child and early childhood",
+       "url": "https://www.usa.gov/early-childhood",
+       "summary": "Find more government programs to help during pregnancy and early childhood."
+      }
+     ],
+     "varies_by_state": true,
+     "varies_by_state_basis": [
+      "state_link",
+      "state_text"
+     ],
+     "state_routing": [
+      {
+       "text": "Find and check with your state’s Medicaid agency",
+       "url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+       "kind": "rostered_source",
+       "source_id": "medicaid-state-contacts",
+       "section_index": 0
+      },
+      {
+       "text": "Find and check with your state's Medicaid agency",
+       "url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+       "kind": "rostered_source",
+       "source_id": "medicaid-state-contacts",
+       "section_index": 1
+      },
+      {
+       "text": "Find a CHIP program by state.",
+       "url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+       "kind": "rostered_source",
+       "source_id": "medicaid-state-contacts",
+       "section_index": 4
+      },
+      {
+       "text": "find and check with your state's Medicaid agency",
+       "url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+       "kind": "rostered_source",
+       "source_id": "medicaid-state-contacts",
+       "section_index": 6
+      }
+     ],
+     "source_url": "https://www.usa.gov/medicaid-chip-insurance",
+     "source_name": "USA.gov",
+     "source_last_updated": "2026-08-11",
+     "last_checked": "2026-12-03T19:26:20Z"
+    },
+    "state": {
+     "code": "CA",
+     "name": "California",
+     "status": "found",
+     "message": null,
+     "versions": [
+      {
+       "id": "medicaid-chip-insurance.CA.medicaid-state-contacts",
+       "record_type": "state_version",
+       "task_id": "medicaid-chip-insurance",
+       "jurisdiction": "CA",
+       "jurisdiction_name": "California",
+       "source_id": "medicaid-state-contacts",
+       "office_name": "Department of Health Care Services",
+       "office_url": "https://www.dhcs.ca.gov/",
+       "links": [
+        {
+         "label": "California State Contacts",
+         "url": "https://www.dhcs.ca.gov/department-of-health-care-services-contacts/"
+        },
+        {
+         "label": "Eligibility",
+         "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Medi-Cal%20Eligibility%20Division.aspx"
+        },
+        {
+         "label": "Enrollment",
+         "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Programs.aspx"
+        }
+       ],
+       "phones": [
+        {
+         "label": "Call the Medi-Cal Helpline",
+         "number": "800-541-5555",
+         "as_stated": "Call the Medi-Cal Helpline: 800-541-5555, or 916-636-1980"
+        },
+        {
+         "label": "Call the Medi-Cal Helpline",
+         "number": "916-636-1980",
+         "as_stated": "Call the Medi-Cal Helpline: 800-541-5555, or 916-636-1980"
+        }
+       ],
+       "address_lines": null,
+       "fee": null,
+       "hours": null,
+       "notes": [],
+       "source_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+       "source_name": "Medicaid.gov",
+       "source_last_updated": null,
+       "last_checked": "2026-12-03T19:30:56Z"
+      }
+     ],
+     "directory_links": [
+      {
+       "text": "Find and check with your state’s Medicaid agency",
+       "url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip"
+      },
+      {
+       "text": "Find and check with your state's Medicaid agency",
+       "url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip"
+      },
+      {
+       "text": "Find a CHIP program by state.",
+       "url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip"
+      },
+      {
+       "text": "find and check with your state's Medicaid agency",
+       "url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip"
+      }
+     ]
+    },
+    "source_last_updated": "2026-08-11",
+    "source_url": "https://www.usa.gov/medicaid-chip-insurance",
+    "source_name": "USA.gov",
+    "last_checked": "2026-12-03T19:26:20Z",
+    "dataset_version": "2026-12-03-fixture",
+    "truncated": false,
+    "disclaimer": "MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer."
+   }
+  },
+  {
+   "tool": "get_task",
+   "case": "no state",
+   "input": {
+    "task_id": "birth-certificate"
+   },
+   "is_error": false,
+   "output": {
+    "task": {
+     "id": "birth-certificate",
+     "record_type": "task",
+     "title": "How to get a certified copy of a U.S. birth certificate",
+     "summary": "Learn how to get a birth certificate replacement if you were born inside or outside the U.S. And find out how to get a replacement if you lost all your other forms of ID.",
+     "page_type": "Standard Page",
+     "topics": [
+      "Laws and legal issues",
+      "Request copies of vital records and ID cards"
+     ],
+     "who_qualifies": null,
+     "steps": {
+      "section_indexes": [
+       0,
+       1,
+       2
+      ]
+     },
+     "documents_needed": null,
+     "cost": null,
+     "time": null,
+     "where_to_do_it": null,
+     "responsible_agency": null,
+     "sections": [
+      {
+       "heading": "Born in the U.S.: how to get a certified copy of your birth certificate",
+       "level": 2,
+       "container": "body",
+       "items": [
+        {
+         "kind": "paragraph",
+         "text": "Contact your birth state or territory’s vital records office to find out:"
+        },
+        {
+         "kind": "bullet",
+         "text": "How to order a certified copy of your birth certificate online, by mail, or in person",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "How to get a copy fast",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "The cost for each certified copy",
+         "depth": 1
+        },
+        {
+         "kind": "paragraph",
+         "text": "You will need to know the city and county where you were born."
+        }
+       ],
+       "links": [
+        {
+         "text": "Contact your birth state or territory’s vital records office",
+         "url": "https://www.cdc.gov/nchs/w2w/index.htm"
+        }
+       ]
+      },
+      {
+       "heading": "U.S. citizen born abroad: how to get a copy of your birth certificate or report",
+       "level": 2,
+       "container": "body",
+       "items": [
+        {
+         "kind": "paragraph",
+         "text": "The U.S. embassy or consulate in your birth country issued a consular report of birth abroad (CRBA) if your parents reported your birth to them. The CRBA serves the same purpose as a U.S. birth certificate. See how to replace a consular report of birth abroad."
+        }
+       ],
+       "links": [
+        {
+         "text": "how to replace a consular report of birth abroad",
+         "url": "https://travel.state.gov/content/travel/en/records-and-authentications/requesting-a-vital-record-as-a-u-s--citizen/replace-amend-CRBA.html"
+        }
+       ]
+      },
+      {
+       "heading": "Lost all your IDs: how to get a copy of your birth certificate",
+       "level": 2,
+       "container": "body",
+       "items": [
+        {
+         "kind": "paragraph",
+         "text": "Check with your birth state’s vital records office for what it requires. Most states have another way to verify your identification, such as:"
+        },
+        {
+         "kind": "bullet",
+         "text": "Your sworn statement of identity",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "A notarized letter and a copy of the photo ID from the mother or father listed on your birth certificate",
+         "depth": 1
+        },
+        {
+         "kind": "paragraph",
+         "text": "If you cannot get a copy of your birth certificate, try to replace your driver's license first."
+        }
+       ],
+       "links": [
+        {
+         "text": "birth state’s vital records office",
+         "url": "https://www.cdc.gov/nchs/w2w/index.htm"
+        },
+        {
+         "text": "replace your driver's license",
+         "url": "https://www.usa.gov/state-motor-vehicle-services"
+        }
+       ]
+      }
+     ],
+     "related": [],
+     "varies_by_state": true,
+     "varies_by_state_basis": [
+      "state_link",
+      "state_text"
+     ],
+     "state_routing": [
+      {
+       "text": "Contact your birth state or territory’s vital records office",
+       "url": "https://www.cdc.gov/nchs/w2w/index.htm",
+       "kind": "rostered_source",
+       "source_id": "cdc-w2w",
+       "section_index": 0
+      },
+      {
+       "text": "birth state’s vital records office",
+       "url": "https://www.cdc.gov/nchs/w2w/index.htm",
+       "kind": "rostered_source",
+       "source_id": "cdc-w2w",
+       "section_index": 2
+      },
+      {
+       "text": "replace your driver's license",
+       "url": "https://www.usa.gov/state-motor-vehicle-services",
+       "kind": "usa_gov_state_directory",
+       "source_id": null,
+       "section_index": 2
+      }
+     ],
+     "source_url": "https://www.usa.gov/birth-certificate",
+     "source_name": "USA.gov",
+     "source_last_updated": "2025-11-17",
+     "last_checked": "2026-12-03T19:25:58Z"
+    },
+    "state": null,
+    "source_last_updated": "2025-11-17",
+    "source_url": "https://www.usa.gov/birth-certificate",
+    "source_name": "USA.gov",
+    "last_checked": "2026-12-03T19:25:58Z",
+    "dataset_version": "2026-12-03-fixture",
+    "truncated": false,
+    "disclaimer": "MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer."
+   }
+  },
+  {
+   "tool": "get_task",
+   "case": "state given, no state record (disposition 9)",
+   "input": {
+    "task_id": "food-stamps",
+    "state": "Guam"
+   },
+   "is_error": false,
+   "output": {
+    "task": {
+     "id": "food-stamps",
+     "record_type": "task",
+     "title": "How to apply for food stamps (SNAP benefits) and check your balance",
+     "summary": "Known previously as \"food stamps,\" the Supplemental Nutrition Assistance Program (SNAP) can help you pay for food if you have a low income.",
+     "page_type": "Standard Page",
+     "topics": [
+      "Government benefits",
+      "Food assistance"
+     ],
+     "who_qualifies": {
+      "section_indexes": [
+       0
+      ]
+     },
+     "steps": {
+      "section_indexes": [
+       0
+      ]
+     },
+     "documents_needed": null,
+     "cost": null,
+     "time": null,
+     "where_to_do_it": null,
+     "responsible_agency": null,
+     "sections": [
+      {
+       "heading": "Learn if you are eligible for SNAP and how to apply",
+       "level": 2,
+       "container": "body",
+       "items": [
+        {
+         "kind": "paragraph",
+         "text": "Find your SNAP office to apply"
+        },
+        {
+         "kind": "paragraph",
+         "text": "Each month, SNAP benefits are added to an Electronic Benefits Transfer (EBT) card to use when you shop for food."
+        },
+        {
+         "kind": "paragraph",
+         "text": "To be eligible for SNAP benefits, you must meet your state’s requirements. This includes taking into account income limits and the money you have in your bank to decide if you qualify for SNAP."
+        },
+        {
+         "kind": "paragraph",
+         "text": "To apply for SNAP, contact your state or local SNAP office. Depending on your state, you may be able to submit a food stamp application online, in person, by mail, or by fax. You may need to take part in an interview before being approved for SNAP benefits."
+        }
+       ],
+       "links": [
+        {
+         "text": "Find your SNAP office to apply",
+         "url": "https://www.fns.usda.gov/snap/state-directory"
+        }
+       ]
+      },
+      {
+       "heading": "Check your SNAP balance",
+       "level": 2,
+       "container": "body",
+       "items": [
+        {
+         "kind": "paragraph",
+         "text": "Every state issues SNAP benefits on an EBT card. To check how much money is left on your EBT card:"
+        },
+        {
+         "kind": "bullet",
+         "text": "Check your receipt from the store where you made a purchase using your SNAP benefits. Many stores will print your balance on your receipts.",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "Find out if your state offers a mobile app you can use to manage your benefits. Many allow you to check your balance.",
+         "depth": 1
+        },
+        {
+         "kind": "bullet",
+         "text": "Find your SNAP office to check your benefits.",
+         "depth": 1
+        }
+       ],
+       "links": [
+        {
+         "text": "Find your SNAP office",
+         "url": "https://www.fns.usda.gov/snap/state-directory"
+        }
+       ]
+      }
+     ],
+     "related": [
+      {
+       "title": "Facing financial hardship",
+       "url": "https://www.usa.gov/financial-hardship",
+       "summary": "Find more government programs that can help during tough financial times."
+      }
+     ],
+     "varies_by_state": true,
+     "varies_by_state_basis": [
+      "state_text"
+     ],
+     "state_routing": [],
+     "source_url": "https://www.usa.gov/food-stamps",
+     "source_name": "USA.gov",
+     "source_last_updated": "2025-12-23",
+     "last_checked": "2026-12-03T19:26:09Z"
+    },
+    "state": {
+     "code": "GU",
+     "name": "Guam",
+     "status": "no_state_record",
+     "message": "No state-specific record. See the federal guidance and the state's official site.",
+     "versions": [],
+     "directory_links": []
+    },
+    "source_last_updated": "2025-12-23",
+    "source_url": "https://www.usa.gov/food-stamps",
+    "source_name": "USA.gov",
+    "last_checked": "2026-12-03T19:26:09Z",
+    "dataset_version": "2026-12-03-fixture",
+    "truncated": false,
+    "disclaimer": "MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer."
+   }
+  },
+  {
+   "tool": "get_task",
+   "case": "unknown task ID",
+   "input": {
+    "task_id": "birth-certificates"
+   },
+   "is_error": true,
+   "output": {
+    "error": {
+     "code": "not_found",
+     "field": "task_id",
+     "message": "No task has the ID 'birth-certificates'. See suggestions for the closest task IDs.",
+     "received": "birth-certificates",
+     "accepted_values": null,
+     "suggestions": [
+      "birth-certificate"
+     ]
+    },
+    "disclaimer": "MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer."
+   }
+  },
+  {
+   "tool": "find_office",
+   "case": "federal agency by name",
+   "input": {
+    "topic": "Social Security Administration"
+   },
+   "is_error": false,
+   "output": {
+    "status": "matched",
+    "offices": [
+     {
+      "id": "social-security-administration",
+      "record_type": "agency",
+      "kind": "federal_agency",
+      "name": "Social Security Administration",
+      "acronym": "SSA",
+      "description": "The Social Security Administration (SSA) has two main functions. One is to assign Social Security numbers. The other is to run the Social Security retirement, survivors, and disability insurance programs. A third function is to run the Supplemental Security Income program, for people who are 65 or older, blind, or with a disability.",
+      "jurisdiction": null,
+      "office_type": null,
+      "website": {
+       "text": "Social Security Administration",
+       "url": "http://www.ssa.gov/"
+      },
+      "contact_url": "https://www.ssa.gov/agency/contact/",
+      "phones": [
+       {
+        "label": "Toll-free number",
+        "number": "1-800-772-1213"
+       }
+      ],
+      "office_locator_links": [
+       {
+        "text": "Find a Social Security office near you",
+        "url": "https://secure.ssa.gov/apps6z/FOLO/fo001.jsp"
+       }
+      ],
+      "address": {
+       "street_1": "6401 Security Blvd.",
+       "street_2": null,
+       "city": "Baltimore",
+       "state": "MD",
+       "zip": "21235"
+      },
+      "popular_services": [
+       {
+        "text": "Find Social Security forms",
+        "url": "https://www.ssa.gov/forms/"
+       },
+       {
+        "text": "Change your name",
+        "url": "https://www.ssa.gov/personal-record/change-name"
+       },
+       {
+        "text": "Replace your Social Security card",
+        "url": "https://www.ssa.gov/number-card/replace-card"
+       }
+      ],
+      "other_fields": [],
+      "source_url": "https://www.usa.gov/agencies/social-security-administration",
+      "source_name": "USA.gov",
+      "source_last_updated": null,
+      "last_checked": "2026-12-03T19:29:44Z"
+     }
+    ],
+    "state": null,
+    "message": null,
+    "source_url": "https://www.usa.gov/agencies/social-security-administration",
+    "source_name": "USA.gov",
+    "last_checked": "2026-12-03T19:29:44Z",
+    "dataset_version": "2026-12-03-fixture",
+    "truncated": false,
+    "disclaimer": "MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer."
+   }
+  },
+  {
+   "tool": "find_office",
+   "case": "state office by topic and state code",
+   "input": {
+    "topic": "motor vehicles",
+    "state": "CA"
+   },
+   "is_error": false,
+   "output": {
+    "status": "matched",
+    "offices": [
+     {
+      "id": "states/california/motor-vehicle-office",
+      "record_type": "agency",
+      "kind": "state_office",
+      "name": "Motor Vehicles",
+      "acronym": null,
+      "description": null,
+      "jurisdiction": "CA",
+      "office_type": "motor-vehicle-office",
+      "website": {
+       "text": "Motor Vehicles",
+       "url": "https://www.dmv.ca.gov/portal/"
+      },
+      "contact_url": null,
+      "phones": [],
+      "office_locator_links": [],
+      "address": null,
+      "popular_services": [],
+      "other_fields": [],
+      "source_url": "https://www.usa.gov/states/california",
+      "source_name": "USA.gov",
+      "source_last_updated": null,
+      "last_checked": "2026-12-03T19:32:10Z"
+     }
+    ],
+    "state": {
+     "code": "CA",
+     "name": "California"
+    },
+    "message": null,
+    "source_url": "https://www.usa.gov/states/california",
+    "source_name": "USA.gov",
+    "last_checked": "2026-12-03T19:32:10Z",
+    "dataset_version": "2026-12-03-fixture",
+    "truncated": false,
+    "disclaimer": "MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer."
+   }
+  },
+  {
+   "tool": "find_office",
+   "case": "nothing matches",
+   "input": {
+    "topic": "zzzz"
+   },
+   "is_error": false,
+   "output": {
+    "status": "no_match",
+    "offices": [],
+    "state": null,
+    "message": "No agency or office in the dataset matches this topic.",
+    "source_url": "https://www.usa.gov/",
+    "source_name": "USA.gov",
+    "last_checked": "2026-12-03T19:32:44Z",
+    "dataset_version": "2026-12-03-fixture",
+    "truncated": false,
+    "disclaimer": "MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer."
+   }
+  },
+  {
+   "tool": "find_office",
+   "case": "topic too short",
+   "input": {
+    "topic": "a"
+   },
+   "is_error": true,
+   "output": {
+    "error": {
+     "code": "invalid_input",
+     "field": "topic",
+     "message": "topic must be between 2 and 200 characters.",
+     "received": "a",
+     "accepted_values": null,
+     "suggestions": []
+    },
+    "disclaimer": "MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer."
+   }
+  }
+ ],
+ "state_input_cases": {
+  "accepted": [
+   {
+    "input": "CA",
+    "code": "CA"
+   },
+   {
+    "input": "ca",
+    "code": "CA"
+   },
+   {
+    "input": " California ",
+    "code": "CA"
+   },
+   {
+    "input": "district of columbia",
+    "code": "DC"
+   },
+   {
+    "input": "GU",
+    "code": "GU"
+   },
+   {
+    "input": "Guam",
+    "code": "GU"
+   }
+  ],
+  "rejected": [
+   "Calif",
+   "C",
+   "XX",
+   "United States",
+   "90401",
+   ""
+  ]
+ }
+}

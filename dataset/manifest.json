@@ -1,0 +1,109 @@
+{
+ "manifest_version": 1,
+ "contract_version": "1.0.0",
+ "dataset_kind": "production",
+ "dataset_version": "2026-12-03",
+ "generated_at": "2026-12-03T23:04:44Z",
+ "counts": {
+  "task": 292,
+  "life_event": 6,
+  "agency": 430,
+  "state_version": 0
+ },
+ "agency_by_kind": {
+  "federal_agency": 430,
+  "state_office": 0
+ },
+ "sources": [
+  {
+   "id": "usa-gov",
+   "source_name": "USA.gov",
+   "home_url": "https://www.usa.gov/",
+   "denominator": {
+    "basis": "sitemap_urls",
+    "count": 1524,
+    "evidence": "https://www.usa.gov/sitemap.xml fetched 2026-12-03T20:12:50Z: 1524 <loc> entries, 124242 bytes, sha256 cc56473596f58350b48c72eeebfb396abe0059aeeaddcd8bad24439ea4fbe1be. Saved as dataset/sitemap.xml."
+   },
+   "pages": {
+    "parsed": 728,
+    "skipped": [
+     {
+      "reason": "not fetched: Spanish page (CONFIG D7, English only)",
+      "count": 607
+     },
+     {
+      "reason": "fetched, no federal-layer record for page type: Navigation Page",
+      "count": 76
+     },
+     {
+      "reason": "fetched, no federal-layer record for page type: (no data-pagetype) /states/ page",
+      "count": 59
+     },
+     {
+      "reason": "fetched, no federal-layer record for page type: Navigation Cards Page",
+      "count": 21
+     },
+     {
+      "reason": "fetched, no federal-layer record: Standard Page whose path the contract task ID rule does not cover",
+      "count": 18
+     },
+     {
+      "reason": "fetched, no federal-layer record for page type: State Office Page",
+      "count": 11
+     },
+     {
+      "reason": "fetched, no federal-layer record for page type: Benefits Category Search",
+      "count": 1
+     },
+     {
+      "reason": "fetched, no federal-layer record for page type: Home Page",
+      "count": 1
+     },
+     {
+      "reason": "fetched, no federal-layer record for page type: Life Events Landing Page",
+      "count": 1
+     }
+    ],
+    "failed": 1
+   },
+   "reconciled": true,
+   "records": {
+    "task": 292,
+    "life_event": 6,
+    "agency": 430,
+    "state_version": 0
+   },
+   "last_checked": "2026-12-03T23:04:36Z"
+  }
+ ],
+ "files": [
+  {
+   "path": "tasks.jsonl",
+   "record_type": "task",
+   "records": 292,
+   "bytes": 1187547,
+   "sha256": "d3af848fa0d779a6ecc9c459ae378a944934382e06d965278c31b26ca2695d7d"
+  },
+  {
+   "path": "life_events.jsonl",
+   "record_type": "life_event",
+   "records": 6,
+   "bytes": 27076,
+   "sha256": "4105b71d796a4bee1c333c85b1447f25a888915af465a3b80d90c4363659aed3"
+  },
+  {
+   "path": "agencies.jsonl",
+   "record_type": "agency",
+   "records": 430,
+   "bytes": 454300,
+   "sha256": "0d850ea86477961d8c3b972a6c2d5f0d27e8ae6f53c0f84dd0b606bcec0ed91f"
+  },
+  {
+   "path": "state_versions.jsonl",
+   "record_type": "state_version",
+   "records": 0,
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ ]
+}

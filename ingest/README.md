@@ -1,0 +1,246 @@
+# Ingestion job
+
+MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer.
+
+This directory holds the job that reads USA.gov and writes the federal layer of the dataset: tasks, life events, and federal agencies. Every record carries the link to its source page and the time the page was fetched.
+
+The job is deterministic. It calls no model and no metered API. It contacts one host, `www.usa.gov`.
+
+## Before you begin
+
+- Node.js 22.18 or later. The job runs TypeScript files directly with Node's built-in type stripping.
+- From `data/`, run `npm ci`.
+
+## Run a crawl
+
+1. Start a run:
+
+   ```sh
+   npm run crawl
+   ```
+
+   The job fetches `robots.txt`, then `sitemap.xml`, then every in-scope sitemap URL once. A full pass makes about 920 requests and takes about three hours at the required delay.
+
+2. To try a small sample first, limit the number of pages:
+
+   ```sh
+   npm run crawl -- --limit 25
+   ```
+
+   A limited crawl takes pages from each URL class in turn (content, `/agencies/`, `/states/`, `/features/`, `/challenges/`), so a small sample covers mixed page types.
+
+3. To run a long crawl that outlives your terminal, use the launcher:
+
+   ```sh
+   npm run crawl:detached
+   ```
+
+   The launcher starts the crawl as the leader of its own process group, prints the process group ID, and writes the same details to `ingest/.cache/crawl.pid`. On macOS it keeps the machine awake while the crawl runs. Output goes to `ingest/.cache/crawl.out`.
+
+4. To watch progress, read `ingest/.cache/progress.json`. The crawl rewrites it after every page. `state` is one of `running`, `done`, `limit_reached`, `stopped_refusal`, `stopped_cap`, `robots_unavailable`, or `error`.
+
+5. To stop a detached crawl, send a signal to the process group that `crawl.pid` names:
+
+   ```sh
+   kill -TERM -<pgid>
+   ```
+
+## Resume a crawl
+
+To continue a run that stopped or reached its limit:
+
+```sh
+npm run crawl -- --resume
+```
+
+or, detached:
+
+```sh
+npm run crawl:detached -- --resume
+```
+
+A resumed crawl reads `robots.txt` again, reuses the run's cached sitemap, and requests only URLs that have no result yet. A URL that already has a result in the run is never requested again, including a URL that failed.
+
+`npm run crawl` without `--resume` starts a new run. A new run requests every URL again and sends conditional requests (`If-None-Match`, `If-Modified-Since`) for pages an earlier run cached, so an unchanged page costs the host a `304` and no body.
+
+## Build the dataset
+
+When the crawl state is `done`, build `dataset/` from the cache:
+
+```sh
+npm run build:dataset
+```
+
+The build parses cached pages only. It makes no request. It writes:
+
+| File | What it holds |
+|---|---|
+| `dataset/tasks.jsonl` | One task per USA.gov Standard page |
+| `dataset/life_events.jsonl` | One record per USA.gov Life Events page |
+| `dataset/agencies.jsonl` | One federal agency per `/agencies/` page |
+| `dataset/state_versions.jsonl` | Empty. The state layer is not built by this job |
+| `dataset/manifest.json` | Version, counts, file hashes, and the sitemap reconciliation |
+| `dataset/crawl_ledger.jsonl` | One row per sitemap entry: its bucket and the reason |
+| `dataset/crawl_log.jsonl` | One row per request the crawl made |
+| `dataset/sitemap.xml` | The sitemap as fetched: the denominator |
+| `dataset/CRAWL_REPORT.md` | The reconciliation and coverage report, generated from the files above |
+
+The build stops if the crawl is unfinished or if the host refused a request during the run.
+
+## Validate
+
+1. Validate the dataset:
+
+   ```sh
+   npm run validate:dataset -- --layer federal
+   ```
+
+   The command reads only files in the repository, so it runs on a fresh clone. It exits 0 only when all of the following hold:
+
+   - Every file under `contract/` matches `CONTRACT.lock.json`.
+   - Every record fits its contract schema, has a unique ID, and has `source_url` and `last_checked`.
+   - Named fields, state routing, and responsible agencies equal what the rules in `contract/mapping.json` give.
+   - The manifest's counts, byte lengths, and hashes equal the files.
+   - Every entry in `dataset/sitemap.xml` is in exactly one bucket in the ledger, and the ledger holds no other URL.
+   - Every in-scope URL was requested, and no out-of-scope URL was.
+   - Every record maps to one parsed sitemap URL, and its `last_checked` is that URL's fetch time.
+   - The crawl log passes the politeness rules.
+
+2. On the machine that ran the crawl, also compare every record with a fresh parse of its cached page:
+
+   ```sh
+   npm run validate:dataset -- --layer federal --verify-cache
+   ```
+
+3. Check the crawl log on its own:
+
+   ```sh
+   npm run check:politeness
+   ```
+
+   By default the command reads `dataset/crawl_log.jsonl`. To check a crawl that is still in the cache, pass `--log ingest/.cache/crawl_log.jsonl`.
+
+4. Run the unit tests:
+
+   ```sh
+   npm test
+   ```
+
+   The tests run offline. They parse the saved sample pages in `tests/fixtures/` and compare the output with `tests/expected/` and with the contract fixtures. To regenerate `tests/expected/` after a deliberate parser change, run `node tests/update-expected.ts`, then read the diff before you commit it.
+
+## Politeness rules
+
+The crawl follows these rules, and `check:politeness` fails a log that breaks any of them.
+
+| Rule | How the job applies it |
+|---|---|
+| Identify the crawler | Every request sends `MyGovHelperBot/1.0 (+https://mygovhelper.com/support; info@spkholdingsllc.com)` |
+| Read `robots.txt` first | Every invocation fetches `robots.txt` before any other URL. If it does not return a usable file, the host is not crawled |
+| Obey every disallow | A disallowed path is never requested. The sitemap entry is recorded as skipped |
+| Wait between requests | The delay is the larger of 10 seconds and the host's own `Crawl-delay`. The job adds a 1-second margin and measures from the end of one request to the start of the next |
+| One connection | Requests run one at a time |
+| Fetch each URL once | Raw responses are cached under `ingest/.cache/`, keyed by URL. Parsing reads the cache |
+| Stop on a refusal | A `401`, `403`, `407`, or `429`, or a CAPTCHA or block page, ends the crawl at once. The job does not retry, and it makes no further request to the host in that run. Starting again after a refusal is the owner's decision |
+| Retry only infrastructure faults | A network error or a `5xx` is retried up to three times, after 30, 60, and 120 seconds. After that the URL is recorded as failed and left |
+| Do not follow redirects | A redirect is recorded as failed with its target |
+| Stay under the ceiling | A run makes at most 1,500 requests |
+
+The scope is English pages only. A sitemap URL under `/es/` is recorded as skipped and is not requested.
+
+## How a page becomes a record
+
+The job decides what a page is from the page itself:
+
+| The page | Becomes |
+|---|---|
+| Is under `/agencies/` and has the agency directory table | A federal agency record |
+| States `data-pagetype="Standard Page"` | A task record |
+| States `data-pagetype="Life Events"` | A life-event record |
+| Anything else (Navigation pages, `/states/` pages, State Office pages, and others) | No record in this layer. The ledger records the page type |
+
+A page fails, with the reason in the ledger, when the response is not `200`, the body is empty, the bytes do not decode in the page's charset, the page lacks the site's `main` element, or the page's canonical URL names a different page.
+
+### Field mapping: tasks
+
+A task keeps the whole page in `sections[]`, in document order. The parser adds no text and rewrites none.
+
+| Field | Source on the page |
+|---|---|
+| `id` | The URL path without the leading slash |
+| `title` | The `h1` |
+| `summary` | The intro paragraph (`p.usa-intro`). `null` when the page has none |
+| `topics[]` | The breadcrumb trail, without Home and without the page itself |
+| `sections[]` | Each `h2` to `h6` starts a section. Content before the first heading is a section with a `null` heading |
+| `sections[].container` | `accordion` for a panel inside an accordion. Otherwise `body` |
+| `sections[].items[]` | Paragraphs, list items, table rows, and alert boxes, in order. `numbered` only where the page uses an ordered list. Table cells are joined with ` \| `. An alert box is one `notice` item |
+| `sections[].links[]` | Every `http` or `https` link in the section, in order. A relative link is resolved against the page URL. An absolute link is kept as written |
+| `related[]` | Related-content cards (title, link, and the card's text) |
+| `source_last_updated` | The page's `LAST UPDATED` line, as `YYYY-MM-DD`. `null` when the page states none |
+| `source_url` | The page URL |
+| `last_checked` | The UTC time of the fetch |
+
+The six named fields point at sections. A field is filled only when a section heading matches one of the field's patterns in `contract/mapping.json`. The patterns are regular expressions, matched without regard to case:
+
+| Field | Heading patterns |
+|---|---|
+| `who_qualifies` | `\beligib\w*` · `\bqualif\w*` · `\bwho (can\|is\|needs\|should\|may)\b` · `\brequirements?\b` |
+| `steps` | `\bhow (to\|do\|can)\b` · `\bappl(y\|ying\|ication)\b` · `\bsteps?\b` · `\bprocess\b` |
+| `documents_needed` | `\bdocuments?\b` · `\bwhat (do )?you need\b` · `\bproof\b` · `\bpaperwork\b` |
+| `cost` | `\bcosts?\b` · `\bfees?\b` · `\bhow much\b` · `\bprices?\b` |
+| `time` | `\bhow long\b` · `\bprocessing times?\b` · `\bdeadlines?\b` · `\bhow (fast\|quickly\|soon)\b` · `\bquickly\b` · `\bwhen (to\|do\|can\|will\|should)\b` |
+| `where_to_do_it` | `\bwhere\b` · `\bnear you\b` · `\bin person\b` · `\bonline\b` · `\bby mail\b` · `\bfind (a\|an\|your\|the)\b` |
+
+A field with no matching heading is `null`. `null` means no heading matched. It never means none, free, or not required. Text inside a section never fills a field: a paragraph that mentions a fee does not set `cost`.
+
+`contract/mapping.json` is the authority for these patterns. If this table and that file differ, the file is right.
+
+| Field | Rule |
+|---|---|
+| `state_routing[]` | A section link that is a rostered state source, or a USA.gov state directory path, or whose text matches a state link pattern in `contract/mapping.json`. Checked in that order |
+| `varies_by_state` | `true` when `state_routing[]` has an entry (`state_link`) or a section item matches a state text pattern (`state_text`). `false` means neither was found. It never means the task is the same in every state |
+| `responsible_agency` | Agency records whose website host a section link points at, ignoring a leading `www.`, in the order the hosts first appear. `null` when there is none. This is a link-based association, not a statement by the source |
+
+### Field mapping: life events
+
+| Field | Source on the page |
+|---|---|
+| `id` | The URL path without the leading slash |
+| `title`, `summary` | The `h1` and the intro paragraph |
+| `members[]` | Every card on the page, in the page's order: title, text, and link |
+| `members[].kind` | From the page type of the card's target: Standard Page is `task`, Navigation Page is `hub`, any other fetched page is `other`, and a target the crawl did not fetch is `unresolved` |
+| `members[].children[]` | For a `hub`: the Navigation page's own links, in its order |
+| `task_ids[]` | Task members in page order. A hub's child tasks take the hub's place. A repeated ID keeps its first position |
+| `search_terms[]` | The title and each card title, in lowercase. This job adds no other term |
+
+### Field mapping: federal agencies
+
+| Field | Source on the page |
+|---|---|
+| `id` | The slug after `/agencies/` |
+| `name`, `acronym` | The `h1`. The acronym is the text in parentheses after the name |
+| `description` | The intro paragraph |
+| `website` | The first link in the Website block |
+| `contact_url` | The first link in the Contact block |
+| `phones[]` | Each number as the page states it, under the block's own label (for example `Toll-free number` or `TTY`) |
+| `office_locator_links[]` | The links in the "Find an office near you" block |
+| `address` | The Main address block: street lines, city, state, and ZIP code |
+| `popular_services[]` | The links in the Popular services block |
+| `other_fields[]` | Any labeled block that no field above covers. Links after the first in the Website or Contact block are kept here, under the page's own label |
+
+Every agency field is optional on the page. An absent field is `null` or an empty list.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `src/config.ts` | Fixed values: host, user agent, delay floor, margin, request ceiling |
+| `src/robots.ts` | `robots.txt` parser and path check |
+| `src/fetcher.ts` | The only module that makes requests: delay, cache, conditional requests, retries, hard stop |
+| `src/sitemap.ts` | Sitemap parser and scope rules |
+| `src/crawler.ts`, `src/crawl.ts`, `src/launch.ts` | The crawl loop, its command, and the detached launcher |
+| `src/html.ts` | Charset detection, text normalization, and page shell fields |
+| `src/parse-task.ts`, `src/parse-life-event.ts`, `src/parse-agency.ts` | The parsers |
+| `src/dataset.ts`, `src/manifest.ts`, `src/report.ts`, `src/build.ts` | The build |
+| `src/validate.ts` | `validate:dataset` |
+| `src/politeness.ts`, `src/check-politeness.ts` | `check:politeness` |
+| `.cache/` | Raw responses, the crawl log, and progress. Not committed |

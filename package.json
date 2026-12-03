@@ -6,14 +6,26 @@
   "license": "MIT",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "scripts": {
     "validate:contract": "node contract/scripts/validate.mjs",
-    "contract:lock": "node contract/scripts/lock.mjs --write"
+    "contract:lock": "node contract/scripts/lock.mjs --write",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node --test \"tests/*.test.ts\"",
+    "crawl": "node ingest/src/crawl.ts",
+    "crawl:detached": "node ingest/src/launch.ts",
+    "build:dataset": "node ingest/src/build.ts",
+    "validate:dataset": "node ingest/src/validate.ts",
+    "check:politeness": "node ingest/src/check-politeness.ts"
   },
   "devDependencies": {
     "ajv": "8.20.0",
-    "ajv-formats": "3.0.1"
+    "ajv-formats": "3.0.1",
+    "typescript": "7.0.2",
+    "@types/node": "22.20.7"
+  },
+  "dependencies": {
+    "cheerio": "1.2.0"
   }
 }

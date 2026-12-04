@@ -2,6 +2,7 @@
 // Every sitemap URL lands in exactly one bucket: parsed, fetched, skipped, or failed.
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormatsModule from "ajv-formats";
+import { type AgencyCensus, addToCensus, checkAgencyPage, emptyAgencyCensus } from "./agency-check.ts";
 import { HOST, ROBOTS_URL, SITEMAP_URL, SOURCE_NAME } from "./config.ts";
 import { type CacheMeta, type LogEntry, readBody, readLog, readMeta } from "./fetcher.ts";
 import { CONTROL_CHARS, decodeBody, load, pageTypeLabel, readShell, type Shell } from "./html.ts";
@@ -43,6 +44,8 @@ export interface Build {
   /** Parser census for the crawl report: page counts, never a quality claim. */
   census: {
     uncaptured_elements: Record<string, number>;
+    /** Page-to-record check of every agency page (agency-check.ts). The build fails when it holds a problem. */
+    agency_check: AgencyCensus;
     tasks_with_uncaptured: string[];
     last_updated_unparsed: string[];
     charsets: Record<string, number>;
@@ -102,7 +105,7 @@ export function buildFromCache(runId: string): Build {
   if (!smMeta || smMeta.run_id !== runId || !smBody) throw new Error("the cache holds no sitemap for this run");
   const locs = parseSitemap(smBody.toString("utf8"));
 
-  const census: Build["census"] = { uncaptured_elements: {}, tasks_with_uncaptured: [], last_updated_unparsed: [], charsets: {} };
+  const census: Build["census"] = { uncaptured_elements: {}, agency_check: emptyAgencyCensus(), tasks_with_uncaptured: [], last_updated_unparsed: [], charsets: {} };
   const ledger = new Map<string, LedgerRow>();
   const order: string[] = [];
   const pages: Page[] = [];
@@ -198,6 +201,7 @@ export function buildFromCache(runId: string): Build {
         }
         page.kind = "agency";
         page.agency = parseAgency($, shell, url, meta.fetched_at, SOURCE_NAME);
+        addToCensus(census.agency_check, id, checkAgencyPage($, page.agency));
       } else if (shell.page_type === "Standard Page") {
         const id = new URL(url).pathname.replace(/^\//, "");
         if (!ID.test(id)) {

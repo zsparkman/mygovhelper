@@ -3,6 +3,7 @@
 //   --partial  build from an unfinished crawl. The result is not reconcilable and validate:dataset rejects it.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { censusProblems } from "./agency-check.ts";
 import { DATASET_DIR, paths } from "./config.ts";
 import { buildFromCache } from "./dataset.ts";
 import { isoSeconds } from "./fetcher.ts";
@@ -35,6 +36,14 @@ if (build.pending.length && !partial) {
 const refusal = build.log.find((e) => e.outcome === "refusal");
 if (refusal) {
   console.error(`FAIL  the host refused during this run (${refusal.url}, status ${refusal.status}). No dataset is built from a refused crawl (disposition 3).`);
+  process.exit(1);
+}
+// Page-to-record check: no dataset is written when an agency page states a field the record does not hold,
+// or carries a field class the parser has no rule for.
+const dropped = censusProblems(build.census.agency_check);
+if (dropped.length) {
+  for (const p of dropped.slice(0, 80)) console.error(`FAIL  ${p}`);
+  console.error(`FAIL  page-to-record check: ${dropped.length} problem(s) on agency pages. Give the parser a rule for the field (ingest/src/parse-agency.ts), then build again.`);
   process.exit(1);
 }
 

@@ -233,11 +233,23 @@ A field with no matching heading is `null`. `null` means no heading matched. It 
 | `contact_url` | The first link in the Contact block |
 | `phones[]` | Each number as the page states it, under the block's own label (for example `Toll-free number` or `TTY`) |
 | `office_locator_links[]` | The links in the "Find an office near you" block |
-| `address` | The Main address block: street lines, city, state, and ZIP code |
+| `address` | From the Main address block: the first two street lines, the city, the state, and the ZIP code. The contract has no field for a third street line. When the page states one, `address` is not the full address, and `other_fields[]` holds every line of the block |
 | `popular_services[]` | The links in the Popular services block |
-| `other_fields[]` | Any labeled block that no field above covers. Links after the first in the Website or Contact block are kept here, under the page's own label |
+| `other_fields[]` | Any labeled block that no field above covers. Links after the first in the Website or Contact block are kept here, under the page's own label. An address block with a third street line is kept here whole, under the label `Main address`, with a line break where the page has one |
 
 Every agency field is optional on the page. An absent field is `null` or an empty list.
+
+Two fields hold less than the page prints, as the contract defines them: `contact_url` holds the first Contact link's URL and not its link text, and `address.city` holds the city without the comma the page prints after it. `CRAWL_REPORT.md` counts both.
+
+### Page-to-record check for agencies
+
+`ingest/src/agency-check.ts` reads every `field--name-field-*` element inside the agency block of a page and looks for its text and its link URLs in the record. A field class the parser has no rule for is a failure, and so is text the record does not hold, apart from the two forms above. The check runs in three places:
+
+- `npm run build:dataset` stops and writes no dataset.
+- `npm run validate:dataset -- --layer federal --verify-cache` fails.
+- `npm test` fails (`tests/agency-page-to-record.test.ts`). The test that reads the cached pages is skipped on a machine without `ingest/.cache/raw/`.
+
+When you add a rule for a new field class, add the class to `HANDLED_FIELD_CLASSES` in `ingest/src/parse-agency.ts`.
 
 ## Layout
 

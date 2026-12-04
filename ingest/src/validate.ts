@@ -4,6 +4,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { censusProblems } from "./agency-check.ts";
 import { DATASET_DIR, MAX_REQUESTS_PER_RUN, SITEMAP_URL, paths } from "./config.ts";
 import { type LedgerRow, buildFromCache, compileSchema, schemaErrors } from "./dataset.ts";
 import type { LogEntry } from "./fetcher.ts";
@@ -314,6 +315,10 @@ if (verifyCache) {
     cmp("life_events.jsonl", lifeEvents, rebuilt.life_events);
     cmp("agencies.jsonl", agencies, rebuilt.agencies);
     if (!same(ledger, rebuilt.ledger)) fail("--verify-cache: crawl_ledger.jsonl differs from the ledger the cache gives");
+    // Equal to a fresh parse proves nothing about a field the parser never reads. This check reads the page.
+    for (const p of censusProblems(rebuilt.census.agency_check)) fail(`--verify-cache: page-to-record: ${p}`);
+    const ac = rebuilt.census.agency_check;
+    if (before() === at) ok(`--verify-cache: page-to-record: every field element on ${ac.pages} cached agency pages (${Object.values(ac.elements).reduce((a, n) => a + n, 0)} elements) has a parser rule, and no text or link URL is missing from its record; counted contract forms: first Contact link held by URL and not by link text in ${ac.contract_form["contact-link"] ?? 0} record(s), city held without the printed comma in ${ac.contract_form["city"] ?? 0} record(s)`);
     if (before() === at) ok(`--verify-cache: all ${tasks.length + lifeEvents.length + agencies.length} records equal a fresh parse of their cached raw pages`);
   }
 }

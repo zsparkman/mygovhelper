@@ -2,8 +2,8 @@
  "manifest_version": 1,
  "contract_version": "1.0.0",
  "dataset_kind": "production",
- "dataset_version": "2026-12-03",
- "generated_at": "2026-12-03T23:34:58Z",
+ "dataset_version": "2026-12-04",
+ "generated_at": "2026-12-04T07:15:11Z",
  "counts": {
   "task": 292,
   "life_event": 6,
@@ -95,8 +95,8 @@
    "path": "agencies.jsonl",
    "record_type": "agency",
    "records": 430,
-   "bytes": 454300,
-   "sha256": "0d850ea86477961d8c3b972a6c2d5f0d27e8ae6f53c0f84dd0b606bcec0ed91f"
+   "bytes": 457784,
+   "sha256": "ddb17e62706f104d4a7688fd448141694d813398510b04a758a16e9777c76c85"
   },
   {
    "path": "state_versions.jsonl",

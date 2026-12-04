@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { DATA_DIR, MAX_REQUESTS_PER_RUN, USER_AGENT } from "./config.ts";
 import type { Build, LedgerRow } from "./dataset.ts";
 import type { Manifest } from "./manifest.ts";
+import { HANDLED_FIELD_CLASSES } from "./parse-agency.ts";
 import type { PolitenessReport } from "./politeness.ts";
 
 const DISCLAIMER =
@@ -186,8 +187,8 @@ export function crawlReport(build: Build, manifest: Manifest, polite: Politeness
     "",
   );
   const census = Object.entries(build.census.uncaptured_elements).sort((a, b) => b[1] - a[1]);
-  out.push("Elements the parser does not capture because they hold no text (forms, embedded frames, and similar). The count is tasks that contain the element:", "");
-  out.push(census.length ? table(["Element", "Tasks"], census) : "None found.", "");
+  out.push("Elements of task pages that the parser does not capture because they hold no text (forms, embedded frames, and similar). This census reads task pages only; the agency pages have their own check under Agencies. The count is tasks that contain the element:", "");
+  out.push(census.length ? table(["Element", "Tasks"], census) : "None found on task pages.", "");
   if (build.census.last_updated_unparsed.length) out.push(`Pages whose last-updated line did not parse as a date (\`source_last_updated\` is \`null\`): ${build.census.last_updated_unparsed.join(", ")}.`, "");
 
   out.push("### Life events", "");
@@ -224,6 +225,37 @@ export function crawlReport(build: Build, manifest: Manifest, polite: Politeness
   const labels = tally(A.flatMap((a) => a.other_fields), (f) => f.label);
   out.push("Labels in `other_fields[]` (blocks no named field covers, and links beyond the one a named field holds):", "");
   out.push(labels.length ? table(["Label", "Blocks"], labels) : "None.", "");
+
+  // Page to record: computed by agency-check.ts from the cached pages, never asserted.
+  const ac = build.census.agency_check;
+  const acElements = Object.values(ac.elements).reduce((x, y) => x + y, 0);
+  out.push("#### Elements the parser does not capture: agency pages", "");
+  out.push(
+    `The build reads every \`field--name-field-*\` element inside the agency block of each cached agency page and looks for its text and its link URLs in the record. It read ${ac.pages} page(s) and ${acElements} element(s). The build stops, and writes no dataset, when a count in the first two rows is not 0.`,
+    "",
+  );
+  out.push(
+    table(
+      ["Result of the check", "Count"],
+      [
+        ["Pages with a field class the parser has no rule for", ac.unhandled.length],
+        ["Texts or link URLs a page states in a field element and the record does not hold", ac.missing.length],
+        ["Records where the contract's `contact_url` holds the first Contact link's URL and not its link text", ac.contract_form["contact-link"] ?? 0],
+        ["Records where the contract's `address.city` holds the city and not the comma the page prints after it", ac.contract_form["city"] ?? 0],
+      ],
+    ),
+    "",
+  );
+  out.push(
+    "The last two rows are text the record does not hold word for word. The contract fixtures pin both forms, and the owner accepted them for this dataset version. The first Contact link's text is not in the dataset; its URL is.",
+    "",
+  );
+  out.push(table(["Field class", "Elements", "Parser rule"], Object.entries(ac.elements).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([k, n]) => [`\`${k}\``, n, HANDLED_FIELD_CLASSES.includes(k) ? "yes" : "no"])), "");
+  const kept = A.filter((x) => x.other_fields.some((f) => f.label === "Main address")).length;
+  out.push(
+    `${ac.elements["street-3"] ?? 0} page(s) state a third street line. The contract's \`address\` has two street fields, so ${kept} record(s) keep every line of the address block in \`other_fields[]\` under the page's label \`Main address\`, with a line break where the page has one. In those records \`address\` alone is not the full address.`,
+    "",
+  );
 
   out.push("## Encoding", "");
   out.push(table(["Charset (how it was detected)", "Pages"], Object.entries(build.census.charsets).sort((a, b) => b[1] - a[1])), "");

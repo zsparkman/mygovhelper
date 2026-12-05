@@ -59,7 +59,7 @@ The refresh is the workflow `.github/workflows/refresh.yml`. It runs on Mondays 
 2. Installs dependencies and runs the tests.
 3. Runs `npm run refresh`: crawl each source, build the dataset in a scratch directory, validate it, and compare it with the published dataset.
 4. If the regression guard passes, replaces `dataset/`, commits it as `github-actions[bot]`, and pushes.
-5. After a push, calls the server's deploy hook when the secret `VERCEL_DEPLOY_HOOK_URL` is set. Without the secret, the step says so and is skipped.
+5. Runs the step **Start the server deploy** in two cases: after a push, or in a smoke run that you start by hand with the input `deploy_check` set and that ends in the state `smoke_ok`. The step calls the server's deploy hook when the secret `VERCEL_DEPLOY_HOOK_URL` is set. Without the secret, the step says so and makes no request.
 6. If the run fails, is cancelled, or times out, a second job opens the issue "Weekly refresh failed", or adds a comment to it when it is already open.
 
 A run that fails publishes nothing. The last good dataset stays in place.
@@ -78,7 +78,15 @@ A run that fails publishes nothing. The last good dataset stays in place.
    gh workflow run refresh.yml -f limit=25
    ```
 
-3. To check the latest smoke run:
+3. To check the deploy hook without a new dataset, start a smoke run with the input `deploy_check` set:
+
+   ```sh
+   gh workflow run refresh.yml -f limit=25 -f deploy_check=true
+   ```
+
+   This run publishes nothing and, when the secret `VERCEL_DEPLOY_HOOK_URL` is set, starts a production deployment of the server. The input applies only to a run that you start by hand with a `limit` and that ends in the state `smoke_ok`. Its default is `false`. A scheduled run and a full refresh never use it.
+
+4. To check the latest smoke run:
 
    ```sh
    npm run check:actions-smoke
@@ -103,6 +111,8 @@ Open the run that the issue links to, then open the **Refresh** step. The last l
 | not reported | The job ended before the refresh step finished: a timeout, a cancelled run, or a failed earlier step such as the tests | Open the run and read the step that failed |
 
 When the issue says that a dataset was pushed and a later step failed, the deploy hook didn't accept the request. The dataset in the repository is new, and the server still serves the previous one. Start the server deploy again.
+
+When a smoke run with `deploy_check` set fails at the step **Start the server deploy**, the issue shows the refresh state `smoke_ok` and says that the run published nothing. Both are true: the refresh passed, and the deploy hook didn't accept the request.
 
 When the cause is fixed and a run is green, close the issue.
 
@@ -152,7 +162,14 @@ A `401`, `403`, `407`, or `429` response, a CAPTCHA, or a block page is a refusa
 
 ### The deploy step was skipped
 
-The step needs the repository secret `VERCEL_DEPLOY_HOOK_URL`. Without it, the step prints that the secret isn't set and ends without an error. The workflow never prints the secret's value.
+The step **Start the server deploy** runs in two cases only:
+
+- The run pushed a new dataset.
+- You started a smoke run by hand with the input `deploy_check` set, and the run ended in the state `smoke_ok`.
+
+In every other run, GitHub shows the step as skipped. That includes a smoke run without `deploy_check`, a smoke run that doesn't end `smoke_ok`, and a full refresh that publishes nothing.
+
+When the step runs, it needs the repository secret `VERCEL_DEPLOY_HOOK_URL`. Without it, the step prints that the secret isn't set and ends without an error. The workflow never prints the secret's value.
 
 ### Run the refresh on your own machine
 

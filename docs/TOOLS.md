@@ -170,7 +170,7 @@ A state office record holds the office's name and website. Only a governor's rec
 
 - "How do I contact the Social Security Administration?"
 - "What's the website for the motor vehicles office in California?"
-- "Give me the phone numbers and mailing address for the Internal Revenue Service."
+- "Give me the phone numbers and the contact page for the Internal Revenue Service."
 
 ## Size limits
 

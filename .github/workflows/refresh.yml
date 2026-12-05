@@ -21,6 +21,11 @@ on:
         required: false
         type: string
         default: ""
+      deploy_check:
+        description: "Deploy check, for a smoke run only: when the run ends smoke_ok, also run the step 'Start the server deploy'. The run publishes nothing."
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -145,9 +150,11 @@ jobs:
           git push origin "HEAD:main"
 
       # The server bundles the dataset at build time, so a new dataset needs a new server build.
+      # The step is reached in two ways: after a push of a new dataset, or in a hand-started smoke run that
+      # ends smoke_ok with the input deploy_check set. The second way publishes nothing: it checks the hook.
       # The secret is passed to curl through the environment and is never printed.
       - name: Start the server deploy
-        if: ${{ steps.push.outcome == 'success' }}
+        if: ${{ steps.push.outcome == 'success' || (github.event_name == 'workflow_dispatch' && inputs.deploy_check == true && steps.refresh.outputs.state == 'smoke_ok') }}
         env:
           VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
         run: |

@@ -36,7 +36,10 @@ export interface LogEntry {
   outcome: Outcome;
   error: string | null;
   bytes: number | null;
+  /** SHA-256 of the body this response carried. A 304 carries none, so on a 304 this is not the page's hash. */
   sha256: string | null;
+  /** On a 304 only: SHA-256 of the cached body the host confirmed, read from the cache when the answer came. */
+  revalidated_sha256?: string;
   content_type: string | null;
   location: string | null;
   conditional: boolean;
@@ -193,7 +196,8 @@ export class Fetcher {
         etag: reused ? prior!.etag : (body ? this.lastHeaders.etag : null),
         last_modified: reused ? prior!.last_modified : (body ? this.lastHeaders.lastModified : null),
         bytes: reused ? prior!.bytes : entry.bytes,
-        sha256: reused ? prior!.sha256 : entry.sha256,
+        // The cached body is the page of this run. Its hash is the one the log row names, so the two agree.
+        sha256: reused ? entry.revalidated_sha256! : entry.sha256,
         attempts,
       };
       const base = join(paths.raw(), cacheKey(url));
@@ -281,6 +285,9 @@ export class Fetcher {
       delay_s: this.delayS,
     };
     entry.attempt = readLogAttempts(this.attempts, url);
+    // The run stands on the cached body from here on. The log names it, so that a manifest that cites the
+    // page's hash can be checked against the run's own log (validate:dataset, roster index pages).
+    if (outcome === "not_modified") entry.revalidated_sha256 = sha256(readBody(url)!);
     if (kind === "robots" && keep && /user-agent\s*:/i.test(body!.toString("latin1"))) {
       this.rules = parseRobots(body!.toString("utf8"));
       this.delayS = Math.max(this.delayS, effectiveDelayS(this.rules));

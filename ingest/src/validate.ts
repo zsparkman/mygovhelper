@@ -455,15 +455,21 @@ if (ALL) {
     if (new Set(slog.map((e) => e.run_id)).size !== 1) fail(`${file} holds more than one run`);
     const fetched = new Map<string, LogEntry>();
     for (const e of slog) if (e.kind === "page" && (e.outcome === "ok" || e.outcome === "not_modified")) fetched.set(e.url, e);
+    // The page a log row stands for: the body a 200 carried, or the cached body a 304 confirmed. A 304 row
+    // that names no body stands for no page.
+    const pageSha = (e: LogEntry | undefined): string | null => {
+      const h = e?.outcome === "not_modified" ? e.revalidated_sha256 : e?.sha256;
+      return typeof h === "string" && /^[0-9a-f]{64}$/.test(h) ? h : null;
+    };
     for (const r of stateLedger.filter((x) => x.source_id === s.id && x.bucket === "parsed")) {
       const e = fetched.get(r.url);
       if (!e) fail(`state_ledger ${r.url}: parsed, and ${file} holds no successful fetch of it`);
       else {
-        if (e.outcome === "ok" && e.sha256 !== r.sha256) fail(`state_ledger ${r.url}: body SHA-256 differs from ${file}`);
+        if (pageSha(e) !== r.sha256) fail(`state_ledger ${r.url}: body SHA-256 differs from ${file}`);
         if (r.fetched_at !== e.ended_at.replace(/\.\d{3}Z$/, "Z")) fail(`state_ledger ${r.url}: fetched_at differs from ${file}`);
       }
     }
-    if (!s.denominator.evidence.includes(fetched.get(s.home_url)?.sha256 ?? "(none)")) fail(`manifest.json: source ${s.id} denominator evidence does not name the SHA-256 of its fetched index page`);
+    if (!s.denominator.evidence.includes(`sha256 ${pageSha(fetched.get(s.home_url)) ?? "(none)"}`)) fail(`manifest.json: source ${s.id} denominator evidence does not name the SHA-256 of its fetched index page`);
     if (before() === at) ok(`crawl log (${s.id}): ${polite.requests} requests to ${host}, shortest same-host gap ${polite.min_gap_s?.toFixed(3)}s against a ${polite.required_delay_s}s delay, no refusal, no repeat`);
   }
 }

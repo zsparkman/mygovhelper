@@ -4,7 +4,7 @@ MyGov Helper is an unofficial guide to US government services. It is not affilia
 
 This directory holds the job that writes the dataset. The federal layer comes from USA.gov: tasks, life events, and federal agencies. The state layer comes from USA.gov and two roster sources: state offices and state versions. Every record carries the link to its source page and the time the page was fetched.
 
-The job is deterministic. It calls no model and no metered API. It contacts one host, `www.usa.gov`.
+The job is deterministic. It calls no model and no metered API. It contacts three hosts: `www.usa.gov`, `www.cdc.gov`, and `www.medicaid.gov`.
 
 ## Before you begin
 
@@ -182,6 +182,42 @@ Rules that keep prose out:
 
 `validate:dataset` fails when a state-layer string is longer than the contract's limit, when a `notes[]` entry holds more than one sentence, or when a state office holds a description. The build applies the same guard before it writes a record. The guard is in `src/prose-guard.ts`.
 
+## Refresh the published dataset
+
+`npm run refresh` is the weekly job. The workflow `.github/workflows/refresh.yml` runs it on Mondays at 10:17 UTC. The steps:
+
+1. Crawl each source: USA.gov, then the CDC pages, then the Medicaid page.
+2. Build the dataset in a scratch directory, `ingest/.cache/refresh/candidate/`, with `build:dataset` and `build:state`.
+3. Validate the scratch dataset with `validate:dataset --verify-cache` and `check:coverage`.
+4. Apply the regression guard. The guard compares the scratch manifest with `dataset/manifest.json`.
+5. If the guard passes, write `changes.json`, move the scratch dataset into `dataset/`, and validate it there. If that last check fails, the previous dataset is put back.
+
+The guard blocks the refresh when a check in step 3 failed, or when the count of any record type, or of either agency kind, is more than 10 percent below the published count. A blocked refresh exits with a nonzero code and changes nothing in `dataset/`.
+
+| Option | What it does |
+|---|---|
+| `--limit N` | A smoke run. It requests at most N USA.gov pages, at most 5 CDC pages, and the Medicaid page, builds what it fetched, checks the politeness rules, and publishes nothing |
+| `--skip-crawl` | Makes no request. Builds from the raw cache that is already on the machine |
+| `--candidate DIR` | Makes no request and builds nothing. Validates the dataset in DIR and publishes it if the guard passes |
+| `--published DIR` | The published dataset to compare with and replace. The default is `dataset/` |
+| `--scratch DIR` | Where the scratch dataset is built. It must be on the same file system as the published dataset |
+
+| Exit code | Meaning |
+|---|---|
+| 0 | The dataset was published, or a smoke run worked |
+| 1 | A failure. Nothing was published |
+| 3 | A host refused. Nothing was published, and a new request to that host is the owner's decision |
+
+The dataset version is the UTC date of the build. A second dataset on one date takes a sequence number: `2026-12-05`, then `2026-12-05.1`.
+
+`dataset/changes.json` lists the record IDs that the refresh added, removed, or changed, by record type. It leaves `last_checked` out of the comparison, because that field changes on every refresh.
+
+`npm run test:guard` runs the tests that prove the guard publishes nothing for a dataset that fails validation and for a dataset with an 11 percent drop in each record type.
+
+`npm run check:actions-smoke` reads the latest smoke run of the workflow with the GitHub CLI and passes only when that run concluded `success`. A smoke run is a run started by hand with a `limit`.
+
+`docs/TROUBLESHOOTING.md` explains what to do when a refresh fails.
+
 ## Validate
 
 1. Validate the dataset:
@@ -356,7 +392,7 @@ Two fields hold less than the page prints, as the contract defines them: `contac
 
 ### Page-to-record check for agencies
 
-`ingest/src/agency-check.ts` reads every `field--name-field-*` element inside the agency block of a page and looks for its text and its link URLs in the record. A field class the parser has no rule for is a failure, and so is text the record does not hold, apart from the two forms above. The check runs in three places:
+`ingest/src/agency-check.ts` reads every `field--name-field-*` element inside the agency block of a page and looks for its text and its link URLs in the record. An address element must equal the one address field the contract gives it. A field class the parser has no rule for is a failure, and so is text the record does not hold, apart from the two forms above. The check runs in three places:
 
 - `npm run build:dataset` stops and writes no dataset.
 - `npm run validate:dataset -- --verify-cache` fails.
@@ -383,4 +419,6 @@ When you add a rule for a new field class, add the class to `HANDLED_FIELD_CLASS
 | `src/prose-guard.ts` | The prose guard |
 | `src/validate.ts` | `validate:dataset` |
 | `src/politeness.ts`, `src/check-politeness.ts` | `check:politeness` |
+| `src/guard.ts`, `src/refresh.ts` | The regression guard and `refresh` |
+| `src/check-actions-smoke.ts` | `check:actions-smoke` |
 | `.cache/` | Raw responses, the crawl log, and progress. Not committed |

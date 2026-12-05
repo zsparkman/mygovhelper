@@ -21,7 +21,10 @@
     "crawl:cdc": "MGH_SOURCE=cdc-w2w node ingest/src/crawl-source.ts",
     "crawl:medicaid": "MGH_SOURCE=medicaid-state-contacts node ingest/src/crawl-source.ts",
     "build:state": "node ingest/src/build-state.ts",
-    "check:coverage": "node ingest/src/check-coverage.ts"
+    "check:coverage": "node ingest/src/check-coverage.ts",
+    "refresh": "node ingest/src/refresh.ts",
+    "test:guard": "node --test tests/guard.test.ts",
+    "check:actions-smoke": "node ingest/src/check-actions-smoke.ts"
   },
   "devDependencies": {
     "ajv": "8.20.0",

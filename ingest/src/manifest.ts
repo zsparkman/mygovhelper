@@ -64,7 +64,9 @@ export function buildManifest(build: Build, files: FileEntry[], generatedAt: str
     manifest_version: 1,
     contract_version: "1.0.0",
     dataset_kind: "production",
-    dataset_version: generatedAt.slice(0, 10),
+    // The UTC date of the build. The refresh job passes a same-day sequence number (2026-12-05.1) when the
+    // published dataset already carries today's date.
+    dataset_version: process.env.MGH_DATASET_VERSION || generatedAt.slice(0, 10),
     generated_at: generatedAt,
     counts: records,
     agency_by_kind: { federal_agency: build.agencies.filter((a) => a.kind === "federal_agency").length, state_office: build.agencies.filter((a) => a.kind === "state_office").length },

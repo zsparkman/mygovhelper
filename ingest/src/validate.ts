@@ -264,7 +264,7 @@ const manifest = JSON.parse(raw("manifest.json").toString("utf8")) as Manifest;
     if (manifest.files.length !== 4) fail("manifest.json: files does not list exactly the four dataset files");
     const kinds = { federal_agency: agencies.filter((a) => a.kind === "federal_agency").length, state_office: agencies.filter((a) => a.kind === "state_office").length };
     if (!same(kinds, manifest.agency_by_kind)) fail("manifest.json: agency_by_kind differs from the file");
-    if (manifest.dataset_version !== manifest.generated_at.slice(0, 10)) fail("manifest.json: dataset_version is not the UTC date of generated_at");
+    if (manifest.dataset_version.replace(/\.[0-9]+$/, "") !== manifest.generated_at.slice(0, 10)) fail("manifest.json: dataset_version is not the UTC date of generated_at, with or without a same-day sequence number");
     if (manifest.sources[0]!.id !== "usa-gov") fail("manifest.json: the first source is not usa-gov");
     if (!ALL && manifest.sources.length !== 1) fail("manifest.json: the federal layer has exactly one source, usa-gov");
     if (new Set(manifest.sources.map((s) => s.id)).size !== manifest.sources.length) fail("manifest.json: a source is listed twice");

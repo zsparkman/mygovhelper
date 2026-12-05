@@ -98,6 +98,8 @@ Open the run that the issue links to, then open the **Refresh** step. The last l
 | `stopped_refusal` | A host refused the crawler | See [A host refused the crawler](#a-host-refused-the-crawler) |
 | `held` | A crawl hold is in place, so the run made no request | See [A host refused the crawler](#a-host-refused-the-crawler) |
 | `publish_failed` | The new dataset could not be moved into place, or failed validation there. The previous dataset was put back | Read the output, fix the cause, and start a new run |
+| `bad_input` | The `limit` you gave isn't a whole number of at most four digits | Start the run again with a number, or with no `limit` |
+| `wrong_branch` | The run was started on a branch other than `main` | Start the run on `main` |
 | not reported | The job ended before the refresh step finished: a timeout, a cancelled run, or a failed earlier step such as the tests | Open the run and read the step that failed |
 
 When the issue says that a dataset was pushed and a later step failed, the deploy hook didn't accept the request. The dataset in the repository is new, and the server still serves the previous one. Start the server deploy again.

@@ -231,7 +231,7 @@ export function crawlReport(build: Build, manifest: Manifest, polite: Politeness
   const acElements = Object.values(ac.elements).reduce((x, y) => x + y, 0);
   out.push("#### Elements the parser does not capture: agency pages", "");
   out.push(
-    `The build reads every \`field--name-field-*\` element inside the agency block of each cached agency page and looks for its text and its link URLs in the record. It read ${ac.pages} page(s) and ${acElements} element(s). The build stops, and writes no dataset, when a count in the first two rows is not 0.`,
+    `The build reads every \`field--name-field-*\` element inside the agency block of each cached agency page and looks for its text and its link URLs in the record. An address element must equal the one address field the contract gives it. It read ${ac.pages} page(s) and ${acElements} element(s). The build stops, and writes no dataset, when a count in the first two rows is not 0.`,
     "",
   );
   out.push(
@@ -240,14 +240,14 @@ export function crawlReport(build: Build, manifest: Manifest, polite: Politeness
       [
         ["Pages with a field class the parser has no rule for", ac.unhandled.length],
         ["Texts or link URLs a page states in a field element and the record does not hold", ac.missing.length],
-        ["Records where the contract's `contact_url` holds the first Contact link's URL and not its link text", ac.contract_form["contact-link"] ?? 0],
-        ["Records where the contract's `address.city` holds the city and not the comma the page prints after it", ac.contract_form["city"] ?? 0],
+        ["Records whose page has a first Contact link: `contact_url` holds the link's URL and not its link text", ac.contract_form["contact-link"] ?? 0],
+        ["Records whose page prints a comma after the city: `address.city` holds the city without the comma", ac.contract_form["city"] ?? 0],
       ],
     ),
     "",
   );
   out.push(
-    "The last two rows are text the record does not hold word for word. The contract fixtures pin both forms, and the owner accepted them for this dataset version. The first Contact link's text is not in the dataset; its URL is.",
+    "The last two rows count every record the form applies to. They are text the named field does not hold word for word. The contract fixtures pin both forms, and the owner accepted them for this dataset version. `contact_url` never holds the first Contact link's text; it holds the URL.",
     "",
   );
   out.push(table(["Field class", "Elements", "Parser rule"], Object.entries(ac.elements).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([k, n]) => [`\`${k}\``, n, HANDLED_FIELD_CLASSES.includes(k) ? "yes" : "no"])), "");

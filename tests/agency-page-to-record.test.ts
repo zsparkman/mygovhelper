@@ -92,12 +92,33 @@ test("a field class the parser does not handle fails the check", () => {
   assert.match(censusProblems(census)[0]!, /example-board: the page has field class\(es\) the parser does not handle: fax/);
 });
 
-test("where the contract's field has a narrower form, the check counts it and does not call it held", () => {
+test("where the contract's field has a narrower form, the check counts it for every record and does not call it held", () => {
   const { $, record } = parse(page());
-  assert.deepEqual(checkAgencyPage($, record).contract_form, [{ field: "contact-link", text: "Contact the Example Board" }]);
-  // Without the address block in other_fields, the city's printed comma is the second such form.
+  // The address block in other_fields holds "Newark," and that copy does not hide the city's form.
+  assert.deepEqual(checkAgencyPage($, record).contract_form.map((c) => c.field).sort(), ["city", "contact-link"]);
   const twoLines = parse(page().replace(/<span class="field field--name-field-street-3[^]*?<\/span>\n<br>/, ""));
   assert.deepEqual(checkAgencyPage(twoLines.$, twoLines.record).contract_form.map((c) => c.field).sort(), ["city", "contact-link"]);
+  // A record that repeats the Contact link's text in another field still counts the form.
+  const echoed = { ...record, description: "Contact the Example Board" };
+  assert.deepEqual(checkAgencyPage($, echoed).contract_form.filter((c) => c.field === "contact-link"), [{ field: "contact-link", text: "Contact the Example Board" }]);
+});
+
+test("the address check is field-exact: a value in the wrong address field fails", () => {
+  const { $, record } = parse(page());
+  const a = record.address!;
+  for (const [name, wrong] of [
+    ["state and ZIP code swapped", { ...a, state: a.zip, zip: a.state }],
+    ["street lines swapped", { ...a, street_1: a.street_2, street_2: a.street_1 }],
+    ["city in the second street line", { ...a, street_2: a.city, city: a.street_2 }],
+    ["ZIP code cut short", { ...a, zip: "07101" }],
+  ] as [string, AgencyRecord["address"]][]) {
+    const missing = checkAgencyPage($, { ...record, address: wrong }).missing;
+    assert.ok(missing.length >= 1, `${name}: not reported`);
+  }
+  // The third street line must be a whole line of the address entry, not a part of one.
+  const partial = { ...record, other_fields: record.other_fields.map((f) => (f.label === "Main address" ? { ...f, text: f.text!.replace("P.O. Box 1600", "P.O. Box 16000") } : f)) };
+  assert.deepEqual(checkAgencyPage($, partial).missing, [{ field: "street-3", text: "P.O. Box 1600" }]);
+  assert.deepEqual(checkAgencyPage($, record).missing, []);
 });
 
 const agencySamples = Object.entries(index).filter(([u, s]) => u.includes("/agencies/") && s.file.endsWith(".html"));

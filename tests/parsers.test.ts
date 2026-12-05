@@ -59,41 +59,25 @@ test("every pinned record fits its contract schema", () => {
   for (const r of all.life_events) assert.ok(v.life_event(r), `${r.id}: ${schemaErrors(v.life_event)}`);
 });
 
-// Two contract fixture tasks list fewer state_routing entries than the frozen rule in mapping.json gives:
-// the same state link appears again in later sections and the hand mapping stopped early. The parser follows the rule.
-const ROUTING_DIFFERS = new Set(["medicaid-chip-insurance", "child-support"]);
 for (const want of contract.tasks) {
-  test(`task ${want.id}: equals the contract fixture${ROUTING_DIFFERS.has(want.id) ? " except state_routing" : ""}`, () => {
-    const got = scoped.tasks.find((t) => t.id === want.id)!;
-    if (!ROUTING_DIFFERS.has(want.id)) return assert.deepEqual(got, want);
-    assert.deepEqual({ ...got, state_routing: [] }, { ...want, state_routing: [] });
-    // Every fixture entry is present, in order; the extra entries are the same link in other sections.
-    const key = (r: { text: string; url: string; section_index: number }) => `${r.section_index} ${r.url} ${r.text}`;
-    const gotKeys = got.state_routing.map(key);
-    for (const r of want.state_routing) assert.ok(gotKeys.includes(key(r)), key(r));
-    const urls = new Set(want.state_routing.map((r) => r.url));
-    for (const r of got.state_routing) assert.ok(urls.has(r.url), r.url);
-    for (const r of got.state_routing) assert.ok(got.sections[r.section_index]!.links.some((l) => l.url === r.url && l.text === r.text));
+  test(`task ${want.id}: equals the contract fixture`, () => {
+    assert.deepEqual(scoped.tasks.find((t) => t.id === want.id), want);
   });
 }
+// The same state link appears again in later sections. state_routing lists every matching section link (mapping.json).
 test("state_routing for the two differing tasks is every matching section link", () => {
   const sections = (id: string) => scoped.tasks.find((t) => t.id === id)!.state_routing.map((r) => r.section_index);
   assert.deepEqual(sections("medicaid-chip-insurance"), [0, 1, 2, 4, 6]);
   assert.deepEqual(sections("child-support"), [1, 2, 3]);
 });
 
-// website and contact_url hold one link each. Where the page lists more, the contract fixture drops the rest;
-// the parser keeps them in other_fields[] under the page's own label (disposition 5).
-const EXTRA_LINKS = new Set(["internal-revenue-service", "administration-for-children-and-families"]);
 for (const want of contract.agencies) {
-  test(`agency ${want.id}: equals the contract fixture${EXTRA_LINKS.has(want.id) ? " except other_fields" : ""}`, () => {
-    const got = scoped.agencies.find((a) => a.id === want.id)!;
-    if (!EXTRA_LINKS.has(want.id)) return assert.deepEqual(got, want);
-    assert.deepEqual({ ...got, other_fields: [] }, want);
-    assert.equal(got.other_fields.length, 1);
-    assert.equal(got.other_fields[0]!.text, null);
+  test(`agency ${want.id}: equals the contract fixture`, () => {
+    assert.deepEqual(scoped.agencies.find((a) => a.id === want.id), want);
   });
 }
+// website and contact_url hold one link each. Where the page lists more, the rest stay in other_fields[]
+// under the page's own label (disposition 5).
 test("extra links on a one-link field are kept under the page's label", () => {
   const irs = scoped.agencies.find((a) => a.id === "internal-revenue-service")!;
   assert.deepEqual(irs.other_fields, [{ label: "Website", text: null, links: [{ text: "Taxpayer Advocacy Panel", url: "https://www.improveirs.org/" }] }]);

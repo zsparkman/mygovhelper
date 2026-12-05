@@ -5,14 +5,14 @@
  "scope": "every file under contract/ except CONTRACT.lock.json",
  "file_count": 19,
  "files": {
-  "CONTRACT.md": "ff8e0dafcb7a1f85f321d7a081f569449ce5f7e180067ca629b8b5028cfa62e1",
-  "fixtures/agencies.jsonl": "e27ebb99e4bfbc400240ad9e473528a0b0f34aab88d7025caffc883a5e7641e6",
+  "CONTRACT.md": "efef39c1d93a157ca71b81fd569aa7e72f614e94c0d41864272f32bab104d957",
+  "fixtures/agencies.jsonl": "2d5d3d4921eeb9a2c002d7609034c75d42a365ef00bfc0bc0c7d2921e0a6578f",
   "fixtures/life_events.jsonl": "9050b5add4b6700d3c6f76bc2ca92f63fe9797701817afbadb8a8a6a2e7cf419",
-  "fixtures/manifest.json": "6876fa1f529c4945901baeb5170ad17fa549e723a5a8c4ad5fa89b1f4583b650",
+  "fixtures/manifest.json": "5dc03bf1af4debdadb428daa3d471858bf5759677114cfef1392c082ae089603",
   "fixtures/provenance.json": "07a5fbd5b368d35dd15ddeffa88a62352bdf3b7247696537ff3a01bce156fd30",
   "fixtures/state_versions.jsonl": "f9bb99ddfc0addd820c6b032e6db87d18465865d95ba5c160ab3479d37d20952",
-  "fixtures/tasks.jsonl": "6cdb0422b89077faddaef3e8aa02c592fb4ed5ab5ca97375e3aca31a7807b1f4",
-  "fixtures/tool_examples.json": "155c58f3ab95a828ae8ed90f6596d623d079bccc5a7315dfeb228174def5546b",
+  "fixtures/tasks.jsonl": "b290f2b5bb588467a5140e6668303d42278e5ac09229b10c844bbf6c0af39338",
+  "fixtures/tool_examples.json": "176aaea99b2e3a1f05fa80a7f88875d511ee2245bf04cd52d527f6ff8834e603",
   "jurisdictions.json": "afed99261116d84be98dab0e2b06655b8a2ee3f2dd4c86b5288057669d5c95de",
   "mapping.json": "d5e1ab1318e9ffaa3ed43aed8f287933e5d290cbdef03059f6c3af46ae13924c",
   "schemas/agency.schema.json": "612c6944882af3182d4434d9cf48bbd83ef52935e71874168386c420dba4256e",
@@ -23,6 +23,6 @@
   "schemas/tools.schema.json": "da4e2120810fd8bde0833481fc708cc1049933554140c9b5379b30e50a197f3b",
   "scripts/lock.mjs": "63b5ec24c09190c360f0d3bdcd6642aef08a7223ea4c63762904fd586fb39333",
   "scripts/validate.mjs": "b94f1799dd575f4e7eb8fd22664a393c0458c1972dd620877316c5438d44d840",
-  "tools.json": "4d8164102dbda7ea187858f723b9c235de9b2f95aa329a7ccea75750468c7ab3"
+  "tools.json": "ba881996b57d26a9ecd0c161e788a9a80ff7ce6d1a3c29b8b9ff75bf24caea89"
  }
 }

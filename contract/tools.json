@@ -1652,7 +1652,7 @@
   {
    "name": "find_office",
    "title": "Find an agency or office",
-   "description": "Finds contact details for a US federal agency or a state government office by topic or name: website, contact page, phone numbers, and mailing address as USA.gov lists them. An optional US state or territory limits the results to that state's offices. Applies when a person needs to reach an agency or office.",
+   "description": "Finds contact details for a US federal agency or a state government office by topic or name: website, contact page, phone numbers, and mailing address as USA.gov lists them. The address field holds two street lines. A 'Main address' entry in other_fields, when present, is the complete address. An optional US state or territory limits the results to that state's offices. Applies when a person needs to reach an agency or office.",
    "annotations": {
     "readOnlyHint": true,
     "destructiveHint": false,

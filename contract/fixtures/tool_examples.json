@@ -642,6 +642,13 @@
        "section_index": 1
       },
       {
+       "text": "Find and check with your state's Medicaid agency",
+       "url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+       "kind": "rostered_source",
+       "source_id": "medicaid-state-contacts",
+       "section_index": 2
+      },
+      {
        "text": "Find a CHIP program by state.",
        "url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
        "kind": "rostered_source",

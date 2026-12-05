@@ -2,7 +2,7 @@
 
 MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer.
 
-This directory is the contract between the ingestion job (`data/`) and the MCP server (`server/`). It is frozen as commitment **C-1**. Contract version: `1.0.0`.
+This directory is the contract between the ingestion job (`data/`) and the MCP server (`server/`). It is frozen as commitment **C-1.1**, which supersedes C-1. Contract version: `1.0.0`. The lock carries the 1.0.1 correction in the [change log](#change-log).
 
 ## What the contract holds
 
@@ -230,3 +230,18 @@ These changes are not additive. They need an owner decision and an explicit inva
 - A new record type or a new life event that USA.gov does not publish.
 - Any field that can hold state or local prose.
 - Changing the disclaimer string, an ID rule, or a heading pattern that changes existing field values.
+
+## Change log
+
+### 1.0.1
+
+A correction to values and to one description. No schema, rule, or record shape changes. The `contract_version` string stays `1.0.0` in every file: the schemas pin that value, and this correction edits no schema. "1.0.1" is the label of this entry and of commitment C-1.1. The version string is raised in the next contract revision.
+
+- **Four fixture records now equal the frozen rules.**
+  - `fixtures/tasks.jsonl`, `medicaid-chip-insurance`: `state_routing` lists every matching section link. It gains the link in section 2 and holds five entries, for sections 0, 1, 2, 4, and 6.
+  - `fixtures/tasks.jsonl`, `child-support`: `state_routing` gains the links in sections 2 and 3 and holds three entries, for sections 1, 2, and 3.
+  - `fixtures/agencies.jsonl`, `internal-revenue-service`: the second link in the page's Website block goes to `other_fields[]` under the label `Website`.
+  - `fixtures/agencies.jsonl`, `administration-for-children-and-families`: the five further links in the page's Contact block go to `other_fields[]` under the label `Contact`.
+- **One tool example follows.** In `fixtures/tool_examples.json`, the `get_task` example for `medicaid-chip-insurance` holds the corrected `state_routing`. No other example is built from the four records' changed fields.
+- **The fixture manifest follows.** `fixtures/manifest.json` holds the new byte length and SHA-256 of `tasks.jsonl` and `agencies.jsonl`.
+- **The `find_office` description states two facts.** The `address` field holds two street lines, and a `Main address` entry in `other_fields`, when present, is the complete address. The `address` and `other_fields` field descriptions are unchanged.

@@ -90,8 +90,8 @@
    "path": "tasks.jsonl",
    "record_type": "task",
    "records": 10,
-   "bytes": 55515,
-   "sha256": "6cdb0422b89077faddaef3e8aa02c592fb4ed5ab5ca97375e3aca31a7807b1f4"
+   "bytes": 56174,
+   "sha256": "b290f2b5bb588467a5140e6668303d42278e5ac09229b10c844bbf6c0af39338"
   },
   {
    "path": "life_events.jsonl",
@@ -104,8 +104,8 @@
    "path": "agencies.jsonl",
    "record_type": "agency",
    "records": 7,
-   "bytes": 8775,
-   "sha256": "e27ebb99e4bfbc400240ad9e473528a0b0f34aab88d7025caffc883a5e7641e6"
+   "bytes": 9763,
+   "sha256": "2d5d3d4921eeb9a2c002d7609034c75d42a365ef00bfc0bc0c7d2921e0a6578f"
   },
   {
    "path": "state_versions.jsonl",

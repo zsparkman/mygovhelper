@@ -13,12 +13,12 @@ This file is computed. To rebuild it, run `npm run check:coverage -- --write`. T
 
 | Measure | Count |
 |---|---|
-| Tasks in `tasks.jsonl` | 292 |
-| State-varying tasks | 92 |
-| State-varying tasks with at least one state version | 51 |
-| State-varying tasks with a state version in all 58 jurisdictions | 27 |
+| Tasks in `tasks.jsonl` | 288 |
+| State-varying tasks | 91 |
+| State-varying tasks with at least one state version | 50 |
+| State-varying tasks with a state version in all 58 jurisdictions | 26 |
 | State-varying tasks with no state version | 41 |
-| State versions in `state_versions.jsonl` | 3612 |
+| State versions in `state_versions.jsonl` | 3554 |
 | State office records in `agencies.jsonl` | 766 |
 
 ## Which tasks vary by state
@@ -126,7 +126,6 @@ Each row shows which of the 58 jurisdictions have at least one state version for
 | `child-care-head-start` | none on the roster | 0 of 58 | none | all 58 |
 | `courts` | none on the roster | 0 of 58 | none | all 58 |
 | `special-education` | none on the roster | 0 of 58 | none | all 58 |
-| `citizen-science` | `state-governments` | 58 of 58 | all 58 | none |
 
 ## Coverage by task and source
 
@@ -198,7 +197,6 @@ A task can have more than one source. Each source is recorded on its own and nev
 | `tv-complaints` | `local-governments` | 50 | AS, FM, GU, NM, MP, PR, PW, VI |
 | `mortgage-company-complaints` | `state-consumer` | 55 | FM, GU, PW |
 | `travel-complaints` | `state-consumer` | 55 | FM, GU, PW |
-| `citizen-science` | `state-governments` | 58 | none |
 
 ## Source pages and blocks that gave no record
 
@@ -324,7 +322,7 @@ Each row is one link on the task's USA.gov page, as stored in the task's `state_
 | `medicaid-chip-insurance` | Find a CHIP program by state. | https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip | source `medicaid-state-contacts`: roster source |
 | `medicaid-chip-insurance` | find and check with your state's Medicaid agency | https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip | source `medicaid-state-contacts`: roster source |
 | `help-with-medical-bills` | State social services agencies | https://www.usa.gov/state-social-services | source `state-social-services`: USA.gov state directory page |
-| `senior-food-programs` | Use these search filters to find and contact your state SFMNP and CSFP programs. | https://www.fns.usda.gov/fns-contacts | no source: link text names a state; the link leads to no source on the roster |
+| `senior-food-programs` | Use these search filters to find and contact your state SFMNP and CSFP programs | https://www.fna.usda.gov/contacts | no source: link text names a state; the link leads to no source on the roster |
 | `emergency-food-assistance` | your state agency | https://www.fns.usda.gov/tefap/program-contacts | no source: link text names a state; the link leads to no source on the roster |
 | `help-with-energy-bills` | Find out your state’s policy and who to contact if your power gets disconnected. | https://liheapch.acf.hhs.gov/Disconnect/disconnect.htm | no source: link text names a state; the link leads to no source on the roster |
 | `report-incorrect-benefit-payments` | find and contact your state's SNAP office | https://www.fns.usda.gov/snap/state-directory | no source: link text names a state; the link leads to no source on the roster |
@@ -438,7 +436,6 @@ Each row is one link on the task's USA.gov page, as stored in the task's `state_
 | `child-care-head-start` | Find child care financial assistance programs in your state. | https://childcare.gov/state-resources | no source: link text names a state; the link leads to no source on the roster |
 | `courts` | state or territory court website | https://www.ncsc.org/information-and-resources/state-court-websites | no source: link text names a state; the link leads to no source on the roster |
 | `special-education` | contact your state’s early intervention service | https://www.cdc.gov/ncbddd/actearly/parents/states.html | no source: link text names a state; the link leads to no source on the roster |
-| `citizen-science` | Visit your state government website | https://www.usa.gov/state-governments | source `state-governments`: USA.gov state directory page |
 
 ## Tasks that mention states and link to no state page
 

@@ -1,0 +1,124 @@
+{
+ "from_version": "2026-12-05",
+ "to_version": "2026-12-05.1",
+ "compared_without": [
+  "last_checked"
+ ],
+ "counts": {
+  "task": {
+   "published": 292,
+   "refreshed": 288,
+   "added": 0,
+   "removed": 4,
+   "changed": 4
+  },
+  "life_event": {
+   "published": 6,
+   "refreshed": 6,
+   "added": 0,
+   "removed": 0,
+   "changed": 0
+  },
+  "agency": {
+   "published": 1196,
+   "refreshed": 1196,
+   "added": 0,
+   "removed": 0,
+   "changed": 0
+  },
+  "state_version": {
+   "published": 3612,
+   "refreshed": 3554,
+   "added": 0,
+   "removed": 58,
+   "changed": 0
+  }
+ },
+ "added": {
+  "task": [],
+  "life_event": [],
+  "agency": [],
+  "state_version": []
+ },
+ "removed": {
+  "task": [
+   "challenge-how-to-participate",
+   "challenge-managers-information",
+   "citizen-science",
+   "other-government-challenges"
+  ],
+  "life_event": [],
+  "agency": [],
+  "state_version": [
+   "citizen-science.AK.state-governments",
+   "citizen-science.AL.state-governments",
+   "citizen-science.AR.state-governments",
+   "citizen-science.AS.state-governments",
+   "citizen-science.AZ.state-governments",
+   "citizen-science.CA.state-governments",
+   "citizen-science.CO.state-governments",
+   "citizen-science.CT.state-governments",
+   "citizen-science.DC.state-governments",
+   "citizen-science.DE.state-governments",
+   "citizen-science.FL.state-governments",
+   "citizen-science.FM.state-governments",
+   "citizen-science.GA.state-governments",
+   "citizen-science.GU.state-governments",
+   "citizen-science.HI.state-governments",
+   "citizen-science.IA.state-governments",
+   "citizen-science.ID.state-governments",
+   "citizen-science.IL.state-governments",
+   "citizen-science.IN.state-governments",
+   "citizen-science.KS.state-governments",
+   "citizen-science.KY.state-governments",
+   "citizen-science.LA.state-governments",
+   "citizen-science.MA.state-governments",
+   "citizen-science.MD.state-governments",
+   "citizen-science.ME.state-governments",
+   "citizen-science.MI.state-governments",
+   "citizen-science.MN.state-governments",
+   "citizen-science.MO.state-governments",
+   "citizen-science.MP.state-governments",
+   "citizen-science.MS.state-governments",
+   "citizen-science.MT.state-governments",
+   "citizen-science.NC.state-governments",
+   "citizen-science.ND.state-governments",
+   "citizen-science.NE.state-governments",
+   "citizen-science.NH.state-governments",
+   "citizen-science.NJ.state-governments",
+   "citizen-science.NM.state-governments",
+   "citizen-science.NV.state-governments",
+   "citizen-science.NY.state-governments",
+   "citizen-science.OH.state-governments",
+   "citizen-science.OK.state-governments",
+   "citizen-science.OR.state-governments",
+   "citizen-science.PA.state-governments",
+   "citizen-science.PR.state-governments",
+   "citizen-science.PW.state-governments",
+   "citizen-science.RI.state-governments",
+   "citizen-science.SC.state-governments",
+   "citizen-science.SD.state-governments",
+   "citizen-science.TN.state-governments",
+   "citizen-science.TX.state-governments",
+   "citizen-science.UT.state-governments",
+   "citizen-science.VA.state-governments",
+   "citizen-science.VI.state-governments",
+   "citizen-science.VT.state-governments",
+   "citizen-science.WA.state-governments",
+   "citizen-science.WI.state-governments",
+   "citizen-science.WV.state-governments",
+   "citizen-science.WY.state-governments"
+  ]
+ },
+ "changed": {
+  "task": [
+   "health-insurance-marketplace",
+   "medicare",
+   "school-meals",
+   "senior-food-programs"
+  ],
+  "life_event": [],
+  "agency": [],
+  "state_version": []
+ }
+}

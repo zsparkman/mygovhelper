@@ -1,0 +1,221 @@
+# Weekly refresh of the MyGov Helper dataset.
+#
+# MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any
+# government agency. Confirm every detail with the official source linked in each answer.
+#
+# What a run does: crawl the sources politely, build the dataset in a scratch directory, validate it, compare
+# it with the published dataset, and commit dataset/ only when the regression guard passes. A run that fails
+# for any reason publishes nothing, ends red, and opens or updates the issue "Weekly refresh failed".
+# The steps are explained in docs/TROUBLESHOOTING.md.
+name: Weekly refresh
+run-name: ${{ inputs.limit != '' && format('Smoke refresh (limit {0})', inputs.limit) || 'Weekly refresh' }}
+
+on:
+  schedule:
+    # Mondays at 10:17 UTC. GitHub can start a scheduled run late.
+    - cron: "17 10 * * 1"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Smoke run: request at most this many USA.gov pages and publish nothing. Leave empty for a full refresh."
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+# One refresh at a time: a second run waits, so two runs never crawl a host together.
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Refresh the dataset
+    runs-on: ubuntu-latest
+    # A GitHub-hosted job can run 6 hours. A full pass is about 985 requests, one each 11 seconds: about
+    # 3 hours. The refresh step stops at 5 hours so that the steps after it still run.
+    timeout-minutes: 330
+    outputs:
+      state: ${{ steps.refresh.outputs.state || steps.hold.outputs.state || steps.inputs.outputs.state }}
+      pushed: ${{ steps.push.outcome }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Check the inputs
+        id: inputs
+        env:
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "state=wrong_branch" >> "$GITHUB_OUTPUT"
+            echo "::error::The refresh runs on main only. This run is on $GITHUB_REF."
+            exit 1
+          fi
+          if [ -n "$LIMIT" ] && ! printf '%s' "$LIMIT" | grep -Eq '^[0-9]{1,4}$'; then
+            echo "state=bad_input" >> "$GITHUB_OUTPUT"
+            echo "::error::limit must be a whole number of at most four digits."
+            exit 1
+          fi
+
+      # GitHub disables a scheduled workflow in a public repository after 60 days without repository activity.
+      # This call asks GitHub to keep the workflow enabled. It creates no commit.
+      - name: Keep the schedule enabled
+        run: gh workflow enable refresh.yml
+
+      # After a host refuses the crawler, no run contacts any host until the owner removes the hold.
+      - name: Stop if a crawl hold is in place
+        id: hold
+        run: |
+          held="$(gh issue list --state open --label crawl-hold --limit 1 --json number --jq 'length')"
+          if [ "$held" != "0" ]; then
+            echo "state=held" >> "$GITHUB_OUTPUT"
+            echo "::error::An open issue carries the crawl-hold label: a host refused the crawler. No request is made until the owner removes the label or closes the issue."
+            exit 1
+          fi
+
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run the tests
+        run: npm test
+
+      # Last week's raw pages. With them the crawl sends conditional requests, and an unchanged page costs
+      # the host a 304 with no body.
+      - name: Restore the raw page cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ingest/.cache
+            !ingest/.cache/refresh
+          key: crawl-cache-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            crawl-cache-
+
+      - name: Refresh
+        id: refresh
+        timeout-minutes: 300
+        env:
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          if [ -n "$LIMIT" ]; then
+            npm run refresh -- --limit "$LIMIT"
+          else
+            npm run refresh
+          fi
+
+      # A cache that holds a refusal is not kept: the hold is the crawl-hold label, where the owner can see it.
+      - name: Save the raw page cache
+        if: ${{ always() && steps.refresh.outputs.state != '' && steps.refresh.outputs.state != 'stopped_refusal' && hashFiles('ingest/.cache/run.json') != '' }}
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ingest/.cache
+            !ingest/.cache/refresh
+          key: crawl-cache-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # Only a refresh that passed the regression guard reports published=true. Nothing else reaches this step.
+      - name: Commit and push the dataset
+        id: push
+        if: ${{ steps.refresh.outputs.published == 'true' }}
+        env:
+          VERSION: ${{ steps.refresh.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all -- dataset
+          if git diff --cached --quiet; then
+            echo "::error::The refresh reported a new dataset, and dataset/ has no change to commit."
+            exit 1
+          fi
+          git commit -m "Refresh dataset to ${VERSION}"
+          git push origin "HEAD:main"
+
+      # The server bundles the dataset at build time, so a new dataset needs a new server build.
+      # The secret is passed to curl through the environment and is never printed.
+      - name: Start the server deploy
+        if: ${{ steps.push.outcome == 'success' }}
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$VERCEL_DEPLOY_HOOK_URL" ]; then
+            echo "The secret VERCEL_DEPLOY_HOOK_URL is not set. The deploy step is skipped."
+            exit 0
+          fi
+          if curl --fail --silent --output /dev/null --max-time 60 --request POST "$VERCEL_DEPLOY_HOOK_URL"; then
+            echo "The deploy hook accepted the request."
+          else
+            echo "::error::The deploy hook did not accept the request. The dataset is pushed; the server still serves the previous one."
+            exit 1
+          fi
+
+  # A second job, so that a timeout, a cancelled run, or a runner that dies still ends in an issue.
+  report:
+    name: Report a failed refresh
+    needs: refresh
+    if: ${{ always() && needs.refresh.result != 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RESULT: ${{ needs.refresh.result }}
+      STATE: ${{ needs.refresh.outputs.state }}
+      PUSHED: ${{ needs.refresh.outputs.pushed }}
+      EVENT: ${{ github.event_name }}
+      LIMIT: ${{ inputs.limit }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Open or update the issue
+        run: |
+          title="Weekly refresh failed"
+          kind="full refresh"
+          if [ -n "$LIMIT" ]; then kind="smoke run"; fi
+          {
+            if [ "$PUSHED" = "success" ]; then
+              echo "The refresh pushed a new dataset, and a later step failed. The server may still serve the previous dataset."
+            else
+              echo "The refresh did not finish. This run published nothing, and the last good dataset is still in place."
+            fi
+            echo
+            echo "- Run: $RUN_URL"
+            echo "- Started by: $EVENT ($kind)"
+            echo "- Job result: $RESULT"
+            echo "- Refresh state: ${STATE:-not reported (the job ended before the refresh step finished)}"
+            echo
+            if [ "$STATE" = "stopped_refusal" ]; then
+              echo "A host refused the crawler. This issue carries the \`crawl-hold\` label, and no later run makes a request while it does. Read the run log, decide whether the crawl may continue, and then remove the label or close this issue."
+              echo
+            fi
+            if [ "$STATE" = "held" ]; then
+              echo "The run made no request: the \`crawl-hold\` label is in place."
+              echo
+            fi
+            echo "What each state means and what to do: docs/TROUBLESHOOTING.md."
+          } > body.md
+          number="$(gh issue list --state open --limit 200 --json number,title --jq '[.[] | select(.title == "Weekly refresh failed")][0].number // empty')"
+          if [ -z "$number" ]; then
+            url="$(gh issue create --title "$title" --body-file body.md)"
+            number="${url##*/}"
+            echo "Opened $url"
+          else
+            gh issue comment "$number" --body-file body.md
+            echo "Updated issue $number"
+          fi
+          if [ "$STATE" = "stopped_refusal" ]; then
+            gh label create crawl-hold --color B60205 --description "A host refused the crawler. No refresh run makes a request while an open issue carries this label." --force
+            gh issue edit "$number" --add-label crawl-hold
+          fi

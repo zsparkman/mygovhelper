@@ -214,6 +214,11 @@ test("a smoke run builds what was fetched, checks the delay, and publishes nothi
   assert.match(r.text, /smoke_ok: smoke run with --limit 5: 1 crawl log\(s\) pass the politeness check/);
   assert.match(r.output, /^state=smoke_ok\npublished=false\n/);
   assert.deepEqual(fingerprint(published), was);
+  // A smoke run of ten pages or more that parses nothing is a failure: green must mean something was read.
+  const empty = await seedCache({ limit: 0, runId: "run-empty" });
+  const none = refresh(["--skip-crawl", "--limit", "25", "--published", published], empty);
+  assert.equal(none.status, 1, none.text);
+  assert.match(none.text, /the build parsed no page into a record/);
 });
 
 test("refresh publishes a valid dataset: new version, change summary, and the published copy validates", () => {

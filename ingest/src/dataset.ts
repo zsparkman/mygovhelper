@@ -155,7 +155,8 @@ export function buildFromCache(runId: string): Build {
       row(url, "failed", `deferred after ${meta.attempts} attempts: infrastructure fault (${meta.status ? `HTTP ${meta.status}` : meta.error}) (disposition 2)`, base);
       continue;
     }
-    if (meta.outcome !== "ok") {
+    // A 304 on a conditional request is a page whose cached body the host confirmed: it is parsed like a 200.
+    if (meta.outcome !== "ok" && meta.outcome !== "not_modified") {
       row(url, "failed", `HTTP ${meta.status}`, base);
       continue;
     }

@@ -24,6 +24,9 @@ const SRC = dirname(fileURLToPath(import.meta.url));
 /** The most roster pages a smoke run requests: a first-use probe is five pages or fewer (disposition 19). */
 const SMOKE_ROSTER_LIMIT: Record<Exclude<SourceKey, "usa-gov">, number> = { "cdc-w2w": 5, "medicaid-state-contacts": 1 };
 
+/** From this limit up, a smoke run that parses no page is a failure, not a pass. */
+const SMOKE_MIN_LIMIT_FOR_RECORDS = 10;
+
 type State = "published" | "smoke_ok" | "stopped_refusal" | "crawl_failed" | "build_failed" | "guard_blocked" | "publish_failed" | "usage";
 
 const argv = process.argv.slice(2);
@@ -106,7 +109,10 @@ if (limit !== null) {
   }
   if (!logs) finish("crawl_failed", 1, "smoke run: there is no crawl log to check.");
   const c = readCounts(scratch);
-  finish("smoke_ok", 0, `smoke run with --limit ${limit}: ${logs} crawl log(s) pass the politeness check; the partial build holds ${c?.counts.task ?? 0} task(s), ${c?.counts.life_event ?? 0} life event(s), ${c?.counts.agency ?? 0} agency record(s). A smoke run never publishes.`);
+  // A green smoke run must have read something. Ten pages of mixed classes always hold a page that gives a record.
+  const parsed = (JSON.parse(readFileSync(join(scratch, "manifest.json"), "utf8")) as { sources: { pages: { parsed: number } }[] }).sources[0]?.pages.parsed ?? 0;
+  if (limit >= SMOKE_MIN_LIMIT_FOR_RECORDS && parsed === 0) finish("build_failed", 1, `smoke run with --limit ${limit}: the crawl finished and the build parsed no page into a record.`);
+  finish("smoke_ok", 0, `smoke run with --limit ${limit}: ${logs} crawl log(s) pass the politeness check; the partial build parsed ${parsed} page(s) and holds ${c?.counts.task ?? 0} task(s), ${c?.counts.life_event ?? 0} life event(s), ${c?.counts.agency ?? 0} agency record(s). A smoke run never publishes.`);
 }
 
 // ---------------------------------------------------------------- 3. build into the scratch directory

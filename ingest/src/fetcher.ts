@@ -219,7 +219,9 @@ export class Fetcher {
       Accept: kind === "page" ? "text/html,application/xhtml+xml;q=0.9,*/*;q=0.1" : "*/*",
       "Accept-Language": "en",
     };
-    const conditional = Boolean(prior && prior.outcome === "ok" && readBody(url) && (prior.etag || prior.last_modified));
+    // Pages only. The sitemap is the denominator of the run, so it is always fetched whole and its hash logged.
+    // A body that an earlier run revalidated is still a body the host confirmed, so it can be revalidated again.
+    const conditional = Boolean(kind === "page" && prior && (prior.outcome === "ok" || prior.outcome === "not_modified") && readBody(url) && (prior.etag || prior.last_modified));
     if (conditional) {
       if (prior!.etag) headers["If-None-Match"] = prior!.etag;
       if (prior!.last_modified) headers["If-Modified-Since"] = prior!.last_modified;

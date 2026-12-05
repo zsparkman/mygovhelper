@@ -26,8 +26,12 @@ export interface LedgerRow {
   fetched_at: string | null;
   bytes: number | null;
   sha256: string | null;
-  record_type: "task" | "life_event" | "agency" | null;
+  /** state_version only on a row the state layer re-bucketed (state-layer.ts patchLedger). */
+  record_type: "task" | "life_event" | "agency" | "state_version" | null;
+  /** Null on a state-layer row: one page gives many records, counted in `records`. */
   record_id: string | null;
+  /** State-layer rows only: how many records name this page as their source_url. */
+  records?: number;
 }
 
 export interface Build {

@@ -55,7 +55,10 @@ export function parseMedicaid($: Doc, url: string): MedicaidBlock[] {
         const label = clean($(a).text());
         if (href && label) block.links.push({ label, url: href });
       }
-      const numbers = tel.length ? tel.map((a) => norm($(a).text())).filter(Boolean) : phonesIn(text);
+      // A phone link's text is the number as stated. When the link holds more than a number ("844-275-3447
+      // (844-ASK-DHHS), select option #3"), the number is the phone pattern inside it; as_stated keeps the whole line.
+      const linked = tel.map((a) => norm($(a).text())).map((t) => (t.length <= 40 ? t : (phonesIn(t)[0] ?? ""))).filter(Boolean);
+      const numbers = tel.length ? linked : phonesIn(text);
       if (numbers.length) {
         const at = text.indexOf(numbers[0]!);
         const colon = text.indexOf(":");

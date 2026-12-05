@@ -23,7 +23,7 @@ export interface Manifest {
     id: string;
     source_name: string;
     home_url: string;
-    denominator: { basis: "sitemap_urls"; count: number; evidence: string };
+    denominator: { basis: "sitemap_urls" | "directory_index_links" | "page_state_blocks"; count: number; evidence: string };
     pages: { parsed: number; skipped: { reason: string; count: number }[]; failed: number };
     reconciled: boolean;
     records: { task: number; life_event: number; agency: number; state_version: number };

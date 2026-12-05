@@ -115,11 +115,14 @@ test("build:dataset writes a dataset that validate:dataset and check:politeness 
   assert.match(report, /MyGov Helper is an unofficial guide to US government services\./);
 });
 
-test("validate:dataset requires --layer and names the accepted values", () => {
-  const r = run("validate.ts", ["--dir", out]);
+test("validate:dataset names the accepted layers, and without --layer it checks the whole dataset", () => {
+  const r = run("validate.ts", ["--layer", "state", "--dir", out]);
   assert.equal(r.status, 2);
-  assert.match(r.stderr, /Accepted values: federal/);
-  assert.equal(run("validate.ts", ["--layer", "state", "--dir", out]).status, 2);
+  assert.match(r.stderr, /--layer accepts: all, federal/);
+  // A federal-only build is not the whole dataset: the default layer asks for the state-layer files.
+  const all = run("validate.ts", ["--dir", out]);
+  assert.equal(all.status, 1);
+  assert.match(all.stderr, /state_ledger.jsonl is absent/);
 });
 
 function tampered(edit: (dir: string) => void): { status: number | null; text: string } {

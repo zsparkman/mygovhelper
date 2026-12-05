@@ -9,7 +9,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { before, test } from "node:test";
-import { CDC_INDEX_URL, parseCdcIndex, parseCdcState, phonesIn } from "../ingest/sources/cdc-w2w.ts";
+import { CDC_INDEX_URL, documentAddress, parseCdcIndex, parseCdcState, phonesIn } from "../ingest/sources/cdc-w2w.ts";
 import { MEDICAID_URL, parseMedicaid } from "../ingest/sources/medicaid-state-contacts.ts";
 import { parseDirectory } from "../ingest/sources/usa-gov-directory.ts";
 import { parseStatePage } from "../ingest/sources/usa-gov-states.ts";
@@ -98,6 +98,21 @@ test("the CDC state parser reads labeled facts, splits events at the rule, and r
   // No field of the parse can hold the Remarks paragraphs.
   assert.ok(!JSON.stringify(page).includes("sworn statement"));
   assert.ok(!JSON.stringify(page).includes("has maintained vital event records"));
+});
+
+test("a link's text-fragment directive is dropped, and the address before it is kept as stated", () => {
+  const twice = "https://www.nmhealth.org/about/erd/bvrhs/vrp/#:~:text=Vital%20Records#:~:text=Vital%20Records";
+  assert.equal(documentAddress(twice), "https://www.nmhealth.org/about/erd/bvrhs/vrp/");
+  assert.equal(documentAddress("https://example.gov/page#fees"), "https://example.gov/page#fees");
+  assert.equal(documentAddress(null), null);
+});
+
+test("several governor phone numbers in one labeled block each take the block's label", () => {
+  const html = fixture("states_california.html").toString("utf8").replace(/<p class="phoneNumberField">[^<]*<\/p>/, '<ul class="usa-list"><li class="phoneNumberField">1-302-744-4101 (Dover Office)</li><li class="phoneNumberField">1-302-577-3210 (Wilmington Office)</li></ul>');
+  const $ = load(html);
+  const page = parseStatePage($, readShell($), "https://www.usa.gov/states/california", "2026-12-03T19:32:10Z", "USA.gov", "CA");
+  assert.deepEqual(page.problems, []);
+  assert.deepEqual(page.offices.find((o) => o.office_type === "governor")!.phones, [{ label: "Phone", number: "1-302-744-4101 (Dover Office)" }, { label: "Phone", number: "1-302-577-3210 (Wilmington Office)" }]);
 });
 
 test("phone numbers are taken as stated, and a number the text calls a fax is left out", () => {

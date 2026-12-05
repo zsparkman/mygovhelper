@@ -2,7 +2,7 @@
 
 MyGov Helper is an unofficial guide to US government services. It is not affiliated with or endorsed by any government agency. Confirm every detail with the official source linked in each answer.
 
-This directory holds the job that reads USA.gov and writes the federal layer of the dataset: tasks, life events, and federal agencies. Every record carries the link to its source page and the time the page was fetched.
+This directory holds the job that writes the dataset. The federal layer comes from USA.gov: tasks, life events, and federal agencies. The state layer comes from USA.gov and two roster sources: state offices and state versions. Every record carries the link to its source page and the time the page was fetched.
 
 The job is deterministic. It calls no model and no metered API. It contacts one host, `www.usa.gov`.
 
@@ -78,7 +78,7 @@ The build parses cached pages only. It makes no request. It writes:
 | `dataset/tasks.jsonl` | One task per USA.gov Standard page |
 | `dataset/life_events.jsonl` | One record per USA.gov Life Events page |
 | `dataset/agencies.jsonl` | One federal agency per `/agencies/` page |
-| `dataset/state_versions.jsonl` | Empty. The state layer is not built by this job |
+| `dataset/state_versions.jsonl` | Empty until you build the state layer |
 | `dataset/manifest.json` | Version, counts, file hashes, and the sitemap reconciliation |
 | `dataset/crawl_ledger.jsonl` | One row per sitemap entry: its bucket and the reason |
 | `dataset/crawl_log.jsonl` | One row per request the crawl made |
@@ -87,13 +87,110 @@ The build parses cached pages only. It makes no request. It writes:
 
 The build stops if the crawl is unfinished or if the host refused a request during the run.
 
+## Build the state layer
+
+The state layer adds two kinds of record. A state office is an agency record of kind `state_office`. A state version is one record for one task, in one state or territory, from one source. Both hold facts and links only: names, links, phone numbers, addresses, fees, and dates as the source states them. Neither holds a copied paragraph.
+
+The state layer reads three sources:
+
+| Source | Host | What it gives |
+|---|---|---|
+| `usa-gov` | `www.usa.gov` | State offices from the `/states/` pages, and state versions from the state directory pages. The USA.gov crawl already cached these pages |
+| `cdc-w2w` | `www.cdc.gov` | State versions for birth, death, marriage, and divorce records, one state page each |
+| `medicaid-state-contacts` | `www.medicaid.gov` | State versions for Medicaid and CHIP, one block of one page per state |
+
+1. Probe a roster source the first time you contact its host. A probe requests five pages or fewer:
+
+   ```sh
+   npm run crawl:cdc -- --limit 5
+   npm run check:politeness -- --log ingest/.cache/sources/cdc-w2w/crawl_log.jsonl
+   ```
+
+2. Read the probe's result. Continue only when every request returned `200` and the politeness check passes:
+
+   ```sh
+   npm run crawl:cdc -- --resume
+   ```
+
+   The CDC crawl requests the index page and then every state page the index links to, about 60 requests at one request each 11 seconds.
+
+3. Fetch the Medicaid page. It is one page, so the crawl is its own probe:
+
+   ```sh
+   npm run crawl:medicaid
+   ```
+
+4. Build the state layer on top of the federal build:
+
+   ```sh
+   npm run build:dataset
+   npm run build:state
+   ```
+
+   `build:state` parses cached pages only. It makes no request. It rewrites `agencies.jsonl`, `state_versions.jsonl`, `crawl_ledger.jsonl`, and `manifest.json`, and it writes:
+
+   | File | What it holds |
+   |---|---|
+   | `dataset/state_ledger.jsonl` | One row per unit of a state-layer source: a CDC state page, a Medicaid state block, or a directory entry. Each row has a bucket and, when it gave no record, the reason |
+   | `dataset/crawl_log.cdc-w2w.jsonl` | One row per request to `www.cdc.gov` |
+   | `dataset/crawl_log.medicaid-state-contacts.jsonl` | One row per request to `www.medicaid.gov` |
+   | `dataset/COVERAGE.md` | The state-varying task list, coverage for each task, and every gap, computed from the files above |
+
+Each roster source keeps its own cache under `.cache/sources/{source}/`. The crawl commands use the same `robots` and `fetcher` modules as the USA.gov crawl; the `MGH_SOURCE` variable, which the npm scripts set, picks the host from the fixed table in `src/config.ts`.
+
+`build:state` writes nothing when a record does not fit its contract schema, when a string fails the prose guard, or when a roster source is not in the cache.
+
+### Which tasks vary by state
+
+A task is state-varying when its `state_routing[]` field holds at least one link. No list is kept by hand. `dataset/COVERAGE.md` shows the list and the link that puts each task on it.
+
+### Gaps
+
+A gap is a task and place with no state version. The build writes no record for a gap, and `COVERAGE.md` names every gap. A gap does not mean that the state has no rule, no fee, or no office.
+
+### Field mapping: state offices
+
+Source: a `/states/{slug}` page. The page's place comes from the `state-governments` directory entry that links to it, and its `<h1>` must equal the contract's name for that place.
+
+| Field | Rule |
+|---|---|
+| `id` | `states/{slug}/{office type}` |
+| `office_type` | The field's class name after `field--name-field-` |
+| `name`, `website` | The field's link text and link URL |
+| `contact_url`, `phones`, `address` | Governor record only: the contact link, the numbers in the block labeled "Phone", and the main address |
+| `description`, `other_fields` | Always `null` and empty. A state office holds no free text |
+
+A third street line (`street-3`) has no place in the contract's address shape. The build stores the address without it and records the line in `state_ledger.jsonl` and `COVERAGE.md`.
+
+### Field mapping: state versions
+
+| Source | Rule |
+|---|---|
+| A USA.gov state directory | One record per entry of the page's list, for each task that links to the directory. `office_url` is the entry's link. An entry is used only when its code is in `contract/jurisdictions.json` and its text is the contract's name followed by the code |
+| `medicaid-state-contacts` | One record per state block, for each task that links to the page. `office_name` and `office_url` come from the block's program link. List items become `links[]`, `phones[]`, or short `notes[]` |
+| `cdc-w2w` | One record per state page and mapped event. `fee` is the line labeled "Cost of copy". `address_lines` is the address block. `phones[]` holds each phone number in the event's text that the text does not call a fax. The "Remarks" paragraphs are never stored |
+
+Rules that keep prose out:
+
+- A CDC cost line longer than 80 characters is not stored.
+- A CDC address block of one line, such as "See remarks.", is not stored.
+- When a CDC section lists more than one event, the first is stored.
+- A link's text-fragment directive (`#:~:text=`) is dropped. The address before it is stored as stated.
+- A record that would state no fact is not written.
+
+### The prose guard
+
+`validate:dataset` fails when a state-layer string is longer than the contract's limit, when a `notes[]` entry holds more than one sentence, or when a state office holds a description. The build applies the same guard before it writes a record. The guard is in `src/prose-guard.ts`.
+
 ## Validate
 
 1. Validate the dataset:
 
    ```sh
-   npm run validate:dataset -- --layer federal
+   npm run validate:dataset
    ```
+
+   The command checks the whole dataset: the federal layer and the state layer. To check a dataset that `build:state` has not touched, pass `--layer federal`.
 
    The command reads only files in the repository, so it runs on a fresh clone. It exits 0 only when all of the following hold:
 
@@ -105,11 +202,16 @@ The build stops if the crawl is unfinished or if the host refused a request duri
    - Every in-scope URL was requested, and no out-of-scope URL was.
    - Every record maps to one parsed sitemap URL, and its `last_checked` is that URL's fetch time.
    - The crawl log passes the politeness rules.
+   - Every state version's ID, task, place, and source agree with the contract and with the task's own state routing.
+   - Every state version maps to one parsed row of `state_ledger.jsonl`, and every row's record count agrees.
+   - No state-layer string fails the prose guard, and no state version is an empty record.
+   - `COVERAGE.md` equals the table recomputed from the dataset.
+   - Each roster source's crawl log passes the politeness rules, names one host, and holds no refusal.
 
 2. On the machine that ran the crawl, also compare every record with a fresh parse of its cached page:
 
    ```sh
-   npm run validate:dataset -- --layer federal --verify-cache
+   npm run validate:dataset -- --verify-cache
    ```
 
 3. Check the crawl log on its own:
@@ -118,9 +220,17 @@ The build stops if the crawl is unfinished or if the host refused a request duri
    npm run check:politeness
    ```
 
-   By default the command reads `dataset/crawl_log.jsonl`. To check a crawl that is still in the cache, pass `--log ingest/.cache/crawl_log.jsonl`.
+   By default the command reads every crawl log in `dataset/`, one for each host. To check a crawl that is still in the cache, pass `--log ingest/.cache/crawl_log.jsonl`.
 
-4. Run the unit tests:
+4. Check the coverage report:
+
+   ```sh
+   npm run check:coverage
+   ```
+
+   The command recomputes the coverage table and fails when `dataset/COVERAGE.md` differs from it, or when a state-layer record names a place that is not in `contract/jurisdictions.json`. To rewrite the report, pass `--write`.
+
+5. Run the unit tests:
 
    ```sh
    npm test
@@ -145,6 +255,8 @@ The crawl follows these rules, and `check:politeness` fails a log that breaks an
 | Do not follow redirects | A redirect is recorded as failed with its target |
 | Stay under the ceiling | A run makes at most 1,500 requests |
 
+The same rules apply to each roster host, `www.cdc.gov` and `www.medicaid.gov`. Each host has its own `robots.txt`, its own crawl log, and its own cache.
+
 The scope is English pages only. A sitemap URL under `/es/` is recorded as skipped and is not requested.
 
 ## How a page becomes a record
@@ -156,7 +268,8 @@ The job decides what a page is from the page itself:
 | Is under `/agencies/` and has the agency directory table | A federal agency record |
 | States `data-pagetype="Standard Page"` | A task record |
 | States `data-pagetype="Life Events"` | A life-event record |
-| Anything else (Navigation pages, `/states/` pages, State Office pages, and others) | No record in this layer. The ledger records the page type |
+| `/states/` pages and State Office pages | No record in the federal layer. `build:state` reads them for the state layer |
+| Anything else (Navigation pages and others) | No record. The ledger records the page type |
 
 A page fails, with the reason in the ledger, when the response is not `200`, the body is empty, the bytes do not decode in the page's charset, the page lacks the site's `main` element, or the page's canonical URL names a different page.
 
@@ -246,7 +359,7 @@ Two fields hold less than the page prints, as the contract defines them: `contac
 `ingest/src/agency-check.ts` reads every `field--name-field-*` element inside the agency block of a page and looks for its text and its link URLs in the record. A field class the parser has no rule for is a failure, and so is text the record does not hold, apart from the two forms above. The check runs in three places:
 
 - `npm run build:dataset` stops and writes no dataset.
-- `npm run validate:dataset -- --layer federal --verify-cache` fails.
+- `npm run validate:dataset -- --verify-cache` fails.
 - `npm test` fails (`tests/agency-page-to-record.test.ts`). The test that reads the cached pages is skipped on a machine without `ingest/.cache/raw/`.
 
 When you add a rule for a new field class, add the class to `HANDLED_FIELD_CLASSES` in `ingest/src/parse-agency.ts`.
@@ -263,6 +376,11 @@ When you add a rule for a new field class, add the class to `HANDLED_FIELD_CLASS
 | `src/html.ts` | Charset detection, text normalization, and page shell fields |
 | `src/parse-task.ts`, `src/parse-life-event.ts`, `src/parse-agency.ts` | The parsers |
 | `src/dataset.ts`, `src/manifest.ts`, `src/report.ts`, `src/build.ts` | The build |
+| `sources/` | One parser per state-layer source: `usa-gov-states.ts`, `usa-gov-directory.ts`, `cdc-w2w.ts`, `medicaid-state-contacts.ts` |
+| `src/crawl-source.ts` | `crawl:cdc` and `crawl:medicaid` |
+| `src/state-layer.ts`, `src/build-state.ts` | `build:state` |
+| `src/coverage.ts`, `src/check-coverage.ts` | `check:coverage` and `COVERAGE.md` |
+| `src/prose-guard.ts` | The prose guard |
 | `src/validate.ts` | `validate:dataset` |
 | `src/politeness.ts`, `src/check-politeness.ts` | `check:politeness` |
 | `.cache/` | Raw responses, the crawl log, and progress. Not committed |

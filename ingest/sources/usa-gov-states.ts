@@ -120,7 +120,10 @@ export function parseStatePage($: Doc, shell: Shell, url: string, lastChecked: s
   for (const p of table.find(".phoneNumberField").toArray()) {
     const number = norm($(p).text());
     if (!number) continue;
-    const label = norm($(p).parent().clone().children().remove().end().text()).replace(/:$/, "");
+    // The label is the text of the block that holds the number: "Phone:". A page with several numbers lists
+    // them in a <ul> inside that block, so the block is the nearest labeled ancestor, not always the parent.
+    const block = $(p).closest(".usagov-dir-padding");
+    const label = norm((block.length ? block : $(p).parent()).clone().children().remove().end().text()).replace(/:$/, "");
     if (!governor || !inGovBlock(p)) out.problems.push("phone number outside the governor block");
     else if (!label) out.problems.push("phone number with no label");
     else governor.phones.push({ label, number });

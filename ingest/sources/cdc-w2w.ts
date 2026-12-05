@@ -85,13 +85,24 @@ export function phonesIn(text: string): string[] {
   return out;
 }
 
+/**
+ * A link's address without a text-fragment directive ("#:~:text=..."). The directive tells a browser which words
+ * to highlight; it is not part of the page's address, and a link that repeats it is not a valid URI.
+ * Everything before the directive is stored exactly as the page states it.
+ */
+export function documentAddress(href: string | null): string | null {
+  if (href === null) return null;
+  const at = href.indexOf("#:~:");
+  return at === -1 ? href : href.slice(0, at);
+}
+
 function parseEvent($: Doc, nodes: Element[], url: string): CdcEvent {
   const ev: CdcEvent = { event: null, cost: null, address: null, phones: [], links: [] };
   const text: string[] = [];
   for (const node of nodes) {
     text.push(norm($(node).text()));
     for (const a of $(node).find("a").toArray()) {
-      const href = linkUrl(a.attribs.href, url);
+      const href = documentAddress(linkUrl(a.attribs.href, url));
       const label = norm($(a).text());
       if (href && label && !ev.links.some((l) => l.url === href && l.label === label)) ev.links.push({ label, url: href });
     }

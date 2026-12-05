@@ -15,11 +15,11 @@ This file is computed. To rebuild it, run `npm run check:coverage -- --write`. T
 |---|---|
 | Tasks in `tasks.jsonl` | 292 |
 | State-varying tasks | 92 |
-| State-varying tasks with at least one state version | 0 |
-| State-varying tasks with a state version in all 58 jurisdictions | 0 |
-| State-varying tasks with no state version | 92 |
-| State versions in `state_versions.jsonl` | 0 |
-| State office records in `agencies.jsonl` | 0 |
+| State-varying tasks with at least one state version | 51 |
+| State-varying tasks with a state version in all 58 jurisdictions | 27 |
+| State-varying tasks with no state version | 41 |
+| State versions in `state_versions.jsonl` | 3612 |
+| State office records in `agencies.jsonl` | 766 |
 
 ## Which tasks vary by state
 
@@ -35,58 +35,58 @@ Each row shows which of the 58 jurisdictions have at least one state version for
 
 | Task | Sources | With a record | Jurisdictions with a record | Gaps |
 |---|---|---|---|---|
-| `elected-officials` | `state-governor`, `local-governments` | 0 of 58 | none | all 58 |
-| `replace-vital-documents` | `state-motor-vehicle-services`, `medicaid-state-contacts` | 0 of 58 | none | all 58 |
-| `marriage-certificate` | `cdc-w2w` | 0 of 58 | none | all 58 |
-| `birth-certificate` | `cdc-w2w`, `state-motor-vehicle-services` | 0 of 58 | none | all 58 |
-| `divorce-decree` | `local-governments`, `cdc-w2w` | 0 of 58 | none | all 58 |
+| `elected-officials` | `state-governor`, `local-governments` | 58 of 58 | all 58 | none |
+| `replace-vital-documents` | `state-motor-vehicle-services`, `medicaid-state-contacts` | 56 of 58 | AL, AK, AS, AZ, AR, CA, CO, CT, DE, DC, FL, GA, GU, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, MP, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | FM, PW |
+| `marriage-certificate` | `cdc-w2w` | 54 of 58 | AL, AK, AS, AZ, AR, CA, CO, CT, DE, DC, FL, GA, GU, HI, ID, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, MP, OH, OK, OR, PA, PR, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | FM, IL, PW, RI |
+| `birth-certificate` | `cdc-w2w`, `state-motor-vehicle-services` | 56 of 58 | AL, AK, AS, AZ, AR, CA, CO, CT, DE, DC, FL, GA, GU, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, MP, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | FM, PW |
+| `divorce-decree` | `local-governments`, `cdc-w2w` | 56 of 58 | AL, AK, AS, AZ, AR, CA, CO, CT, DE, DC, FL, GA, GU, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, MP, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | FM, PW |
 | `child-support` | none on the roster | 0 of 58 | none | all 58 |
-| `death-certificate` | `cdc-w2w` | 0 of 58 | none | all 58 |
-| `report-a-death` | `state-motor-vehicle-services`, `state-social-services`, `state-election-office` | 0 of 58 | none | all 58 |
-| `government-loan` | `state-governments` | 0 of 58 | none | all 58 |
-| `name-change` | `local-governments`, `state-motor-vehicle-services`, `state-social-services` | 0 of 58 | none | all 58 |
+| `death-certificate` | `cdc-w2w` | 55 of 58 | AL, AK, AS, AZ, AR, CA, CO, CT, DE, DC, GA, GU, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, MP, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | FM, FL, PW |
+| `report-a-death` | `state-motor-vehicle-services`, `state-social-services`, `state-election-office` | 58 of 58 | all 58 | none |
+| `government-loan` | `state-governments` | 58 of 58 | all 58 | none |
+| `name-change` | `local-governments`, `state-motor-vehicle-services`, `state-social-services` | 56 of 58 | AL, AK, AS, AZ, AR, CA, CO, CT, DE, DC, FL, GA, GU, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, MP, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | FM, PW |
 | `food-assistance` | none on the roster | 0 of 58 | none | all 58 |
 | `health-insurance-marketplace` | none on the roster | 0 of 58 | none | all 58 |
-| `medicaid-chip-insurance` | `medicaid-state-contacts` | 0 of 58 | none | all 58 |
-| `help-with-medical-bills` | `state-social-services` | 0 of 58 | none | all 58 |
+| `medicaid-chip-insurance` | `medicaid-state-contacts` | 56 of 58 | AL, AK, AS, AZ, AR, CA, CO, CT, DE, DC, FL, GA, GU, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, MP, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | FM, PW |
+| `help-with-medical-bills` | `state-social-services` | 56 of 58 | AL, AK, AS, AZ, AR, CA, CO, CT, DE, DC, FL, GA, GU, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, MP, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | FM, PW |
 | `senior-food-programs` | none on the roster | 0 of 58 | none | all 58 |
 | `emergency-food-assistance` | none on the roster | 0 of 58 | none | all 58 |
 | `help-with-energy-bills` | none on the roster | 0 of 58 | none | all 58 |
 | `report-incorrect-benefit-payments` | none on the roster | 0 of 58 | none | all 58 |
 | `unemployment-scams` | none on the roster | 0 of 58 | none | all 58 |
-| `covid-tests-vaccinations` | `state-health` | 0 of 58 | none | all 58 |
+| `covid-tests-vaccinations` | `state-health` | 56 of 58 | AL, AK, AZ, AR, CA, CO, CT, DE, DC, FL, GA, GU, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, MP, OH, OK, OR, PA, PR, PW, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | AS, FM |
 | `indian-tribes-alaska-native` | none on the roster | 0 of 58 | none | all 58 |
 | `native-american-housing-help` | none on the roster | 0 of 58 | none | all 58 |
 | `disaster-housing-shelter` | none on the roster | 0 of 58 | none | all 58 |
-| `disaster-assistance` | `state-social-services` | 0 of 58 | none | all 58 |
+| `disaster-assistance` | `state-social-services` | 56 of 58 | AL, AK, AS, AZ, AR, CA, CO, CT, DE, DC, FL, GA, GU, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, MP, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | FM, PW |
 | `disaster-food-help` | none on the roster | 0 of 58 | none | all 58 |
 | `disaster-unemployment` | none on the roster | 0 of 58 | none | all 58 |
 | `disaster-help-with-bills` | none on the roster | 0 of 58 | none | all 58 |
-| `change-address` | `state-motor-vehicle-services`, `state-election-office` | 0 of 58 | none | all 58 |
+| `change-address` | `state-motor-vehicle-services`, `state-election-office` | 58 of 58 | all 58 | none |
 | `government-home-loans` | none on the roster | 0 of 58 | none | all 58 |
-| `home-repair-programs` | `local-governments`, `state-governments` | 0 of 58 | none | all 58 |
+| `home-repair-programs` | `local-governments`, `state-governments` | 58 of 58 | all 58 | none |
 | `weatherization-energy-programs` | none on the roster | 0 of 58 | none | all 58 |
 | `avoid-eviction` | none on the roster | 0 of 58 | none | all 58 |
 | `emergency-pay-rent` | none on the roster | 0 of 58 | none | all 58 |
-| `write-in-candidates` | `state-election-office` | 0 of 58 | none | all 58 |
-| `who-you-can-vote-for` | `state-election-office` | 0 of 58 | none | all 58 |
-| `election-results` | `state-election-office` | 0 of 58 | none | all 58 |
-| `absentee-voting` | `state-election-office` | 0 of 58 | none | all 58 |
-| `voting-political-party` | `state-election-office` | 0 of 58 | none | all 58 |
-| `who-can-vote` | `state-election-office` | 0 of 58 | none | all 58 |
-| `early-voting` | `state-election-office` | 0 of 58 | none | all 58 |
-| `voter-id` | `state-election-office` | 0 of 58 | none | all 58 |
-| `find-polling-place` | `state-election-office` | 0 of 58 | none | all 58 |
-| `voter-fraud` | `state-election-office` | 0 of 58 | none | all 58 |
-| `voter-accessibility-laws` | `state-election-office` | 0 of 58 | none | all 58 |
-| `state-local-elections` | `state-election-office` | 0 of 58 | none | all 58 |
+| `write-in-candidates` | `state-election-office` | 58 of 58 | all 58 | none |
+| `who-you-can-vote-for` | `state-election-office` | 58 of 58 | all 58 | none |
+| `election-results` | `state-election-office` | 58 of 58 | all 58 | none |
+| `absentee-voting` | `state-election-office` | 58 of 58 | all 58 | none |
+| `voting-political-party` | `state-election-office` | 58 of 58 | all 58 | none |
+| `who-can-vote` | `state-election-office` | 58 of 58 | all 58 | none |
+| `early-voting` | `state-election-office` | 58 of 58 | all 58 | none |
+| `voter-id` | `state-election-office` | 58 of 58 | all 58 | none |
+| `find-polling-place` | `state-election-office` | 58 of 58 | all 58 | none |
+| `voter-fraud` | `state-election-office` | 58 of 58 | all 58 | none |
+| `voter-accessibility-laws` | `state-election-office` | 58 of 58 | all 58 | none |
+| `state-local-elections` | `state-election-office` | 58 of 58 | all 58 | none |
 | `midterm-elections` | none on the roster | 0 of 58 | none | all 58 |
-| `primaries-caucuses` | `state-election-office` | 0 of 58 | none | all 58 |
+| `primaries-caucuses` | `state-election-office` | 58 of 58 | all 58 | none |
 | `electoral-college` | none on the roster | 0 of 58 | none | all 58 |
-| `voter-registration-card` | `state-election-office` | 0 of 58 | none | all 58 |
-| `register-to-vote` | `state-motor-vehicle-services`, `state-election-office` | 0 of 58 | none | all 58 |
-| `change-voter-registration` | `state-election-office` | 0 of 58 | none | all 58 |
-| `voter-registration-deadlines` | `state-election-office` | 0 of 58 | none | all 58 |
+| `voter-registration-card` | `state-election-office` | 58 of 58 | all 58 | none |
+| `register-to-vote` | `state-motor-vehicle-services`, `state-election-office` | 58 of 58 | all 58 | none |
+| `change-voter-registration` | `state-election-office` | 58 of 58 | all 58 | none |
+| `voter-registration-deadlines` | `state-election-office` | 58 of 58 | all 58 | none |
 | `unemployment-benefits` | none on the roster | 0 of 58 | none | all 58 |
 | `family-leave-act` | none on the roster | 0 of 58 | none | all 58 |
 | `minimum-wage` | none on the roster | 0 of 58 | none | all 58 |
@@ -95,38 +95,38 @@ Each row shows which of the 58 jurisdictions have at least one state version for
 | `workers-compensation` | none on the roster | 0 of 58 | none | all 58 |
 | `report-safety-violations` | none on the roster | 0 of 58 | none | all 58 |
 | `workplace-laws` | none on the roster | 0 of 58 | none | all 58 |
-| `job-help` | `state-governments` | 0 of 58 | none | all 58 |
+| `job-help` | `state-governments` | 58 of 58 | all 58 | none |
 | `job-training` | none on the roster | 0 of 58 | none | all 58 |
-| `disability-caregiver` | `medicaid-state-contacts` | 0 of 58 | none | all 58 |
-| `disability-rights` | `state-social-services` | 0 of 58 | none | all 58 |
+| `disability-caregiver` | `medicaid-state-contacts` | 56 of 58 | AL, AK, AS, AZ, AR, CA, CO, CT, DE, DC, FL, GA, GU, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, MP, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | FM, PW |
+| `disability-rights` | `state-social-services` | 56 of 58 | AL, AK, AS, AZ, AR, CA, CO, CT, DE, DC, FL, GA, GU, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, MP, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | FM, PW |
 | `citizenship-no-birth-certificate` | none on the roster | 0 of 58 | none | all 58 |
-| `non-citizen-driving` | `state-motor-vehicle-services` | 0 of 58 | none | all 58 |
-| `real-id` | `state-motor-vehicle-services` | 0 of 58 | none | all 58 |
-| `complaint-about-prison` | `state-corrections`, `state-governor` | 0 of 58 | none | all 58 |
-| `prisoner-records` | `state-corrections` | 0 of 58 | none | all 58 |
-| `visit-prisoner-send-money` | `state-corrections` | 0 of 58 | none | all 58 |
+| `non-citizen-driving` | `state-motor-vehicle-services` | 54 of 58 | AL, AK, AZ, AR, CA, CO, CT, DE, DC, FL, GA, GU, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | AS, FM, MP, PW |
+| `real-id` | `state-motor-vehicle-services` | 54 of 58 | AL, AK, AZ, AR, CA, CO, CT, DE, DC, FL, GA, GU, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | AS, FM, MP, PW |
+| `complaint-about-prison` | `state-corrections`, `state-governor` | 58 of 58 | all 58 | none |
+| `prisoner-records` | `state-corrections` | 53 of 58 | AL, AK, AZ, AR, CA, CO, CT, DE, DC, FL, GA, GU, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, UT, VT, VA, WA, WV, WI, WY | AS, FM, MP, PW, VI |
+| `visit-prisoner-send-money` | `state-corrections` | 53 of 58 | AL, AK, AZ, AR, CA, CO, CT, DE, DC, FL, GA, GU, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, UT, VT, VA, WA, WV, WI, WY | AS, FM, MP, PW, VI |
 | `impeachment` | none on the roster | 0 of 58 | none | all 58 |
-| `government-copyright` | `state-governments`, `local-governments` | 0 of 58 | none | all 58 |
+| `government-copyright` | `state-governments`, `local-governments` | 58 of 58 | all 58 | none |
 | `check-tax-withholding` | none on the roster | 0 of 58 | none | all 58 |
 | `tax-return-transcripts` | none on the roster | 0 of 58 | none | all 58 |
-| `state-taxes` | `local-governments` | 0 of 58 | none | all 58 |
+| `state-taxes` | `local-governments` | 50 of 58 | AL, AK, AZ, AR, CA, CO, CT, DE, DC, FL, GA, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NY, NC, ND, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VT, VA, WA, WV, WI, WY | AS, FM, GU, NM, MP, PR, PW, VI |
 | `federal-tax-forms` | none on the roster | 0 of 58 | none | all 58 |
 | `check-tax-status` | none on the roster | 0 of 58 | none | all 58 |
 | `unclaimed-tax-refunds` | none on the roster | 0 of 58 | none | all 58 |
-| `government-agency-complaints` | `state-governments` | 0 of 58 | none | all 58 |
-| `online-purchase-complaints` | `state-consumer` | 0 of 58 | none | all 58 |
-| `company-product-service-complaints` | `state-consumer` | 0 of 58 | none | all 58 |
-| `car-complaints` | `state-consumer`, `state-attorney-general` | 0 of 58 | none | all 58 |
-| `phone-company-complaints` | `state-consumer` | 0 of 58 | none | all 58 |
-| `tv-complaints` | `local-governments` | 0 of 58 | none | all 58 |
-| `mortgage-company-complaints` | `state-consumer` | 0 of 58 | none | all 58 |
+| `government-agency-complaints` | `state-governments` | 58 of 58 | all 58 | none |
+| `online-purchase-complaints` | `state-consumer` | 55 of 58 | AL, AK, AS, AZ, AR, CA, CO, CT, DE, DC, FL, GA, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, MP, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | FM, GU, PW |
+| `company-product-service-complaints` | `state-consumer` | 55 of 58 | AL, AK, AS, AZ, AR, CA, CO, CT, DE, DC, FL, GA, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, MP, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | FM, GU, PW |
+| `car-complaints` | `state-consumer`, `state-attorney-general` | 55 of 58 | AL, AK, AS, AZ, AR, CA, CO, CT, DE, DC, FL, GA, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, MP, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | FM, GU, PW |
+| `phone-company-complaints` | `state-consumer` | 55 of 58 | AL, AK, AS, AZ, AR, CA, CO, CT, DE, DC, FL, GA, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, MP, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | FM, GU, PW |
+| `tv-complaints` | `local-governments` | 50 of 58 | AL, AK, AZ, AR, CA, CO, CT, DE, DC, FL, GA, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NY, NC, ND, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VT, VA, WA, WV, WI, WY | AS, FM, GU, NM, MP, PR, PW, VI |
+| `mortgage-company-complaints` | `state-consumer` | 55 of 58 | AL, AK, AS, AZ, AR, CA, CO, CT, DE, DC, FL, GA, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, MP, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | FM, GU, PW |
 | `bank-credit-complaints` | none on the roster | 0 of 58 | none | all 58 |
-| `travel-complaints` | `state-consumer` | 0 of 58 | none | all 58 |
+| `travel-complaints` | `state-consumer` | 55 of 58 | AL, AK, AS, AZ, AR, CA, CO, CT, DE, DC, FL, GA, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, MP, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, VI, UT, VT, VA, WA, WV, WI, WY | FM, GU, PW |
 | `when-to-vote` | none on the roster | 0 of 58 | none | all 58 |
 | `child-care-head-start` | none on the roster | 0 of 58 | none | all 58 |
 | `courts` | none on the roster | 0 of 58 | none | all 58 |
 | `special-education` | none on the roster | 0 of 58 | none | all 58 |
-| `citizen-science` | `state-governments` | 0 of 58 | none | all 58 |
+| `citizen-science` | `state-governments` | 58 of 58 | all 58 | none |
 
 ## Coverage by task and source
 
@@ -134,75 +134,86 @@ A task can have more than one source. Each source is recorded on its own and nev
 
 | Task | Source | Records | Gaps for this source |
 |---|---|---|---|
-| `elected-officials` | `state-governor` | 0 | all 58 |
-| `elected-officials` | `local-governments` | 0 | all 58 |
-| `replace-vital-documents` | `state-motor-vehicle-services` | 0 | all 58 |
-| `replace-vital-documents` | `medicaid-state-contacts` | 0 | all 58 |
-| `marriage-certificate` | `cdc-w2w` | 0 | all 58 |
-| `birth-certificate` | `cdc-w2w` | 0 | all 58 |
-| `birth-certificate` | `state-motor-vehicle-services` | 0 | all 58 |
-| `divorce-decree` | `local-governments` | 0 | all 58 |
-| `divorce-decree` | `cdc-w2w` | 0 | all 58 |
-| `death-certificate` | `cdc-w2w` | 0 | all 58 |
-| `report-a-death` | `state-motor-vehicle-services` | 0 | all 58 |
-| `report-a-death` | `state-social-services` | 0 | all 58 |
-| `report-a-death` | `state-election-office` | 0 | all 58 |
-| `government-loan` | `state-governments` | 0 | all 58 |
-| `name-change` | `local-governments` | 0 | all 58 |
-| `name-change` | `state-motor-vehicle-services` | 0 | all 58 |
-| `name-change` | `state-social-services` | 0 | all 58 |
-| `medicaid-chip-insurance` | `medicaid-state-contacts` | 0 | all 58 |
-| `help-with-medical-bills` | `state-social-services` | 0 | all 58 |
-| `covid-tests-vaccinations` | `state-health` | 0 | all 58 |
-| `disaster-assistance` | `state-social-services` | 0 | all 58 |
-| `change-address` | `state-motor-vehicle-services` | 0 | all 58 |
-| `change-address` | `state-election-office` | 0 | all 58 |
-| `home-repair-programs` | `local-governments` | 0 | all 58 |
-| `home-repair-programs` | `state-governments` | 0 | all 58 |
-| `write-in-candidates` | `state-election-office` | 0 | all 58 |
-| `who-you-can-vote-for` | `state-election-office` | 0 | all 58 |
-| `election-results` | `state-election-office` | 0 | all 58 |
-| `absentee-voting` | `state-election-office` | 0 | all 58 |
-| `voting-political-party` | `state-election-office` | 0 | all 58 |
-| `who-can-vote` | `state-election-office` | 0 | all 58 |
-| `early-voting` | `state-election-office` | 0 | all 58 |
-| `voter-id` | `state-election-office` | 0 | all 58 |
-| `find-polling-place` | `state-election-office` | 0 | all 58 |
-| `voter-fraud` | `state-election-office` | 0 | all 58 |
-| `voter-accessibility-laws` | `state-election-office` | 0 | all 58 |
-| `state-local-elections` | `state-election-office` | 0 | all 58 |
-| `primaries-caucuses` | `state-election-office` | 0 | all 58 |
-| `voter-registration-card` | `state-election-office` | 0 | all 58 |
-| `register-to-vote` | `state-motor-vehicle-services` | 0 | all 58 |
-| `register-to-vote` | `state-election-office` | 0 | all 58 |
-| `change-voter-registration` | `state-election-office` | 0 | all 58 |
-| `voter-registration-deadlines` | `state-election-office` | 0 | all 58 |
-| `job-help` | `state-governments` | 0 | all 58 |
-| `disability-caregiver` | `medicaid-state-contacts` | 0 | all 58 |
-| `disability-rights` | `state-social-services` | 0 | all 58 |
-| `non-citizen-driving` | `state-motor-vehicle-services` | 0 | all 58 |
-| `real-id` | `state-motor-vehicle-services` | 0 | all 58 |
-| `complaint-about-prison` | `state-corrections` | 0 | all 58 |
-| `complaint-about-prison` | `state-governor` | 0 | all 58 |
-| `prisoner-records` | `state-corrections` | 0 | all 58 |
-| `visit-prisoner-send-money` | `state-corrections` | 0 | all 58 |
-| `government-copyright` | `state-governments` | 0 | all 58 |
-| `government-copyright` | `local-governments` | 0 | all 58 |
-| `state-taxes` | `local-governments` | 0 | all 58 |
-| `government-agency-complaints` | `state-governments` | 0 | all 58 |
-| `online-purchase-complaints` | `state-consumer` | 0 | all 58 |
-| `company-product-service-complaints` | `state-consumer` | 0 | all 58 |
-| `car-complaints` | `state-consumer` | 0 | all 58 |
-| `car-complaints` | `state-attorney-general` | 0 | all 58 |
-| `phone-company-complaints` | `state-consumer` | 0 | all 58 |
-| `tv-complaints` | `local-governments` | 0 | all 58 |
-| `mortgage-company-complaints` | `state-consumer` | 0 | all 58 |
-| `travel-complaints` | `state-consumer` | 0 | all 58 |
-| `citizen-science` | `state-governments` | 0 | all 58 |
+| `elected-officials` | `state-governor` | 58 | none |
+| `elected-officials` | `local-governments` | 50 | AS, FM, GU, NM, MP, PR, PW, VI |
+| `replace-vital-documents` | `state-motor-vehicle-services` | 54 | AS, FM, MP, PW |
+| `replace-vital-documents` | `medicaid-state-contacts` | 56 | FM, PW |
+| `marriage-certificate` | `cdc-w2w` | 54 | FM, IL, PW, RI |
+| `birth-certificate` | `cdc-w2w` | 56 | FM, PW |
+| `birth-certificate` | `state-motor-vehicle-services` | 54 | AS, FM, MP, PW |
+| `divorce-decree` | `local-governments` | 50 | AS, FM, GU, NM, MP, PR, PW, VI |
+| `divorce-decree` | `cdc-w2w` | 51 | CT, FM, FL, HI, IL, IA, PW |
+| `death-certificate` | `cdc-w2w` | 55 | FM, FL, PW |
+| `report-a-death` | `state-motor-vehicle-services` | 54 | AS, FM, MP, PW |
+| `report-a-death` | `state-social-services` | 56 | FM, PW |
+| `report-a-death` | `state-election-office` | 58 | none |
+| `government-loan` | `state-governments` | 58 | none |
+| `name-change` | `local-governments` | 50 | AS, FM, GU, NM, MP, PR, PW, VI |
+| `name-change` | `state-motor-vehicle-services` | 54 | AS, FM, MP, PW |
+| `name-change` | `state-social-services` | 56 | FM, PW |
+| `medicaid-chip-insurance` | `medicaid-state-contacts` | 56 | FM, PW |
+| `help-with-medical-bills` | `state-social-services` | 56 | FM, PW |
+| `covid-tests-vaccinations` | `state-health` | 56 | AS, FM |
+| `disaster-assistance` | `state-social-services` | 56 | FM, PW |
+| `change-address` | `state-motor-vehicle-services` | 54 | AS, FM, MP, PW |
+| `change-address` | `state-election-office` | 58 | none |
+| `home-repair-programs` | `local-governments` | 50 | AS, FM, GU, NM, MP, PR, PW, VI |
+| `home-repair-programs` | `state-governments` | 58 | none |
+| `write-in-candidates` | `state-election-office` | 58 | none |
+| `who-you-can-vote-for` | `state-election-office` | 58 | none |
+| `election-results` | `state-election-office` | 58 | none |
+| `absentee-voting` | `state-election-office` | 58 | none |
+| `voting-political-party` | `state-election-office` | 58 | none |
+| `who-can-vote` | `state-election-office` | 58 | none |
+| `early-voting` | `state-election-office` | 58 | none |
+| `voter-id` | `state-election-office` | 58 | none |
+| `find-polling-place` | `state-election-office` | 58 | none |
+| `voter-fraud` | `state-election-office` | 58 | none |
+| `voter-accessibility-laws` | `state-election-office` | 58 | none |
+| `state-local-elections` | `state-election-office` | 58 | none |
+| `primaries-caucuses` | `state-election-office` | 58 | none |
+| `voter-registration-card` | `state-election-office` | 58 | none |
+| `register-to-vote` | `state-motor-vehicle-services` | 54 | AS, FM, MP, PW |
+| `register-to-vote` | `state-election-office` | 58 | none |
+| `change-voter-registration` | `state-election-office` | 58 | none |
+| `voter-registration-deadlines` | `state-election-office` | 58 | none |
+| `job-help` | `state-governments` | 58 | none |
+| `disability-caregiver` | `medicaid-state-contacts` | 56 | FM, PW |
+| `disability-rights` | `state-social-services` | 56 | FM, PW |
+| `non-citizen-driving` | `state-motor-vehicle-services` | 54 | AS, FM, MP, PW |
+| `real-id` | `state-motor-vehicle-services` | 54 | AS, FM, MP, PW |
+| `complaint-about-prison` | `state-corrections` | 53 | AS, FM, MP, PW, VI |
+| `complaint-about-prison` | `state-governor` | 58 | none |
+| `prisoner-records` | `state-corrections` | 53 | AS, FM, MP, PW, VI |
+| `visit-prisoner-send-money` | `state-corrections` | 53 | AS, FM, MP, PW, VI |
+| `government-copyright` | `state-governments` | 58 | none |
+| `government-copyright` | `local-governments` | 50 | AS, FM, GU, NM, MP, PR, PW, VI |
+| `state-taxes` | `local-governments` | 50 | AS, FM, GU, NM, MP, PR, PW, VI |
+| `government-agency-complaints` | `state-governments` | 58 | none |
+| `online-purchase-complaints` | `state-consumer` | 55 | FM, GU, PW |
+| `company-product-service-complaints` | `state-consumer` | 55 | FM, GU, PW |
+| `car-complaints` | `state-consumer` | 55 | FM, GU, PW |
+| `car-complaints` | `state-attorney-general` | 55 | FM, GU, PW |
+| `phone-company-complaints` | `state-consumer` | 55 | FM, GU, PW |
+| `tv-complaints` | `local-governments` | 50 | AS, FM, GU, NM, MP, PR, PW, VI |
+| `mortgage-company-complaints` | `state-consumer` | 55 | FM, GU, PW |
+| `travel-complaints` | `state-consumer` | 55 | FM, GU, PW |
+| `citizen-science` | `state-governments` | 58 | none |
 
 ## Source pages and blocks that gave no record
 
-None.
+| Source | Page or block | Why it gave no record |
+|---|---|---|
+| `usa-gov` | https://www.usa.gov/state-emergency-management | no state-layer record: no task page links to this directory |
+| `usa-gov` | https://www.usa.gov/states/republic-of-the-marshall-islands | no state-layer record: the state-governments directory gives this page no jurisdiction from contract/jurisdictions.json (page title "Republic of the Marshall Islands") |
+| `usa-gov` | https://www.usa.gov/states/federated-states-of-micronesia (governor address, field street-3) | state-layer: the contract's address has no field for a third street line; the governor record holds the other lines, and this line is not stored |
+| `usa-gov` | https://www.usa.gov/states/pennsylvania (governor address, field street-3) | state-layer: the contract's address has no field for a third street line; the governor record holds the other lines, and this line is not stored |
+| `usa-gov` | https://www.usa.gov/states/hawaii (governor address, field street-3) | state-layer: the contract's address has no field for a third street line; the governor record holds the other lines, and this line is not stored |
+| `cdc-w2w` | https://www.cdc.gov/nchs/w2w/canal_zone.htm | no state-layer record: the index names this page "Canal Zone", which is not a name in contract/jurisdictions.json |
+| `cdc-w2w` | https://www.cdc.gov/nchs/w2w/foreign.htm | no state-layer record: the index names this page "Foreign or high-seas events", which is not a name in contract/jurisdictions.json |
+| `cdc-w2w` | https://www.cdc.gov/nchs/w2w/new_york_city.htm | no state-layer record: the index names this page "New York City", which is not a name in contract/jurisdictions.json |
+| `state-governments` | https://www.usa.gov/state-governments (Republic of the Marshall Islands (MH)) | no state-layer record: the entry's code is not in contract/jurisdictions.json |
+| `state-governor` | https://www.usa.gov/state-governor (Republic of the Marshall Islands (MH)) | no state-layer record: the entry's code is not in contract/jurisdictions.json |
 
 ## State offices
 
@@ -210,66 +221,66 @@ State offices are `agency` records of kind `state_office` in `agencies.jsonl`, r
 
 | Jurisdiction | Code | Office records |
 |---|---|---|
-| Alabama | AL | 0 |
-| Alaska | AK | 0 |
-| American Samoa | AS | 0 |
-| Arizona | AZ | 0 |
-| Arkansas | AR | 0 |
-| California | CA | 0 |
-| Colorado | CO | 0 |
-| Connecticut | CT | 0 |
-| Delaware | DE | 0 |
-| District of Columbia | DC | 0 |
-| Federated States of Micronesia | FM | 0 |
-| Florida | FL | 0 |
-| Georgia | GA | 0 |
-| Guam | GU | 0 |
-| Hawaii | HI | 0 |
-| Idaho | ID | 0 |
-| Illinois | IL | 0 |
-| Indiana | IN | 0 |
-| Iowa | IA | 0 |
-| Kansas | KS | 0 |
-| Kentucky | KY | 0 |
-| Louisiana | LA | 0 |
-| Maine | ME | 0 |
-| Maryland | MD | 0 |
-| Massachusetts | MA | 0 |
-| Michigan | MI | 0 |
-| Minnesota | MN | 0 |
-| Mississippi | MS | 0 |
-| Missouri | MO | 0 |
-| Montana | MT | 0 |
-| Nebraska | NE | 0 |
-| Nevada | NV | 0 |
-| New Hampshire | NH | 0 |
-| New Jersey | NJ | 0 |
-| New Mexico | NM | 0 |
-| New York | NY | 0 |
-| North Carolina | NC | 0 |
-| North Dakota | ND | 0 |
-| Northern Mariana Islands | MP | 0 |
-| Ohio | OH | 0 |
-| Oklahoma | OK | 0 |
-| Oregon | OR | 0 |
-| Pennsylvania | PA | 0 |
-| Puerto Rico | PR | 0 |
-| Republic of Palau | PW | 0 |
-| Rhode Island | RI | 0 |
-| South Carolina | SC | 0 |
-| South Dakota | SD | 0 |
-| Tennessee | TN | 0 |
-| Texas | TX | 0 |
-| U.S. Virgin Islands | VI | 0 |
-| Utah | UT | 0 |
-| Vermont | VT | 0 |
-| Virginia | VA | 0 |
-| Washington | WA | 0 |
-| West Virginia | WV | 0 |
-| Wisconsin | WI | 0 |
-| Wyoming | WY | 0 |
+| Alabama | AL | 14 |
+| Alaska | AK | 14 |
+| American Samoa | AS | 7 |
+| Arizona | AZ | 13 |
+| Arkansas | AR | 13 |
+| California | CA | 14 |
+| Colorado | CO | 14 |
+| Connecticut | CT | 13 |
+| Delaware | DE | 14 |
+| District of Columbia | DC | 12 |
+| Federated States of Micronesia | FM | 4 |
+| Florida | FL | 13 |
+| Georgia | GA | 14 |
+| Guam | GU | 10 |
+| Hawaii | HI | 14 |
+| Idaho | ID | 14 |
+| Illinois | IL | 14 |
+| Indiana | IN | 14 |
+| Iowa | IA | 14 |
+| Kansas | KS | 14 |
+| Kentucky | KY | 14 |
+| Louisiana | LA | 14 |
+| Maine | ME | 14 |
+| Maryland | MD | 14 |
+| Massachusetts | MA | 14 |
+| Michigan | MI | 14 |
+| Minnesota | MN | 14 |
+| Mississippi | MS | 14 |
+| Missouri | MO | 14 |
+| Montana | MT | 14 |
+| Nebraska | NE | 14 |
+| Nevada | NV | 14 |
+| New Hampshire | NH | 14 |
+| New Jersey | NJ | 14 |
+| New Mexico | NM | 13 |
+| New York | NY | 14 |
+| North Carolina | NC | 14 |
+| North Dakota | ND | 14 |
+| Northern Mariana Islands | MP | 9 |
+| Ohio | OH | 14 |
+| Oklahoma | OK | 14 |
+| Oregon | OR | 14 |
+| Pennsylvania | PA | 14 |
+| Puerto Rico | PR | 12 |
+| Republic of Palau | PW | 5 |
+| Rhode Island | RI | 14 |
+| South Carolina | SC | 14 |
+| South Dakota | SD | 14 |
+| Tennessee | TN | 14 |
+| Texas | TX | 14 |
+| U.S. Virgin Islands | VI | 12 |
+| Utah | UT | 14 |
+| Vermont | VT | 14 |
+| Virginia | VA | 14 |
+| Washington | WA | 14 |
+| West Virginia | WV | 14 |
+| Wisconsin | WI | 14 |
+| Wyoming | WY | 14 |
 
-Jurisdictions with no state office record: all 58.
+Jurisdictions with no state office record: none.
 
 ## Evidence for each state-varying task
 

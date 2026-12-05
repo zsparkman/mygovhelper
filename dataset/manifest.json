@@ -2,17 +2,17 @@
  "manifest_version": 1,
  "contract_version": "1.0.0",
  "dataset_kind": "production",
- "dataset_version": "2026-12-04",
- "generated_at": "2026-12-04T07:15:11Z",
+ "dataset_version": "2026-12-05",
+ "generated_at": "2026-12-05T00:57:38Z",
  "counts": {
   "task": 292,
   "life_event": 6,
-  "agency": 430,
-  "state_version": 0
+  "agency": 1196,
+  "state_version": 3612
  },
  "agency_by_kind": {
   "federal_agency": 430,
-  "state_office": 0
+  "state_office": 766
  },
  "sources": [
   {
@@ -25,7 +25,7 @@
     "evidence": "https://www.usa.gov/sitemap.xml fetched 2026-12-03T20:12:50Z: 1524 <loc> entries, 124242 bytes, sha256 cc56473596f58350b48c72eeebfb396abe0059aeeaddcd8bad24439ea4fbe1be. Saved as dataset/sitemap.xml."
    },
    "pages": {
-    "parsed": 728,
+    "parsed": 796,
     "skipped": [
      {
       "reason": "not fetched: Spanish page (CONFIG D7, English only)",
@@ -36,20 +36,12 @@
       "count": 76
      },
      {
-      "reason": "fetched, no federal-layer record for page type: (no data-pagetype) /states/ page",
-      "count": 59
-     },
-     {
       "reason": "fetched, no federal-layer record for page type: Navigation Cards Page",
       "count": 21
      },
      {
       "reason": "fetched, no federal-layer record: Standard Page whose path the contract task ID rule does not cover",
       "count": 18
-     },
-     {
-      "reason": "fetched, no federal-layer record for page type: State Office Page",
-      "count": 11
      },
      {
       "reason": "fetched, no federal-layer record for page type: Benefits Category Search",
@@ -62,6 +54,14 @@
      {
       "reason": "fetched, no federal-layer record for page type: Life Events Landing Page",
       "count": 1
+     },
+     {
+      "reason": "fetched, no state-layer record: no task page links to this directory",
+      "count": 1
+     },
+     {
+      "reason": "fetched, no state-layer record: the state-governments directory gives this page no jurisdiction from contract/jurisdicti",
+      "count": 1
      }
     ],
     "failed": 1
@@ -70,10 +70,69 @@
    "records": {
     "task": 292,
     "life_event": 6,
-    "agency": 430,
-    "state_version": 0
+    "agency": 1196,
+    "state_version": 3228
    },
    "last_checked": "2026-12-03T23:04:36Z"
+  },
+  {
+   "id": "medicaid-state-contacts",
+   "source_name": "Medicaid.gov",
+   "home_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+   "denominator": {
+    "basis": "page_state_blocks",
+    "count": 56,
+    "evidence": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip fetched 2026-12-05T00:44:54Z: 56 state blocks (h3 headings in the page's table), 193402 bytes, sha256 abdef362eb1c8ec94ea26fef3c355f77a841104bc5ea9d15faf7b17e79988b8d."
+   },
+   "pages": {
+    "parsed": 56,
+    "skipped": [],
+    "failed": 0
+   },
+   "reconciled": true,
+   "records": {
+    "task": 0,
+    "life_event": 0,
+    "agency": 0,
+    "state_version": 168
+   },
+   "last_checked": "2026-12-05T00:44:54Z"
+  },
+  {
+   "id": "cdc-w2w",
+   "source_name": "CDC",
+   "home_url": "https://www.cdc.gov/nchs/w2w/index.htm",
+   "denominator": {
+    "basis": "directory_index_links",
+    "count": 59,
+    "evidence": "https://www.cdc.gov/nchs/w2w/index.htm fetched 2026-12-05T00:44:54Z: 59 state and territory links under the page's letter headings, 79147 bytes, sha256 3d9f02c4261854d8dd0fcdc3e6c207ec23c32289056cdedb43f54466512caf6d."
+   },
+   "pages": {
+    "parsed": 56,
+    "skipped": [
+     {
+      "reason": "no state-layer record: the index names this page \"Canal Zone\", which is not a name in contract/jurisdictions.json",
+      "count": 1
+     },
+     {
+      "reason": "no state-layer record: the index names this page \"Foreign or high-seas events\", which is not a name in contract/jurisdic",
+      "count": 1
+     },
+     {
+      "reason": "no state-layer record: the index names this page \"New York City\", which is not a name in contract/jurisdictions.json",
+      "count": 1
+     }
+    ],
+    "failed": 0
+   },
+   "reconciled": true,
+   "records": {
+    "task": 0,
+    "life_event": 0,
+    "agency": 0,
+    "state_version": 216
+   },
+   "last_checked": "2026-12-05T00:56:43Z"
   }
  ],
  "files": [
@@ -94,16 +153,16 @@
   {
    "path": "agencies.jsonl",
    "record_type": "agency",
-   "records": 430,
-   "bytes": 457784,
-   "sha256": "ddb17e62706f104d4a7688fd448141694d813398510b04a758a16e9777c76c85"
+   "records": 1196,
+   "bytes": 893968,
+   "sha256": "8476e42151b9aabd55f2f3c7a97340c46476699e4bbf0419853ad3d77f072b59"
   },
   {
    "path": "state_versions.jsonl",
    "record_type": "state_version",
-   "records": 0,
-   "bytes": 0,
-   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   "records": 3612,
+   "bytes": 1933087,
+   "sha256": "d6d7e2df8b3c67dfb918e2973d2a0a98a1073cc63fb5e5edd37c25ff0d436194"
   }
  ]
 }

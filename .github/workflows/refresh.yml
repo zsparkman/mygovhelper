@@ -122,6 +122,15 @@ jobs:
             npm run refresh
           fi
 
+      # A host refused. This job places the hold itself, before anything else can fail: the label goes on the
+      # open issue "Weekly refresh failed", or on a new one, and is read back. The report job adds the same
+      # label again later. The hold does not depend on that job running.
+      - name: Place the crawl hold
+        if: ${{ always() && steps.refresh.outputs.state == 'stopped_refusal' }}
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node ingest/src/crawl-hold.ts
+
       # A cache that holds a refusal is not kept: the hold is the crawl-hold label, where the owner can see it.
       - name: Save the raw page cache
         if: ${{ always() && steps.refresh.outputs.state != '' && steps.refresh.outputs.state != 'stopped_refusal' && hashFiles('ingest/.cache/run.json') != '' }}

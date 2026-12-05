@@ -7,10 +7,32 @@ const here = dirname(fileURLToPath(import.meta.url));
 export const DATA_DIR = join(here, "..", "..");
 export const CONTRACT_DIR = join(DATA_DIR, "contract");
 export const DATASET_DIR = join(DATA_DIR, "dataset");
-/** The raw cache. MGH_CACHE_DIR moves it; the tests use that so they never touch a real crawl. */
-export const cacheDir = (): string => process.env.MGH_CACHE_DIR ?? join(DATA_DIR, "ingest", ".cache");
 
-export const HOST = "www.usa.gov";
+/**
+ * The sources this job may contact, and the one host each lives on. USA.gov is the primary source (CONFIG).
+ * The other two are the state-layer roster, admitted at P0 under PREAUTH P1 (recon/sources.json).
+ * A host that is not in this table cannot be requested: the fetcher holds every request to HOST.
+ */
+export const SOURCE_HOSTS = {
+  "usa-gov": "www.usa.gov",
+  "cdc-w2w": "www.cdc.gov",
+  "medicaid-state-contacts": "www.medicaid.gov",
+} as const;
+export type SourceKey = keyof typeof SOURCE_HOSTS;
+export const SOURCE_KEYS = Object.keys(SOURCE_HOSTS) as SourceKey[];
+
+/** MGH_SOURCE picks which rostered source this process crawls. It picks from the table; it cannot name a host. */
+const picked = process.env.MGH_SOURCE ?? "usa-gov";
+if (!(picked in SOURCE_HOSTS)) throw new Error(`MGH_SOURCE is ${picked}; accepted values: ${SOURCE_KEYS.join(", ")}`);
+export const SOURCE_KEY = picked as SourceKey;
+
+/** The raw cache root. MGH_CACHE_DIR moves it; the tests use that so they never touch a real crawl. */
+export const cacheRoot = (): string => process.env.MGH_CACHE_DIR ?? join(DATA_DIR, "ingest", ".cache");
+/** Each source has its own cache, crawl log, and run file, so one host's delay and refusal state never mixes with another's. */
+export const cacheDirFor = (source: SourceKey): string => (source === "usa-gov" ? cacheRoot() : join(cacheRoot(), "sources", source));
+export const cacheDir = (): string => cacheDirFor(SOURCE_KEY);
+
+export const HOST: string = SOURCE_HOSTS[SOURCE_KEY];
 export const ORIGIN = `https://${HOST}`;
 export const ROBOTS_URL = `${ORIGIN}/robots.txt`;
 export const SITEMAP_URL = `${ORIGIN}/sitemap.xml`;

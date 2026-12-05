@@ -1,5 +1,5 @@
 // Politeness rules checked against a crawl log. The log is the evidence; nothing is assumed.
-import { DELAY_FLOOR_S, MAX_REQUESTS_PER_RUN, ROBOTS_URL, USER_AGENT } from "./config.ts";
+import { DELAY_FLOOR_S, MAX_REQUESTS_PER_RUN, USER_AGENT } from "./config.ts";
 import type { LogEntry } from "./fetcher.ts";
 import { type RobotsRules, effectiveDelayS, isAllowed, pathOf } from "./robots.ts";
 
@@ -51,7 +51,7 @@ export function checkPoliteness(log: LogEntry[]): PolitenessReport {
     // Robots first, in every invocation.
     if (!seenInvocation.has(e.invocation)) {
       seenInvocation.add(e.invocation);
-      if (e.kind !== "robots" || e.url !== ROBOTS_URL) problems.push(`${where}: the first request of invocation ${e.invocation} is not robots.txt`);
+      if (e.kind !== "robots" || e.url !== `https://${e.host}/robots.txt`) problems.push(`${where}: the first request of invocation ${e.invocation} is not robots.txt`);
     }
 
     // No request after a refusal.

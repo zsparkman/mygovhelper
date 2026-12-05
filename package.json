@@ -17,7 +17,11 @@
     "crawl:detached": "node ingest/src/launch.ts",
     "build:dataset": "node ingest/src/build.ts",
     "validate:dataset": "node ingest/src/validate.ts",
-    "check:politeness": "node ingest/src/check-politeness.ts"
+    "check:politeness": "node ingest/src/check-politeness.ts",
+    "crawl:cdc": "MGH_SOURCE=cdc-w2w node ingest/src/crawl-source.ts",
+    "crawl:medicaid": "MGH_SOURCE=medicaid-state-contacts node ingest/src/crawl-source.ts",
+    "build:state": "node ingest/src/build-state.ts",
+    "check:coverage": "node ingest/src/check-coverage.ts"
   },
   "devDependencies": {
     "ajv": "8.20.0",

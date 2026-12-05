@@ -276,6 +276,12 @@ test("build:state adds the state layer, and validate:dataset, check:coverage, an
   assert.match(valid.stdout, /prose guard: no state-layer string is past the contract's limit/);
   assert.match(valid.stdout, /crawl log \(cdc-w2w\): 61 requests to www.cdc.gov/);
   assert.match(valid.stdout, /crawl log \(medicaid-state-contacts\): 2 requests to www.medicaid.gov/);
+  // The federal crawl report no longer says the state layer is absent, and a second build leaves it unchanged.
+  const report = readFileSync(join(out, "CRAWL_REPORT.md"), "utf8");
+  assert.ok(!report.includes("which this node does not build"));
+  assert.match(report, /\| state_version \| [1-9]\d* \| [1-9]\d* \|/);
+  assert.equal(run("build-state.ts", ["--out", out]).status, 0);
+  assert.equal(readFileSync(join(out, "CRAWL_REPORT.md"), "utf8"), report);
   const coverage = run("check-coverage.ts", ["--dir", out]);
   assert.equal(coverage.status, 0, coverage.stdout + coverage.stderr);
   for (const f of readdirSync(out).filter((f) => /^crawl_log.*\.jsonl$/.test(f))) {

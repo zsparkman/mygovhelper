@@ -3,7 +3,7 @@
  "contract_version": "1.0.0",
  "dataset_kind": "production",
  "dataset_version": "2026-12-05",
- "generated_at": "2026-12-05T00:57:38Z",
+ "generated_at": "2026-12-05T00:59:10Z",
  "counts": {
   "task": 292,
   "life_event": 6,

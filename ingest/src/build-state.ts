@@ -93,6 +93,31 @@ writeFileSync(join(outDir, "crawl_ledger.jsonl"), toJsonl(ledger));
 writeFileSync(join(outDir, "state_ledger.jsonl"), toJsonl(state.ledger));
 for (const [key, log] of Object.entries(logs)) writeFileSync(join(outDir, `crawl_log.${key}.jsonl`), toJsonl(log!));
 writeFileSync(join(outDir, "manifest.json"), JSON.stringify(manifest, null, 1) + "\n");
+// CRAWL_REPORT.md is the report of the federal pass. Two of its lines speak about the state layer; they are
+// rewritten from the records just written, so the report never says the state layer is absent when it is built.
+{
+  const file = join(outDir, "CRAWL_REPORT.md");
+  if (!existsSync(file)) stop([`CRAWL_REPORT.md is absent from ${outDir}. Run \`npm run build:dataset\` first.`]);
+  const n = state.versions.length;
+  const withBoth = state.versions.filter((v) => v.source_url && v.last_checked).length;
+  const offices = state.offices.length;
+  const lines = readFileSync(file, "utf8").split("\n");
+  const swap = (test: RegExp, next: string[]): void => {
+    const at = lines.findIndex((l) => test.test(l));
+    if (at === -1) stop([`CRAWL_REPORT.md has no line matching ${test}; the state-layer lines cannot be brought up to date`]);
+    let end = at + 1;
+    while (end < lines.length && /^\| (agency \(state office\)|state_version) \|/.test(lines[end]!)) end += 1;
+    lines.splice(at, end - at, ...next);
+  };
+  swap(/^`\/states\/` pages and State Office pages are fetched in this pass and cached\./, [
+    "`/states/` pages and State Office pages are fetched in this pass and cached. `npm run build:state` reads them for the state layer and marks them parsed in `crawl_ledger.jsonl`. The bucket counts in this report describe the federal pass, before that step. The state layer's sources, records, and gaps are in `COVERAGE.md`.",
+  ]);
+  swap(/^\| (agency \(state office\)|state_version) \|/, [
+    `| agency (state office) | ${offices} | ${state.offices.filter((o) => o.source_url && o.last_checked).length} |`,
+    `| state_version | ${n} | ${withBoth} |`,
+  ]);
+  writeFileSync(file, lines.join("\n"));
+}
 // The coverage report is written last, from the records just written (disposition 16).
 writeFileSync(join(outDir, "COVERAGE.md"), renderCoverage({ tasks: build.tasks, versions: state.versions, agencies, ledger, stateLedger: state.ledger }, loadJurisdictions(), loadCdcEventMap()));
 

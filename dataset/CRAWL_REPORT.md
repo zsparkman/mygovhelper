@@ -63,7 +63,7 @@ URL classes come from the path: `/agencies/`, `/states/`, `/features/`, `/challe
 | no federal-layer record for page type: Home Page | 1 |
 | no federal-layer record for page type: Life Events Landing Page | 1 |
 
-`/states/` pages and State Office pages are fetched in this pass and cached. They belong to the state layer, which this node does not build.
+`/states/` pages and State Office pages are fetched in this pass and cached. `npm run build:state` reads them for the state layer and marks them parsed in `crawl_ledger.jsonl`. The bucket counts in this report describe the federal pass, before that step. The state layer's sources, records, and gaps are in `COVERAGE.md`.
 
 ### Known gaps: pages the contract ID rules cannot hold
 
@@ -142,7 +142,8 @@ The gap is measured from the end of one request to the start of the next. The lo
 | task | 292 | 292 |
 | life_event | 6 | 6 |
 | agency (federal) | 430 | 430 |
-| state_version | 0 | n/a (state layer) |
+| agency (state office) | 766 | 766 |
+| state_version | 3612 | 3612 |
 
 ### Tasks
 

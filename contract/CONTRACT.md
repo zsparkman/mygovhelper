@@ -242,6 +242,6 @@ A correction to values and to one description. No schema, rule, or record shape 
   - `fixtures/tasks.jsonl`, `child-support`: `state_routing` gains the links in sections 2 and 3 and holds three entries, for sections 1, 2, and 3.
   - `fixtures/agencies.jsonl`, `internal-revenue-service`: the second link in the page's Website block goes to `other_fields[]` under the label `Website`.
   - `fixtures/agencies.jsonl`, `administration-for-children-and-families`: the five further links in the page's Contact block go to `other_fields[]` under the label `Contact`.
-- **One tool example follows.** In `fixtures/tool_examples.json`, the `get_task` example for `medicaid-chip-insurance` holds the corrected `state_routing`. No other example is built from the four records' changed fields.
+- **One tool example follows.** In `fixtures/tool_examples.json`, the `get_task` example for `medicaid-chip-insurance` holds the corrected `state_routing`, and its `state.directory_links`, which the server builds from `state_routing`, gains the same link. No other example is built from the four records' changed fields.
 - **The fixture manifest follows.** `fixtures/manifest.json` holds the new byte length and SHA-256 of `tasks.jsonl` and `agencies.jsonl`.
 - **The `find_office` description states two facts.** The `address` field holds two street lines, and a `Main address` entry in `other_fields`, when present, is the complete address. The `address` and `other_fields` field descriptions are unchanged.

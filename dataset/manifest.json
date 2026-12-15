@@ -2,8 +2,8 @@
  "manifest_version": 1,
  "contract_version": "1.0.0",
  "dataset_kind": "production",
- "dataset_version": "2026-12-08",
- "generated_at": "2026-12-08T02:50:59Z",
+ "dataset_version": "2026-12-15",
+ "generated_at": "2026-12-15T10:42:49Z",
  "counts": {
   "task": 288,
   "life_event": 6,
@@ -22,7 +22,7 @@
    "denominator": {
     "basis": "sitemap_urls",
     "count": 1504,
-    "evidence": "https://www.usa.gov/sitemap.xml fetched 2026-12-07T23:52:25Z: 1504 <loc> entries, 122657 bytes, sha256 5f07087187221cc99236696b7083d328421184d420fa72ce8f51ae7acbea320f. Saved as dataset/sitemap.xml."
+    "evidence": "https://www.usa.gov/sitemap.xml fetched 2026-12-15T07:44:04Z: 1504 <loc> entries, 122657 bytes, sha256 5f07087187221cc99236696b7083d328421184d420fa72ce8f51ae7acbea320f. Saved as dataset/sitemap.xml."
    },
    "pages": {
     "parsed": 792,
@@ -73,7 +73,7 @@
     "agency": 1196,
     "state_version": 3170
    },
-   "last_checked": "2026-12-08T02:39:07Z"
+   "last_checked": "2026-12-15T10:30:54Z"
   },
   {
    "id": "medicaid-state-contacts",
@@ -82,7 +82,7 @@
    "denominator": {
     "basis": "page_state_blocks",
     "count": 56,
-    "evidence": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip fetched 2026-12-08T02:50:49Z: 56 state blocks (h3 headings in the page's table), 193445 bytes, sha256 99320da492c497cd15bd66da4b92745ae3d3bf5f4cf908b19810bc56db3dce69."
+    "evidence": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip fetched 2026-12-15T10:42:43Z: 56 state blocks (h3 headings in the page's table), 193445 bytes, sha256 3a57e9be79c572e18ade480f4c18992ceb21400a34348072fa4284568ac7de7d."
    },
    "pages": {
     "parsed": 56,
@@ -96,7 +96,7 @@
     "agency": 0,
     "state_version": 168
    },
-   "last_checked": "2026-12-08T02:50:49Z"
+   "last_checked": "2026-12-15T10:42:43Z"
   },
   {
    "id": "cdc-w2w",
@@ -105,7 +105,7 @@
    "denominator": {
     "basis": "directory_index_links",
     "count": 59,
-    "evidence": "https://www.cdc.gov/nchs/w2w/index.htm fetched 2026-12-08T02:39:19Z: 59 state and territory links under the page's letter headings, 79147 bytes, sha256 3d9f02c4261854d8dd0fcdc3e6c207ec23c32289056cdedb43f54466512caf6d."
+    "evidence": "https://www.cdc.gov/nchs/w2w/index.htm fetched 2026-12-15T10:31:06Z: 59 state and territory links under the page's letter headings, 79147 bytes, sha256 3d9f02c4261854d8dd0fcdc3e6c207ec23c32289056cdedb43f54466512caf6d."
    },
    "pages": {
     "parsed": 56,
@@ -132,7 +132,7 @@
     "agency": 0,
     "state_version": 216
    },
-   "last_checked": "2026-12-08T02:50:38Z"
+   "last_checked": "2026-12-15T10:42:32Z"
   }
  ],
  "files": [
@@ -141,28 +141,28 @@
    "record_type": "task",
    "records": 288,
    "bytes": 1171042,
-   "sha256": "06a57ecdddf37356f8db7741075a6b3c1450ba1ff15f9710608b5fa54bd959ac"
+   "sha256": "5e1ba2fc31f35702763446b9b6a37887736fdc8ee80c3c5bec36c31737a6dfab"
   },
   {
    "path": "life_events.jsonl",
    "record_type": "life_event",
    "records": 6,
    "bytes": 27076,
-   "sha256": "d59ca62151826e73743163089d1f5685a700811e044877b3b6ba2bfd74c61a72"
+   "sha256": "63b1c5153737665f62dbbab8c479a538b759ffc40dcacfebc9177b30d5afc88b"
   },
   {
    "path": "agencies.jsonl",
    "record_type": "agency",
    "records": 1196,
    "bytes": 893968,
-   "sha256": "5cb69ed6094511b058f97a1c3e864f5bb5079b9c72d5b0f1cc381c2e32cc9836"
+   "sha256": "75505ec4b93f92bab0f62f7c4d15d93a39b4cb6ffa5af00993b11749034e323d"
   },
   {
    "path": "state_versions.jsonl",
    "record_type": "state_version",
    "records": 3554,
    "bytes": 1905170,
-   "sha256": "bf110f80871c57accd93c6097033c09d01dd703078e47648142549598d17c59c"
+   "sha256": "7006e457aeadc4b41af4317ba67f629425d76355550c0376ee82f26c907ee34c"
   }
  ]
 }

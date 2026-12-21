@@ -2,10 +2,10 @@
  "manifest_version": 1,
  "contract_version": "1.0.0",
  "dataset_kind": "production",
- "dataset_version": "2026-12-15",
- "generated_at": "2026-12-15T10:42:49Z",
+ "dataset_version": "2026-12-21",
+ "generated_at": "2026-12-21T22:50:07Z",
  "counts": {
-  "task": 288,
+  "task": 287,
   "life_event": 6,
   "agency": 1196,
   "state_version": 3554
@@ -21,11 +21,11 @@
    "home_url": "https://www.usa.gov/",
    "denominator": {
     "basis": "sitemap_urls",
-    "count": 1504,
-    "evidence": "https://www.usa.gov/sitemap.xml fetched 2026-12-15T07:44:04Z: 1504 <loc> entries, 122657 bytes, sha256 5f07087187221cc99236696b7083d328421184d420fa72ce8f51ae7acbea320f. Saved as dataset/sitemap.xml."
+    "count": 1503,
+    "evidence": "https://www.usa.gov/sitemap.xml fetched 2026-12-21T19:51:08Z: 1503 <loc> entries, 122594 bytes, sha256 97a151398b411e2ed8076a03168e0d6261b89fb446c0cf234e315f0bb52a0a08. Saved as dataset/sitemap.xml."
    },
    "pages": {
-    "parsed": 792,
+    "parsed": 791,
     "skipped": [
      {
       "reason": "not fetched: Spanish page (CONFIG D7, English only)",
@@ -68,12 +68,12 @@
    },
    "reconciled": true,
    "records": {
-    "task": 288,
+    "task": 287,
     "life_event": 6,
     "agency": 1196,
     "state_version": 3170
    },
-   "last_checked": "2026-12-15T10:30:54Z"
+   "last_checked": "2026-12-21T22:38:04Z"
   },
   {
    "id": "medicaid-state-contacts",
@@ -82,7 +82,7 @@
    "denominator": {
     "basis": "page_state_blocks",
     "count": 56,
-    "evidence": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip fetched 2026-12-15T10:42:43Z: 56 state blocks (h3 headings in the page's table), 193445 bytes, sha256 3a57e9be79c572e18ade480f4c18992ceb21400a34348072fa4284568ac7de7d."
+    "evidence": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip fetched 2026-12-21T22:49:58Z: 56 state blocks (h3 headings in the page's table), 193446 bytes, sha256 b5d360d2124aefe83772299e9789a05f39cbb5df5d45ba07591dc51c4b78d9d9."
    },
    "pages": {
     "parsed": 56,
@@ -96,7 +96,7 @@
     "agency": 0,
     "state_version": 168
    },
-   "last_checked": "2026-12-15T10:42:43Z"
+   "last_checked": "2026-12-21T22:49:58Z"
   },
   {
    "id": "cdc-w2w",
@@ -105,7 +105,7 @@
    "denominator": {
     "basis": "directory_index_links",
     "count": 59,
-    "evidence": "https://www.cdc.gov/nchs/w2w/index.htm fetched 2026-12-15T10:31:06Z: 59 state and territory links under the page's letter headings, 79147 bytes, sha256 3d9f02c4261854d8dd0fcdc3e6c207ec23c32289056cdedb43f54466512caf6d."
+    "evidence": "https://www.cdc.gov/nchs/w2w/index.htm fetched 2026-12-21T22:38:16Z: 59 state and territory links under the page's letter headings, 79145 bytes, sha256 095e5251390d3ddeef53bc9d3b1975ed7428d8029f2501a8558b60c6b01d73b0."
    },
    "pages": {
     "parsed": 56,
@@ -132,37 +132,37 @@
     "agency": 0,
     "state_version": 216
    },
-   "last_checked": "2026-12-15T10:42:32Z"
+   "last_checked": "2026-12-21T22:49:47Z"
   }
  ],
  "files": [
   {
    "path": "tasks.jsonl",
    "record_type": "task",
-   "records": 288,
-   "bytes": 1171042,
-   "sha256": "5e1ba2fc31f35702763446b9b6a37887736fdc8ee80c3c5bec36c31737a6dfab"
+   "records": 287,
+   "bytes": 1166961,
+   "sha256": "9fb0c903b338280d4232657c7f127b027b26e3ce8ee6282462adf49eb46765cc"
   },
   {
    "path": "life_events.jsonl",
    "record_type": "life_event",
    "records": 6,
    "bytes": 27076,
-   "sha256": "63b1c5153737665f62dbbab8c479a538b759ffc40dcacfebc9177b30d5afc88b"
+   "sha256": "281f33c5278da46df3a4daf23b4f10cf5fac91375241cccea2c4f855c15b23ab"
   },
   {
    "path": "agencies.jsonl",
    "record_type": "agency",
    "records": 1196,
    "bytes": 893968,
-   "sha256": "75505ec4b93f92bab0f62f7c4d15d93a39b4cb6ffa5af00993b11749034e323d"
+   "sha256": "e1ba6c15be8a2f9c5e0e5276ea9d0bb34b609b7abfbe8ae2e85a8dc28e5ba104"
   },
   {
    "path": "state_versions.jsonl",
    "record_type": "state_version",
    "records": 3554,
    "bytes": 1905170,
-   "sha256": "7006e457aeadc4b41af4317ba67f629425d76355550c0376ee82f26c907ee34c"
+   "sha256": "8c9f1ce0cf287e9786dadae590b62a8e3192a5a7f4942848d81c07a4945b3678"
   }
  ]
 }

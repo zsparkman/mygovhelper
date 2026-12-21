@@ -13,7 +13,7 @@ This file is computed. To rebuild it, run `npm run check:coverage -- --write`. T
 
 | Measure | Count |
 |---|---|
-| Tasks in `tasks.jsonl` | 288 |
+| Tasks in `tasks.jsonl` | 287 |
 | State-varying tasks | 91 |
 | State-varying tasks with at least one state version | 50 |
 | State-varying tasks with a state version in all 58 jurisdictions | 26 |

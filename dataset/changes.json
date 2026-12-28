@@ -1,16 +1,16 @@
 {
- "from_version": "2026-12-15",
- "to_version": "2026-12-21",
+ "from_version": "2026-12-21",
+ "to_version": "2026-12-28",
  "compared_without": [
   "last_checked"
  ],
  "counts": {
   "task": {
-   "published": 288,
+   "published": 287,
    "refreshed": 287,
    "added": 0,
-   "removed": 1,
-   "changed": 5
+   "removed": 0,
+   "changed": 0
   },
   "life_event": {
    "published": 6,
@@ -41,21 +41,13 @@
   "state_version": []
  },
  "removed": {
-  "task": [
-   "contact-center"
-  ],
+  "task": [],
   "life_event": [],
   "agency": [],
   "state_version": []
  },
  "changed": {
-  "task": [
-   "accessibility-policy",
-   "content",
-   "mission-history",
-   "product-principles",
-   "will-your-computer-work"
-  ],
+  "task": [],
   "life_event": [],
   "agency": [],
   "state_version": []
